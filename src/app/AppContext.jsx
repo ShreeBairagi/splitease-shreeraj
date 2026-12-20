@@ -2,11 +2,12 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState } 
 import { getGroupBalances } from '../../shared/balances.js';
 import { stateApi } from '../services/state.js';
 import { useTheme } from '../hooks/useTheme.js';
-import { readStored, removeStored, writeStored } from '../utils/storage.js';
+import { readSession, readStored, removeSession, writeSession, writeStored } from '../utils/storage.js';
 import { goBack, navigate, useRoute } from './routes.js';
 
 const AppContext = createContext(null);
-const USER_KEY = 'spliteasy.mock-user';
+// The signed-in user is kept for this browser tab only, so a new visit starts at the login page.
+const USER_KEY = 'spliteasy.session-user';
 
 // Holds ONE copy of the server data (`data`) and reloads it after every change, so every screen
 // always shows what the server has saved. Screens read everything through `useApp()`.
@@ -24,7 +25,7 @@ const USER_KEY = 'spliteasy.mock-user';
 //   dark / setDark                  theme
 export function AppProvider({ children }) {
   const [data, setData] = useState(null);
-  const [userId, setUserId] = useState(() => readStored(USER_KEY));
+  const [userId, setUserId] = useState(() => readSession(USER_KEY));
   const [notice, setNotice] = useState('');
   const [busy, setBusy] = useState(false);
   const [profileOpen, setProfileOpen] = useState(false);
@@ -57,7 +58,7 @@ export function AppProvider({ children }) {
   );
 
   const signIn = useCallback(user => {
-    writeStored(USER_KEY, user.id);
+    writeSession(USER_KEY, user.id);
     setUserId(user.id);
     setNotice('');
     setProfileOpen(false);
@@ -65,7 +66,7 @@ export function AppProvider({ children }) {
   }, []);
 
   const signOut = useCallback(() => {
-    removeStored(USER_KEY);
+    removeSession(USER_KEY);
     setUserId('');
     setProfileOpen(false);
     navigate('/');
