@@ -1,1 +1,198 @@
-YªçŠx-®éÜj×¢ëiºÚ+Š§j[h‘éÜ¢éíï^7N‹Z–‹­¦ëeŠw¬Õ¥µÁ½ÉÐ™Ì™É½´€¹½‘”é™Ì½ÁÉ½µ¥Í•Ìœì)¥µÁ½ÉÐÁ…Ñ ™É½´€¹½‘”éÁ…Ñ œì)¥µÁ½ÉÐìÍÁ…Ý¸ô™É½´€¹½‘”é¡¥±‘}ÁÉ½•ÍÌœì()½¹ÍÐÉ½½Ð€ôÁÉ½•ÍÌ¹Ý ¤ì)½¹ÍÐ‘‰A…Ñ €ôÁ…Ñ ¹©½¥¸¡É½½Ð°€Í•ÉÙ•Èœ°€‘…Ñ„œ°€µ½¬µ‘ˆ¹©Í½¸œ¤ì)½¹ÍÐ½É¥¥¹…±ˆ€ô…Ý…¥Ð™Ì¹É•…‘¥±”¡‘‰A…Ñ °€ÕÑ˜àœ¤ì)½¹ÍÐÁ½ÉÐ€ô€ÐÀÈÄì)½¹ÍÐ…Á¤€ô¡ÑÑÀè¼¼ÄÈÜ¸À¸À¸Äè‘íÁ½ÉÑô½…Á¥€ì)½¹ÍÐÉ•ÍÕ±ÑÌ€ômtì)±•ÐÍ•ÉÙ•ÉAÉ½•ÍÌì)±•ÐÁ•ÉÍ¥ÍÑ•¹•AÉ½•ÍÌì)±•Ðµ…±™½Éµ•‘AÉ½•ÍÌì)½¹ÍÐ¡•¬€ô€¡¹…µ”°½¬°‘•Ñ…¥±Ì€ô€œœ¤€ôøÉ•ÍÕ±ÑÌ¹ÁÕÍ ¡ì¹…µ”°ÍÑ…ÑÕÌè½¬€ü€AMLœ€è€%0œ°‘•Ñ…¥±Ìô¤ì)½¹ÍÐ…±°€ô…Íå¹Œ€¡É½ÕÑ”°µ•Ñ¡½€ô€Pœ°‰½‘ä¤€ôøì(€½¹ÍÐÉ•ÍÁ½¹Í”€ô…Ý…¥Ð™•Ñ ¡€‘í…Á¥ô‘íÉ½ÕÑ•õ€°ìµ•Ñ¡½°¡•…‘•ÉÌèì€½¹Ñ•¹ÐµQåÁ”œè€…ÁÁ±¥…Ñ¥½¸½©Í½¸œô°€¸¸¸¡‰½‘ä€ôôôÕ¹‘•™¥¹•€üíô€èì‰½‘äè)M=8¹ÍÑÉ¥¹¥™ä¡‰½‘ä¤ô¤ô¤ì(€½¹ÍÐÑ•áÐ€ô…Ý…¥ÐÉ•ÍÁ½¹Í”¹Ñ•áÐ ¤ì(€±•Ð‘…Ñ„ì(€ÑÉäì‘…Ñ„€ô)M=8¹Á…ÉÍ”¡Ñ•áÐ¤ìô…Ñ ì‘…Ñ„€ôìÉ…ÜèÑ•áÐ¹Í±¥” À°€ÄØÀ¤ôìô(€É•ÑÕÉ¸ìÍÑ…ÑÕÌèÉ•ÍÁ½¹Í”¹ÍÑ…ÑÕÌ°‘…Ñ„ôì)ôì)½¹ÍÐÉ•…Ñ•É½ÕÀ€ô…Íå¹Œ€¡¹…µ”°½Ý¹•É%¤€ôø€¡…Ý…¥Ð…±° œ½É½ÕÁÌœ°€A=MPœ°ì¹…µ”°½Ý¹•É%°‰Õ‘•Ðè€ÔÀÀÀÀô¤¤¹‘…Ñ„¹É½ÕÀì)½¹ÍÐ…‘‘áÁ•¹Í”€ô…Íå¹Œ€¡ìÉ½ÕÁ%°Ñ¥Ñ±”€ô€Õ‘¥Ð•áÁ•¹Í”œ°…µ½Õ¹Ð°Á…¥‘	ä°Á…ÉÑ¥¥Á…¹ÑÌ°ÍÁ±¥Ñ5•Ñ¡½€ô€Ù•¹±äœ°ÉÕ±•Ì€ôíôô¤€ôø…±° œ½•áÁ•¹Í•Ìœ°€A=MPœ°ìÉ½ÕÁ%°Ñ¥Ñ±”°…µ½Õ¹Ð°Á…¥‘	ä°Á…ÉÑ¥¥Á…¹ÑÌ°ÍÁ±¥Ñ5•Ñ¡½°ÉÕ±•Ìô¤ì)½¹ÍÐ¥‘M•Ð€ô±¥ÍÐ€ôø±¥ÍÐ¹µ…À¡¥Ñ•´€ôø€‘í¥Ñ•´¹™É½µô´ø‘í¥Ñ•´¹Ñ½ôè‘í¥Ñ•´¹…µ½Õ¹Ð¹Ñ½¥á• È¥õ€¤¹Í½ÉÐ ¤¹©½¥¸ ðœ¤ì()ÑÉäì(€Í•ÉÙ•ÉAÉ½•ÍÌ€ôÍÁ…Ý¸¡ÁÉ½•ÍÌ¹•á•A…Ñ °lÍ•ÉÙ•È½¥¹‘•à¹©Ìt°ìÝèÉ½½Ð°•¹Øèì€¸¸¹ÁÉ½•ÍÌ¹•¹Ø°A=IPèMÑÉ¥¹œ£­xÞÚ$z{-®éÜj×v—Bg2ç&Ò†6÷’Â²&V7W'6—fS¢G'VRÂf÷&6S¢G'VRÒ“°¢v—Bg2æ7‡F‚æ¦ö–â‡&ö÷BÂw6W'fW"r’Â6÷’Â²&V7W'6—fS¢G'VRÒ“°¢v—Bg2çw&—FTf–ÆR‡F‚æ¦ö–â†6÷’ÂvFFrÂvÖö6²ÖF"æ§6öâr’Âw²ÖÆf÷&ÖVBrÂwWFc‚r“°¢ÖÆf÷&ÖVE&ö6W72Ò7vâ‡&ö6W72æW†V5F‚Â²v–æFW‚æ§2uÒÂ²7vC¢6÷’ÂVçc¢²ââç&ö6W72æVçbÂõ%C¢sC’rÒÂ7FF–ó¢v–væ÷&RrÒ“°¢ÆWB&V6÷fW&VC°¢f÷"†ÆWBGFV×BÒ²GFV×BÂ3²GFV×B²²’°¢G'’²6öç7B&W7öç6RÒv—BfWF6‚‚v‡GG¢òó#rããã£C’ö’÷7FFRr“²–b‡&W7öç6Ræö²’²&V6÷fW&VBÒv—B&W7öç6Ræ§6öâ‚“²'&V³²ÒÒ6F6‚·Ð¢v—BæWr&öÖ—6R‡&W6öÇfRÓâ6WEF–ÖV÷WB‡&W6öÇfRÂ#S’“°¢Ð¢6öç7B6÷''WD&6·WÒ†v—Bg2ç&VFF—"‡F‚æ¦ö–â†6÷’ÂvFFr’’’ç6öÖR†æÖRÓâæÖRç7F'G5v—F‚‚vÖö6²ÖF"æ§6öâæ6÷''WBÒr’“°¢6†V6²‚tÖÆf÷&ÖVBW'6—7FVB¥4ôâ—2&6¶VBWæB6W'f–6R&V6÷fW'2g&öÒ6VVBrÂ&ööÆVâ‡&V6÷fW&VCòçW6W'3òæÆVæwF‚’bb6÷''WD&6·WÂ&V6÷fW&VCÒG´&ööÆVâ‡&V6÷fW&VB—Ó²&6·WÒG¶6÷''WD&6·WÖ“°¢ÖÆf÷&ÖVE&ö6W72æ¶–ÆÂ‚u4”uDU$Òr“²ÖÆf÷&ÖVE&ö6W72ÒVæFVf–æVC°§Ò6F6‚†W'&÷"’°¢&W7VÇG2çW6‚‡²æÖS¢tVF—B'VææW"F–Bæ÷B6ö×ÆWFRrÂ7FGW3¢t$Äô4´TBrÂFWF–Ç3¢W'&÷"ç7F6²ÇÂW'&÷"æÖW76vRÒ“°§Òf–æÆÇ’°¢6W'fW%&ö6W73òæ¶–ÆÂ‚u4”uDU$Òr“°¢W'6—7FVæ6U&ö6W73òæ¶–ÆÂ‚u4”uDU$Òr“°¢ÖÆf÷&ÖVE&ö6W73òæ¶–ÆÂ‚u4”uDU$Òr“°¢v—Bg2çw&—FTf–ÆR†F%F‚Â÷&–v–æÄF"ÂwWFc‚r“°§Ð ¦6öç6öÆRæÆör„¥4ôâç7G&–æv–g’‡²&W7VÇG2Â6÷VçG3¢ö&¦V7Bæg&öÔVçG&–W2…²u52rÂtd”ÂrÂt$Äô4´TBuÒæÖ‡7FGW2Óâ·7FGW2Â&W7VÇG2æf–ÇFW"†—FVÒÓâ—FVÒç7FGW2ÓÓÒ7FGW2’æÆVæwF…Ò’’ÒÂçVÆÂÂ"’“°
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import { spawn } from 'node:child_process';
+
+const root = process.cwd();
+const dbPath = path.join(root, 'server', 'data', 'mock-db.json');
+const originalDb = await fs.readFile(dbPath, 'utf8');
+const port = 4021;
+const api = `http://127.0.0.1:${port}/api`;
+const results = [];
+let serverProcess;
+let persistenceProcess;
+let malformedProcess;
+const check = (name, ok, details = '') => results.push({ name, status: ok ? 'PASS' : 'FAIL', details });
+const call = async (route, method = 'GET', body) => {
+  const response = await fetch(`${api}${route}`, { method, headers: { 'Content-Type': 'application/json' }, ...(body === undefined ? {} : { body: JSON.stringify(body) }) });
+  const text = await response.text();
+  let data;
+  try { data = JSON.parse(text); } catch { data = { raw: text.slice(0, 160) }; }
+  return { status: response.status, data };
+};
+const createGroup = async (name, ownerId) => (await call('/groups', 'POST', { name, ownerId, budget: 50000 })).data.group;
+const addExpense = async ({ groupId, title = 'Audit expense', amount, paidBy, participants, splitMethod = 'Evenly', rules = {} }) => call('/expenses', 'POST', { groupId, title, amount, paidBy, participants, splitMethod, rules });
+const idSet = list => list.map(item => `${item.from}->${item.to}:${item.amount.toFixed(2)}`).sort().join('|');
+
+try {
+  serverProcess = spawn(process.execPath, ['server/index.js'], { cwd: root, env: { ...process.env, PORT: String(port) }, stdio: ['ignore','pipe','pipe'] });
+  let serverOutput = '';
+  serverProcess.stdout.on('data', chunk => { serverOutput += chunk.toString(); });
+  serverProcess.stderr.on('data', chunk => { serverOutput += chunk.toString(); });
+  let healthy = false;
+  for (let attempt = 0; attempt < 30; attempt++) {
+    try { const response = await fetch(`${api}/health`); if (response.ok) { healthy = true; break; } } catch {}
+    await new Promise(resolve => setTimeout(resolve, 250));
+  }
+  if (!healthy) throw new Error(`Isolated API server did not start. ${serverOutput}`);
+  const health = await call('/health');
+  check('API health endpoint', health.status === 200 && health.data.ok === true, JSON.stringify(health.data));
+  const initial = (await call('/state')).data;
+  const [riya, aman, karan, neha] = ['riya@example.com','aman@example.com','karan@example.com','neha@example.com'].map(email => initial.users.find(user => user.email === email));
+  const seedTotal = initial.expenses.reduce((sum, item) => sum + Number(item.amount || 0), 0);
+  const seedShares = initial.expenses.reduce((sum, item) => sum + Object.values(item.splits || {}).reduce((part, value) => part + Number(value || 0), 0), 0);
+  check('Seed expense total and split shares', seedTotal === 24500 && seedShares === 24500, `payments=${seedTotal}; shares=${seedShares}`);
+
+  const missingGroup = await call('/groups', 'POST', { name: '', ownerId: riya.id });
+  check('Reject missing/whitespace group name', missingGroup.status === 400, `status=${missingGroup.status}`);
+  const group = await createGroup(`Audit trip ${'x'.repeat(80)}`, riya.id);
+  check('Create group with long name', Boolean(group?.id) && group.name.length <= 60, `storedLength=${group?.name?.length}`);
+  for (const user of [aman, karan, neha]) await call(`/groups/${group.id}/members`, 'POST', { name: user.name, email: user.email });
+  const beforeDuplicate = (await call('/state')).data.groups.find(item => item.id === group.id).members.length;
+  const duplicate = await call(`/groups/${group.id}/members`, 'POST', { name: aman.name, email: aman.email.toUpperCase() });
+  const afterDuplicate = (await call('/state')).data.groups.find(item => item.id === group.id).members.length;
+  check('Duplicate member does not duplicate group membership', duplicate.status === 201 && beforeDuplicate === 4 && afterDuplicate === 4, `members ${beforeDuplicate} -> ${afterDuplicate}`);
+  const invalidMember = await call(`/groups/${group.id}/members`, 'POST', { name: 'Bad Email', email: 'invalid' });
+  check('Reject invalid member email', invalidMember.status === 400, `status=${invalidMember.status}`);
+  const newMember = await call(`/groups/${group.id}/members`, 'POST', { name: 'Audit Fifth', email: 'audit-fifth@example.com' });
+  check('Add a new group member', newMember.status === 201 && newMember.data.group.members.length === 5, `status=${newMember.status}; members=${newMember.data.group?.members?.length}`);
+  const persistedFile = JSON.parse(await fs.readFile(dbPath, 'utf8'));
+  check('API writes new membership to local JSON data', persistedFile.groups.some(item => item.id === group.id && item.members.length === 5) && persistedFile.users.some(item => item.email === 'audit-fifth@example.com'), 'group and user found in mock-db.json');
+  const restartCopy = path.join(root, 'work', 'qa', 'restart-copy');
+  await fs.rm(restartCopy, { recursive: true, force: true });
+  await fs.cp(path.join(root, 'server'), restartCopy, { recursive: true });
+  persistenceProcess = spawn(process.execPath, ['index.js'], { cwd: restartCopy, env: { ...process.env, PORT: '4022' }, stdio: 'ignore' });
+  let restartState;
+  for (let attempt = 0; attempt < 30; attempt++) {
+    try { const response = await fetch('http://127.0.0.1:4022/api/state'); if (response.ok) { restartState = await response.json(); break; } } catch {}
+    await new Promise(resolve => setTimeout(resolve, 250));
+  }
+  check('Membership survives a fresh API process reading the same JSON store', restartState?.groups.some(item => item.id === group.id && item.members.length === 5) === true, `reloaded=${Boolean(restartState)}`);
+  persistenceProcess.kill('SIGTERM'); persistenceProcess = undefined;
+
+  const members = [riya.id, aman.id, karan.id, neha.id];
+  const two = await addExpense({ groupId: group.id, amount: 100, paidBy: riya.id, participants: members.slice(0, 2) });
+  check('Equal split across two participants', two.status === 201 && two.data.expense.splits[riya.id] === 50 && two.data.expense.splits[aman.id] === 50, JSON.stringify(two.data.expense?.splits));
+  const three = await addExpense({ groupId: group.id, amount: 100, paidBy: aman.id, participants: members.slice(0, 3) });
+  const threeTotal = Object.values(three.data.expense?.splits || {}).reduce((a,b) => a+b, 0);
+  check('Equal split across three participants balances cents', three.status === 201 && threeTotal === 100 && three.data.expense.splits[aman.id] === 33.34, JSON.stringify(three.data.expense?.splits));
+  const fourDecimal = await addExpense({ groupId: group.id, amount: 10, paidBy: karan.id, participants: members });
+  const fourTotal = Object.values(fourDecimal.data.expense?.splits || {}).reduce((a,b) => a+b, 0);
+  check('Equal decimal split across four participants conserves amount', fourDecimal.status === 201 && Math.abs(fourTotal - 10) < 1e-9, JSON.stringify(fourDecimal.data.expense?.splits));
+  const single = await addExpense({ groupId: group.id, amount: 12.34, paidBy: neha.id, participants: [neha.id] });
+  check('Single participant split', single.status === 201 && single.data.expense.splits[neha.id] === 12.34, JSON.stringify(single.data.expense?.splits));
+  const payerExcluded = await addExpense({ groupId: group.id, amount: 20, paidBy: riya.id, participants: [aman.id, karan.id] });
+  check('Payer may be excluded from participants', payerExcluded.status === 201 && !Object.hasOwn(payerExcluded.data.expense.splits, riya.id), `status=${payerExcluded.status}`);
+
+  const exact = await addExpense({ groupId: group.id, amount: 100, paidBy: riya.id, participants: members.slice(0, 2), splitMethod: 'Exact', rules: { [riya.id]: 25.25, [aman.id]: 74.75 } });
+  check('Exact split matching total', exact.status === 201 && exact.data.expense.splits[riya.id] === 25.25 && exact.data.expense.splits[aman.id] === 74.75, JSON.stringify(exact.data.expense?.splits));
+  const exactOver = await addExpense({ groupId: group.id, amount: 100, paidBy: riya.id, participants: members.slice(0, 2), splitMethod: 'Exact', rules: { [riya.id]: 60, [aman.id]: 41 } });
+  const exactUnder = await addExpense({ groupId: group.id, amount: 100, paidBy: riya.id, participants: members.slice(0, 2), splitMethod: 'Exact', rules: { [riya.id]: 40, [aman.id]: 59 } });
+  check('Reject exact splits above and below expense', exactOver.status === 400 && exactUnder.status === 400, `over=${exactOver.status}; under=${exactUnder.status}`);
+  const exactCent = await addExpense({ groupId: group.id, amount: 10, paidBy: riya.id, participants: [riya.id], splitMethod: 'Exact', rules: { [riya.id]: 10.01 } });
+  check('Reject exact split off by one cent', exactCent.status === 400, `status=${exactCent.status}; stored=${exactCent.data.expense?.splits?.[riya.id]}`);
+
+  const shares = await addExpense({ groupId: group.id, amount: 100, paidBy: riya.id, participants: members.slice(0,2), splitMethod: 'Shares', rules: { [riya.id]: 1, [aman.id]: 3 } });
+  check('Unequal share weights produce correct amounts', shares.status === 201 && shares.data.expense.splits[riya.id] === 25 && shares.data.expense.splits[aman.id] === 75, JSON.stringify(shares.data.expense?.splits));
+  const zeroShares = await addExpense({ groupId: group.id, amount: 100, paidBy: riya.id, participants: members.slice(0,2), splitMethod: 'Shares', rules: { [riya.id]: 0, [aman.id]: 0 } });
+  check('Reject all-zero share weights', zeroShares.status === 400, `status=${zeroShares.status}; splits=${JSON.stringify(zeroShares.data.expense?.splits)}`);
+  const negativeShares = await addExpense({ groupId: group.id, amount: 100, paidBy: riya.id, participants: members.slice(0,2), splitMethod: 'Shares', rules: { [riya.id]: -1, [aman.id]: 2 } });
+  check('Reject negative share weight', negativeShares.status === 400, `status=${negativeShares.status}`);
+
+  const percent = await addExpense({ groupId: group.id, amount: 100, paidBy: riya.id, participants: members.slice(0,2), splitMethod: 'Percent', rules: { [riya.id]: 33.3, [aman.id]: 66.7 } });
+  check('Decimal percentages summing to 100', percent.status === 201 && Object.values(percent.data.expense.splits).reduce((a,b) => a+b,0) === 100, JSON.stringify(percent.data.expense?.splits));
+  const percentOver = await addExpense({ groupId: group.id, amount: 100, paidBy: riya.id, participants: members.slice(0,2), splitMethod: 'Percent', rules: { [riya.id]: 60, [aman.id]: 41 } });
+  const percentUnder = await addExpense({ groupId: group.id, amount: 100, paidBy: riya.id, participants: members.slice(0,2), splitMethod: 'Percent', rules: { [riya.id]: 40, [aman.id]: 59 } });
+  check('Reject percentages above and below 100', percentOver.status === 400 && percentUnder.status === 400, `over=${percentOver.status}; under=${percentUnder.status}`);
+  const unknownMethod = await addExpense({ groupId: group.id, amount: 100, paidBy: riya.id, participants: members.slice(0,2), splitMethod: 'invalid' });
+  check('Reject unsupported split method', unknownMethod.status === 400, `status=${unknownMethod.status}; defaulted=${unknownMethod.data.expense?.splitMethod}`);
+
+  const emptyParticipants = await addExpense({ groupId: group.id, amount: 10, paidBy: riya.id, participants: [] });
+  const zero = await addExpense({ groupId: group.id, amount: 0, paidBy: riya.id, participants: [riya.id] });
+  const negative = await addExpense({ groupId: group.id, amount: -1, paidBy: riya.id, participants: [riya.id] });
+  const invalidNumber = await addExpense({ groupId: group.id, amount: 'abc', paidBy: riya.id, participants: [riya.id] });
+  check('Reject missing participants, zero, negative, and nonnumeric amounts', emptyParticipants.status === 400 && zero.status === 400 && negative.status === 400 && invalidNumber.status === 400, `empty=${emptyParticipants.status}; zero=${zero.status}; negative=${negative.status}; text=${invalidNumber.status}`);
+  const whitespaceTitle = await addExpense({ groupId: group.id, title: '   ', amount: 10, paidBy: riya.id, participants: [riya.id] });
+  check('Reject whitespace-only expense title', whitespaceTitle.status === 400, `status=${whitespaceTitle.status}`);
+  const huge = await addExpense({ groupId: group.id, amount: 1e100, paidBy: riya.id, participants: [riya.id] });
+  check('Reject unbounded extreme expense amount', huge.status === 400, `status=${huge.status}; stored=${huge.data.expense?.amount}`);
+
+  const finance = await createGroup('QA provided financial example', riya.id);
+  for (const user of [aman, karan, neha]) await call(`/groups/${finance.id}/members`, 'POST', { name: user.name, email: user.email });
+  const people = [riya, aman, karan, neha];
+  for (const [payer, amount] of [[aman,7500],[riya,10000],[karan,3000],[neha,4000]]) {
+    await addExpense({ groupId: finance.id, title: `Paid by ${payer.name}`, amount, paidBy: payer.id, participants: people.map(user => user.id), splitMethod: 'Exact', rules: Object.fromEntries(people.map(user => [user.id, amount / 4])) });
+  }
+  const financeState = (await call('/state')).data;
+  const financeExpenses = financeState.expenses.filter(item => item.groupId === finance.id);
+  const paid = Object.fromEntries(people.map(user => [user.id, financeExpenses.filter(item => item.paidBy === user.id).reduce((sum,item) => sum + item.amount,0)]));
+  const allocated = Object.fromEntries(people.map(user => [user.id, financeExpenses.reduce((sum,item) => sum + Number(item.splits[user.id] || 0),0)]));
+  const balances = Object.fromEntries(people.map(user => [user.id, paid[user.id] - allocated[user.id]]));
+  const totalPaid = Object.values(paid).reduce((a,b) => a+b,0), totalAllocated = financeExpenses.reduce((a,item) => a + Object.values(item.splits).reduce((x,y)=>x+y,0),0);
+  check('Financial sample payments total â‚¹24,500', totalPaid === 24500, JSON.stringify(paid));
+  check('Financial sample shares total â‚¹24,500', totalAllocated === 24500, `shares=${totalAllocated}`);
+  check('Financial sample balances match supplied values and sum to zero', balances[aman.id] === 1375 && balances[riya.id] === 3875 && balances[karan.id] === -3125 && balances[neha.id] === -2125 && Object.values(balances).reduce((a,b)=>a+b,0) === 0, JSON.stringify(balances));
+  const transferResult = await call(`/groups/${finance.id}/transfers`);
+  const expected = 'u-karan->u-aman:1375.00|u-karan->u-riya:1750.00|u-neha->u-riya:2125.00';
+  check('Financial sample settlement suggestions match requested plan', idSet(transferResult.data.transfers) === expected, idSet(transferResult.data.transfers));
+  check('Settlement plan total equals â‚¹5,250 and settles all balances', transferResult.data.transfers.reduce((sum,item)=>sum+item.amount,0) === 5250, JSON.stringify(transferResult.data.transfers));
+  const transfer = transferResult.data.transfers[0];
+  const tooMuch = await call(`/groups/${finance.id}/settlements`, 'POST', { from: transfer.from, to: transfer.to, amount: transfer.amount + 1 });
+  const invalidSettlement = await call(`/groups/${finance.id}/settlements`, 'POST', { from: transfer.from, to: transfer.to, amount: -1 });
+  const invalidTextSettlement = await call(`/groups/${finance.id}/settlements`, 'POST', { from: transfer.from, to: transfer.to, amount: 'abc' });
+  check('Reject overpayment and invalid settlement values', tooMuch.status === 409 && invalidSettlement.status === 400 && invalidTextSettlement.status === 400, `over=${tooMuch.status}; invalid=${invalidSettlement.status}; text=${invalidTextSettlement.status}`);
+  const partialAmount = transfer.amount / 2;
+  const partial = await call(`/groups/${finance.id}/settlements`, 'POST', { from: transfer.from, to: transfer.to, amount: partialAmount });
+  const partialState = await call(`/groups/${finance.id}/transfers`);
+  const remaining = partialState.data.transfers.find(item => item.from === transfer.from && item.to === transfer.to)?.amount;
+  check('Partial settlement reduces only the outstanding amount', partial.status === 201 && remaining === transfer.amount - partialAmount, `remaining=${remaining}; original=${transfer.amount}`);
+  const complete = await call(`/groups/${finance.id}/settlements`, 'POST', { from: transfer.from, to: transfer.to, amount: remaining });
+  const repeated = await call(`/groups/${finance.id}/settlements`, 'POST', { from: transfer.from, to: transfer.to, amount: remaining });
+  check('Complete settlement clears transfer and repeated payment is rejected', complete.status === 201 && repeated.status === 409, `complete=${complete.status}; repeated=${repeated.status}`);
+  const afterSettlement = await call(`/groups/${finance.id}/transfers`);
+  check('Settlement history is returned by API', afterSettlement.data.settled.length === 2, `history=${afterSettlement.data.settled.length}`);
+
+  const isolated = await createGroup('QA isolated group', neha.id);
+  await addExpense({ groupId: isolated.id, amount: 99, paidBy: neha.id, participants: [neha.id] });
+  const afterIsolation = (await call('/state')).data;
+  check('Expense remains scoped to its group', afterIsolation.expenses.filter(item => item.groupId === isolated.id).length === 1 && afterIsolation.expenses.filter(item => item.groupId === finance.id).length === 4, `finance=${afterIsolation.expenses.filter(item=>item.groupId===finance.id).length}; isolated=${afterIsolation.expenses.filter(item=>item.groupId===isolated.id).length}`);
+  const crud = await createGroup('QA CRUD group', neha.id);
+  const removable = await call(`/groups/${crud.id}/members`, 'POST', { name: 'Temporary Member', email: 'temporary-crud@example.com' });
+  const removeMember = await call(`/groups/${crud.id}/members/${removable.data.user.id}`, 'DELETE');
+  check('Remove group member with no financial history', removeMember.status === 200 && !removeMember.data.group.members.includes(removable.data.user.id), `status=${removeMember.status}`);
+  const activeMember = await call(`/groups/${crud.id}/members`, 'POST', { name: 'History Member', email: 'history-crud@example.com' });
+  const crudExpense = await addExpense({ groupId: crud.id, amount: 100, paidBy: neha.id, participants: [neha.id, activeMember.data.user.id] });
+  const protectedRemoval = await call(`/groups/${crud.id}/members/${activeMember.data.user.id}`, 'DELETE');
+  check('Prevent removing member referenced by an expense', protectedRemoval.status === 409, `status=${protectedRemoval.status}`);
+  const editedExpense = await call(`/expenses/${crudExpense.data.expense.id}`, 'PATCH', { title: 'Updated QA expense', amount: 120, paidBy: neha.id, participants: [neha.id, activeMember.data.user.id], splitMethod: 'Evenly', rules: {} });
+  check('Edit expense without creating a duplicate', editedExpense.status === 200 && editedExpense.data.expense.amount === 120 && (await call('/state')).data.expenses.filter(item => item.id === crudExpense.data.expense.id).length === 1, `status=${editedExpense.status}`);
+  const deletedExpense = await call(`/expenses/${crudExpense.data.expense.id}`, 'DELETE');
+  check('Delete expense from records and calculations', deletedExpense.status === 200 && !(await call('/state')).data.expenses.some(item => item.id === crudExpense.data.expense.id), `status=${deletedExpense.status}`);
+  const deletedGroup = await call(`/groups/${crud.id}`, 'DELETE');
+  const afterGroupDelete = (await call('/state')).data;
+  check('Delete group and cascade its expenses/settlements/activity', deletedGroup.status === 200 && !afterGroupDelete.groups.some(item => item.id === crud.id) && !afterGroupDelete.expenses.some(item => item.groupId === crud.id) && !afterGroupDelete.settledPairs.some(item => item.groupId === crud.id), `status=${deletedGroup.status}`);
+  const updatedGroup = await call(`/groups/${group.id}`, 'PATCH', { name: 'Updated QA group', budget: 1234 });
+  check('Group API updates details', updatedGroup.status === 200 && updatedGroup.data.group.name === 'Updated QA group' && updatedGroup.data.group.budget === 1234, JSON.stringify(updatedGroup.data.group));
+
+  const copy = path.join(root, 'work', 'qa', 'server-copy');
+  await fs.rm(copy, { recursive: true, force: true });
+  await fs.cp(path.join(root, 'server'), copy, { recursive: true });
+  await fs.writeFile(path.join(copy, 'data', 'mock-db.json'), '{ malformed', 'utf8');
+  malformedProcess = spawn(process.execPath, ['index.js'], { cwd: copy, env: { ...process.env, PORT: '4019' }, stdio: 'ignore' });
+  let recovered;
+  for (let attempt = 0; attempt < 30; attempt++) {
+    try { const response = await fetch('http://127.0.0.1:4019/api/state'); if (response.ok) { recovered = await response.json(); break; } } catch {}
+    await new Promise(resolve => setTimeout(resolve, 250));
+  }
+  const corruptBackup = (await fs.readdir(path.join(copy, 'data'))).some(name => name.startsWith('mock-db.json.corrupt-'));
+  check('Malformed persisted JSON is backed up and service recovers from seed', Boolean(recovered?.users?.length) && corruptBackup, `recovered=${Boolean(recovered)}; backup=${corruptBackup}`);
+  malformedProcess.kill('SIGTERM'); malformedProcess = undefined;
+} catch (error) {
+  results.push({ name: 'Audit runner did not complete', status: 'BLOCKED', details: error.stack || error.message });
+} finally {
+  serverProcess?.kill('SIGTERM');
+  persistenceProcess?.kill('SIGTERM');
+  malformedProcess?.kill('SIGTERM');
+  await fs.writeFile(dbPath, originalDb, 'utf8');
+}
+
+console.log(JSON.stringify({ results, counts: Object.fromEntries(['PASS','FAIL','BLOCKED'].map(status => [status, results.filter(item => item.status === status).length])) }, null, 2));
