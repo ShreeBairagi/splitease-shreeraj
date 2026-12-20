@@ -179,6 +179,3 @@ body{background:var(--bg)}
  .modal .participant-row{gap:9px;padding:10px 8px}
 }
 
-/* Mobile sign-out access: the desktop sidebar is hidden on small screens. */
-.mobile-signout{display:none}
-@media(max-width:900px){.mobile-signout{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);background:var(--surface-2);color:var(--text);border-radius:18px;padding:7px 10px;font-size:11px;font-weight:700;white-space:nowrap}}
