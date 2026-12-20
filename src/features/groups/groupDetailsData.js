@@ -14,15 +14,20 @@ export function budgetProgress(group, groupExpenses) {
   return { spent, percent };
 }
 
-// One row per member: what they paid, their share of all expenses and their net balance.
+// One row per member. Only the signed-in user's row carries money figures (paid, share and
+// what they owe or are owed); other members get `private: true` so their numbers never reach the page.
 // `netBalances` comes from useApp().groupBalances(group) and already includes settlements.
-export function memberStats(members, groupExpenses, netBalances) {
-  return members.map(user => ({
-    user,
-    paid: sum(groupExpenses.filter(item => item.paidBy === user.id).map(item => item.amount)),
-    share: sum(groupExpenses.map(item => item.splits?.[user.id])),
-    balance: netBalances[user.id] || 0,
-  }));
+export function memberStats(members, groupExpenses, netBalances, meId) {
+  return members.map(user => {
+    if (user.id !== meId) return { user, private: true };
+    return {
+      user,
+      private: false,
+      paid: sum(groupExpenses.filter(item => item.paidBy === user.id).map(item => item.amount)),
+      share: sum(groupExpenses.map(item => item.splits?.[user.id])),
+      balance: netBalances[user.id] || 0,
+    };
+  });
 }
 
 // Spending per category in the Figma order, with each category's share of the total in percent.

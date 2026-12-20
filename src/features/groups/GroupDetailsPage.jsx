@@ -46,8 +46,12 @@ export default function GroupDetailsPage() {
   const expenses = expensesOfGroup(group, data.expenses);
   const { spent, percent } = budgetProgress(group, expenses);
   const { netBalances, transfers } = groupBalances(group);
-  const stats = memberStats(members, expenses, netBalances);
-  const settledCount = data.settlements.filter(item => item.groupId === group.id).length;
+  const stats = memberStats(members, expenses, netBalances, me.id);
+  // Everyone sees only their own payments: transfers and settlements that involve the signed-in user.
+  const myTransfers = transfers.filter(item => item.from === me.id || item.to === me.id);
+  const settledCount = data.settlements.filter(
+    item => item.groupId === group.id && (item.from === me.id || item.to === me.id),
+  ).length;
 
   const openExpense = expense => navigate(`/expenses/${expense.id}/edit`);
   const addExpense = () => navigate(`/expenses/new?group=${group.id}`);
@@ -145,7 +149,7 @@ export default function GroupDetailsPage() {
       <GroupActivityTab
         group={group}
         expenses={expenses}
-        transfers={transfers}
+        transfers={myTransfers}
         settledCount={settledCount}
         usersById={usersById}
         onOpenExpense={openExpense}
@@ -155,7 +159,7 @@ export default function GroupDetailsPage() {
   } else {
     body = (
       <div className="gd-stack">
-        <GroupBalances me={me} usersById={usersById} transfers={transfers} />
+        <GroupBalances me={me} usersById={usersById} transfers={myTransfers} />
         {summary}
         {membersButton}
         {membersCard}

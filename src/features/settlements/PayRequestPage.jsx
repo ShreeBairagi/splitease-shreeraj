@@ -1,17 +1,18 @@
 import { useState } from 'react';
 import { useApp } from '../../app/AppContext.jsx';
-import { describeSplit, requestMemberRows } from '../../../shared/payments.js';
+import { describeSplit } from '../../../shared/payments.js';
 import { settlementsApi } from '../../services/settlements.js';
 import { money } from '../../utils/format.js';
 import FlowScreen, { FlowCard, FlowDivider, FlowLine } from './FlowScreen.jsx';
 import { parsePartAmount } from './partAmount.js';
+import { findRequest, memberRow } from './settleModel.js';
 
 // The payer's side of a payment request: "Pay in full" or "Pay part" of what they still owe.
 // After paying, the same screen shows "Partial payment recorded" or "Paid in full".
 export default function PayRequestPage({ requestId }) {
   const { data, me, usersById, run, busy } = useApp();
-  const request = (data.paymentRequests || []).find(item => item.id === requestId);
-  const row = request && requestMemberRows(request, data.settlements).find(item => item.memberId === me.id);
+  const request = findRequest(data, requestId);
+  const row = request && memberRow(request, me.id, data);
   const [mode, setMode] = useState('full');
   const [typed, setTyped] = useState('');
   const [justPaid, setJustPaid] = useState(0);

@@ -3,6 +3,6 @@
 export function activityKind(text) {
   if (/ (added to|removed from) /.test(text)) return 'Member';
   if (/ group (created|updated)$/.test(text)) return 'Group';
-  if (/ paid .* ₹|settled:/.test(text)) return 'Payment';
+  if (/ paid .*₹|settled:|settled outside/.test(text)) return 'Payment';
   return 'Expense';
 }

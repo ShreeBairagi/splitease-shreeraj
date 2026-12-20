@@ -1,6 +1,7 @@
 import { AppProvider, useApp } from './app/AppContext.jsx';
 import ActivityPage from './features/activity/ActivityPage.jsx';
 import LoginPage from './features/auth/LoginPage.jsx';
+import ProfilePage from './features/auth/ProfilePage.jsx';
 import ProfileDrawer from './features/auth/ProfileDrawer.jsx';
 import ExpenseFormPage from './features/expenses/ExpenseFormPage.jsx';
 import ExpensesPage from './features/expenses/ExpensesPage.jsx';
@@ -27,6 +28,7 @@ function Screens() {
     'expense-edit': <ExpenseFormPage />,
     settle: <SettlementsPage />,
     activity: <ActivityPage />,
+    profile: <ProfilePage />,
   };
 
   return (

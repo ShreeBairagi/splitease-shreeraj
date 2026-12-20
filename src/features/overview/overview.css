@@ -34,6 +34,44 @@ body.light {
   padding-top: 20px;
 }
 
+.overview__heading {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* phones: the buttons live in the header, so the copy in the heading row stays hidden */
+.overview__heading-actions {
+  display: none;
+}
+
+.overview__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+}
+
+.overview__group-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+}
+
+.overview__group {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.overview__group > .groups-card {
+  flex: 1;
+}
+
+.overview__group--desktop-only,
+.overview-row--desktop-only {
+  display: none;
+}
+
 .overview__intro {
   display: flex;
   flex-direction: column;
@@ -182,12 +220,6 @@ body.light {
 }
 
 /* ---------- cards ---------- */
-.overview__columns {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 14px;
-}
-
 .overview-card {
   display: flex;
   flex-direction: column;
@@ -440,8 +472,19 @@ body.light {
     padding-top: 32px;
   }
 
-  .overview-actions {
-    justify-content: flex-end;
+  .overview__heading {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .overview__heading-actions {
+    display: block;
+  }
+
+  .overview-actions .btn {
+    padding: 0 18px;
   }
 
   .overview__intro h1 {
@@ -463,9 +506,75 @@ body.light {
     line-height: 34px;
   }
 
-  .overview__columns {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .overview__row {
     gap: 16px;
-    align-items: start;
+  }
+
+  /* Recent Expenses | Recent Activity and Balance Overview | Demo note: two equal columns */
+  .overview__row,
+  .overview__row--balance {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+  }
+
+  .overview__row--main {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .overview__row--balance {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  }
+
+  .overview__group--desktop-only,
+  .overview-row--desktop-only {
+    display: flex;
+  }
+
+  .overview__groups {
+    gap: 10px;
+  }
+
+  /* the card grid takes the height left by the taller Spending card, so the columns end together */
+  .overview__group-grid {
+    flex: 1;
+    grid-auto-rows: 1fr;
+  }
+
+  .overview__group > .groups-card {
+    justify-content: space-between;
+    padding: 18px 20px;
+  }
+
+  /* Group cards fill the column: one card spans it all, two or more share it in two columns. */
+  .overview__group-grid {
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 16px;
+  }
+
+  .overview-card {
+    padding: 18px 20px;
+    gap: 10px;
+  }
+
+  .overview-list {
+    flex: 1;
+    gap: 8px;
+  }
+
+  .overview-demo {
+    justify-content: center;
+    padding: 18px 20px;
+    border-radius: 19px;
+  }
+
+  .overview-donut {
+    justify-content: space-between;
+  }
+}
+
+/* Groups (about two thirds) next to Spending by Category (one third) once there is room. */
+@media (min-width: 1100px) {
+  .overview__row--main {
+    grid-template-columns: minmax(0, 2fr) minmax(300px, 1fr);
   }
 }

@@ -26,7 +26,11 @@ export function calculateNetBalances({ memberIds, expenses, settlements }) {
   }
 
   // A recorded settlement moves money from the payer back to the person they owed.
+  // Payments linked to one expense (settlement.expenseId, see shared/payments.js) count like any
+  // other settlement, unless that expense was deleted: then the payment is ignored.
+  const expenseIds = new Set(expenses.map(expense => expense.id));
   for (const settlement of settlements) {
+    if (settlement.expenseId && !expenseIds.has(settlement.expenseId)) continue;
     if (Object.hasOwn(netPaise, settlement.from)) netPaise[settlement.from] += toPaise(settlement.amount);
     if (Object.hasOwn(netPaise, settlement.to)) netPaise[settlement.to] -= toPaise(settlement.amount);
   }

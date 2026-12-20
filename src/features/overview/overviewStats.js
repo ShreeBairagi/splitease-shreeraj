@@ -12,7 +12,8 @@ export function getAccountBalances(groups, userId, groupBalances) {
     if (balance > 0) owed += balance;
     else owe += -balance;
   }
-  return { owed, owe, net: owed - owe };
+  // round to paise so float noise never turns "All settled" into a tiny balance
+  return { owed, owe, net: Math.round((owed - owe) * 100) / 100 };
 }
 
 // Total spent per category, in the fixed category order, with each share of the grand total.

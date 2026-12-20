@@ -16,6 +16,9 @@ const NAV_KEY_BY_ROUTE = {
   'expense-new': 'expenses',
   'expense-edit': 'expenses',
   settle: 'settle',
+  // Activity and Profile are reached from the header on phones, so no bottom item is highlighted.
+  activity: null,
+  profile: null,
 };
 
 // The floating navigation from Figma: a pill with Overview / My Groups / Expenses and a separate

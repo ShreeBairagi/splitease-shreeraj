@@ -16,20 +16,26 @@ function Tile({ tone, icon, label, value, note, valueTone, onClick }) {
   );
 }
 
+// What the first tile says about the sign of the net balance (the amount itself is never signed).
+function describeNet(net) {
+  if (net > 0) return 'You are owed overall';
+  if (net < 0) return 'You owe overall';
+  return 'All settled';
+}
+
 // The four tiles at the top of Overview. Amounts are never negative: the wording says who owes whom.
 export default function StatTiles({ balances, groupCount, onViewGroups }) {
   const { net, owe, owed } = balances;
-  const netNote = net < 0 ? 'You owe overall, across all groups' : 'Across all groups';
 
   return (
     <div className="overview-tiles">
       <Tile
         tone="green"
         icon="net"
-        label="Total Net Balance"
-        value={`${net > 0 ? '+' : ''}${money(Math.abs(net))}`}
+        label="Net balance"
+        value={money(Math.abs(net))}
         valueTone={net > 0 ? 'green' : 'plain'}
-        note={netNote}
+        note={describeNet(net)}
       />
       <Tile tone="plain" icon="owe" label="You Owe" value={money(owe)} valueTone="plain" note="Pending debt to friends" />
       <Tile

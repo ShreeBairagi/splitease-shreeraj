@@ -5,8 +5,9 @@ import Avatar from '../components/Avatar.jsx';
 const ITEMS = [
   ['overview', '/', 'nav-overview', 'Overview'],
   ['groups', '/groups', 'nav-groups', 'My Groups'],
-  ['expenses', '/expenses', 'nav-expenses', 'Expenses'],
+  ['expenses', '/expenses', 'nav-expenses', 'All Expenses'],
   ['settle', '/settle', 'nav-settle', 'Settle Up'],
+  ['activity', '/activity', 'activity', 'Activity'],
 ];
 
 // Same mapping as the mobile bottom navigation (see BottomNav.jsx).
@@ -18,11 +19,13 @@ const NAV_KEY_BY_ROUTE = {
   'expense-new': 'expenses',
   'expense-edit': 'expenses',
   settle: 'settle',
+  activity: 'activity',
+  profile: 'profile',
 };
 
 // Left navigation for desktop (hidden on phones, where the bottom navigation is used instead).
 export default function Sidebar() {
-  const { me, route, navigate, profileOpen, setProfileOpen } = useApp();
+  const { me, route, navigate, signOut } = useApp();
   const active = NAV_KEY_BY_ROUTE[route.name];
 
   return (
@@ -41,12 +44,17 @@ export default function Sidebar() {
         <span className="app-header__name">SplitEasy.</span>
       </a>
 
+      <button className="btn btn--primary sidebar__add" onClick={() => navigate('/expenses/new')}>
+        <img src="assets/plus.svg" alt="" width="17" height="17" />
+        Add Expense
+      </button>
+
       <nav className="sidebar__nav" aria-label="Main navigation">
         <p className="sidebar__label">Workspace</p>
         {ITEMS.map(([key, path, icon, label]) => (
           <button
             key={key}
-            className={`sidebar__item ${active === key && !profileOpen ? 'is-active' : ''}`}
+            className={`sidebar__item ${active === key ? 'is-active' : ''}`}
             aria-current={active === key ? 'page' : undefined}
             onClick={() => navigate(path)}
           >
@@ -54,7 +62,11 @@ export default function Sidebar() {
             {label}
           </button>
         ))}
-        <button className={`sidebar__item ${profileOpen ? 'is-active' : ''}`} onClick={() => setProfileOpen(true)}>
+        <button
+          className={`sidebar__item ${active === 'profile' ? 'is-active' : ''}`}
+          aria-current={active === 'profile' ? 'page' : undefined}
+          onClick={() => navigate('/profile')}
+        >
           <Avatar user={me} size={22} />
           Profile
         </button>
@@ -65,14 +77,18 @@ export default function Sidebar() {
           <strong>Demo workspace</strong>
           <p>Explore freely. Trip changes reset on refresh.</p>
         </div>
-        <button className="sidebar__user" onClick={() => setProfileOpen(true)}>
-          <Avatar user={me} size={34} />
-          <span>
-            <strong>{me.name}</strong>
-            <small>Your profile</small>
-          </span>
-          <img src="assets/arrow-right.svg" alt="" width="14" height="14" />
-        </button>
+        <div className="sidebar__user">
+          <button className="sidebar__user-link" onClick={() => navigate('/profile')}>
+            <Avatar user={me} size={34} />
+            <span>
+              <strong>{me.name}</strong>
+              <small>Your profile</small>
+            </span>
+          </button>
+          <button className="sidebar__signout" aria-label="Sign out" onClick={signOut}>
+            <span className="icon sidebar__signout-icon" />
+          </button>
+        </div>
       </div>
     </aside>
   );

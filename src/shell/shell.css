@@ -395,36 +395,77 @@
     line-height: 17px;
   }
 
+  .sidebar__add {
+    width: 100%;
+    margin-bottom: 18px;
+    gap: 8px;
+  }
+
   .sidebar__user {
     display: flex;
     align-items: center;
+    gap: 4px;
+  }
+
+  .sidebar__user-link {
+    display: flex;
+    flex: 1;
+    align-items: center;
     gap: 10px;
+    min-width: 0;
     padding: 8px;
     border-radius: 12px;
     color: var(--text);
     text-align: left;
   }
 
-  .sidebar__user:hover {
+  .sidebar__user-link:hover,
+  .sidebar__signout:hover {
     background: var(--surface-raised);
   }
 
-  .sidebar__user span {
+  .sidebar__user-link span {
     flex: 1;
     min-width: 0;
   }
 
-  .sidebar__user strong,
-  .sidebar__user small {
+  .sidebar__user-link strong,
+  .sidebar__user-link small {
     display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 
-  .sidebar__user strong {
+  .sidebar__user-link strong {
     font-size: 14px;
   }
 
-  .sidebar__user small {
+  .sidebar__user-link small {
     color: var(--muted);
     font-size: 12px;
+  }
+
+  .sidebar__signout {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    color: var(--muted);
+  }
+
+  /* The arrow asset points out of the account row: used as the "leave" icon. */
+  .sidebar__signout-icon {
+    --icon: url(/assets/arrow-right.svg);
+    width: 18px;
+    height: 18px;
+  }
+
+  /* On desktop the page puts its own action buttons in its heading row. */
+  .app-header__extra {
+    display: none;
   }
 }

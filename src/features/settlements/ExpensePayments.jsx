@@ -7,7 +7,7 @@ import { memberRow, paymentStatus } from './settleModel.js';
 // "Expense payments": shared costs somebody paid for and asked others to pay back.
 // Tab 1 lists what the signed-in person still owes, tab 2 the requests they are collecting.
 export default function ExpensePayments({ owed, paid }) {
-  const { data, me, usersById, navigate } = useApp();
+  const { data, me, groups, usersById, navigate } = useApp();
   const [tab, setTab] = useState(owed.length || !paid.length ? 'owed' : 'paid');
 
   return (
@@ -32,30 +32,59 @@ export default function ExpensePayments({ owed, paid }) {
           <RequestRow
             key={request.id}
             title={request.title}
-            text={`Requested by ${usersById[request.paidBy]?.name || 'a member'} · ${money(request.amount)} split among ${participantCount(request)}`}
+            text={`${sourceLabel(request, groups)} · ${usersById[request.paidBy]?.name || 'A member'} paid ${money(request.amount)} · split among ${participantCount(request)}`}
             amount={`${money(due)} due`}
-            status={paymentStatus(memberRow(request, me.id, data.settlements))}
+            status={paymentStatus(memberRow(request, me.id, data))}
+            button="Pay"
             onView={() => navigate(`/settle/request/${request.id}`)}
           />
         ))}
       {tab === 'paid' &&
         paid.map(({ request, summary }) => (
-          <RequestRow
-            key={request.id}
-            title={request.title}
-            text={`You paid ${money(request.amount)} · split among ${participantCount(request)}`}
-            amount={`${money(summary.outstanding)} to collect`}
-            status={summary.collected > 0 ? 'Partly paid' : 'Unpaid'}
-            onView={() => navigate(`/settle/track/${request.id}`)}
-          />
+          <div className="settle-request-item" key={request.id}>
+            <RequestRow
+              title={request.title}
+              text={`${sourceLabel(request, groups)} · You paid ${money(request.amount)} · split among ${participantCount(request)}`}
+              amount={summary.outstanding > 0 ? `${money(summary.outstanding)} to collect` : 'All collected'}
+              status={summary.outstanding === 0 ? 'Paid' : summary.collected > 0 ? 'Part paid' : 'Pending'}
+              done={summary.outstanding === 0}
+              button="Details"
+              onView={() => navigate(`/settle/track/${request.id}`)}
+            />
+            <ul className="settle-people" aria-label={`Who paid for ${request.title}`}>
+              {summary.rows.map(row => (
+                <li className="settle-people__row" key={row.memberId}>
+                  <span className="settle-people__name">{usersById[row.memberId]?.name || 'Member'}</span>
+                  <span className={`settle-people__tag is-${row.status}`}>{PERSON_STATUS[row.status]}</span>
+                  <span className="settle-people__amount">
+                    {row.due > 0 ? `${money(row.due)} due` : money(row.paid)}
+                  </span>
+                  {row.due > 0 && (
+                    <button
+                      className="settle-people__action"
+                      onClick={() => navigate(`/settle/track/${request.id}/outside/${row.memberId}`)}
+                    >
+                      Mark as settled outside
+                    </button>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </div>
         ))}
       {tab === 'owed' && !owed.length && <p className="settle-requests__text">Nothing to pay right now.</p>}
-      {tab === 'paid' && !paid.length && <p className="settle-requests__text">No open expenses to collect.</p>}
+      {tab === 'paid' && !paid.length && <p className="settle-requests__text">You have not paid for any shared expense yet.</p>}
     </section>
   );
 }
 
-function RequestRow({ title, text, amount, status, onView }) {
+// Where a payment comes from: the group of an expense, or "Payment request".
+const sourceLabel = (request, groups) =>
+  request.groupId ? groups.find(group => group.id === request.groupId)?.name || 'Group expense' : 'Payment request';
+
+const PERSON_STATUS = { paid: 'Paid', partial: 'Part paid', unpaid: 'Pending' };
+
+function RequestRow({ title, text, amount, status, done, button = 'View request', onView }) {
   return (
     <div className="settle-request">
       <div className="settle-request__info">
@@ -65,10 +94,10 @@ function RequestRow({ title, text, amount, status, onView }) {
       <div className="settle-request__action">
         <div>
           <p className="settle-request__due">{amount}</p>
-          <p className="settle-request__status">{status}</p>
+          <p className={`settle-request__status ${done ? 'is-done' : ''}`}>{status}</p>
         </div>
         <button className="settle-pill-button" onClick={onView}>
-          View request
+          {button}
         </button>
       </div>
     </div>

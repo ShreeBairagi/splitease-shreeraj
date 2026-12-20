@@ -568,3 +568,136 @@ body.light {
   font-size: 13px;
   font-weight: 700;
 }
+
+/* ---------- Profile page (route /profile) ---------- */
+.profile-page {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-top: 20px;
+}
+
+.profile-page__heading h1 {
+  font-size: 28px;
+  line-height: 34px;
+  font-weight: 700;
+  letter-spacing: -0.9px;
+}
+
+.profile-page__heading p {
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 19px;
+}
+
+.profile-page__layout,
+.profile-page__forms {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* On the page the cards sit on the page background, so they use the card surface colour. */
+.profile-page .profile-card {
+  background: var(--surface);
+}
+
+.profile-summary {
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 24px 18px;
+  border-radius: 24px;
+  text-align: center;
+}
+
+.profile-summary > strong {
+  margin-top: 6px;
+  font-size: 22px;
+  line-height: 28px;
+  font-weight: 700;
+}
+
+.profile-summary__email {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.profile-summary .profile-preview {
+  justify-content: center;
+  margin-top: 10px;
+  padding-top: 14px;
+  border-top: 1px solid var(--surface-raised);
+}
+
+.profile-summary__signout {
+  width: 100%;
+  margin-top: 6px;
+}
+
+.profile-page .profile-card--form {
+  gap: 10px;
+  padding: 18px;
+  border-radius: 24px;
+}
+
+.profile-page .profile-card--form h3 {
+  font-size: 18px;
+  line-height: 24px;
+}
+
+.profile-page .profile-field input {
+  height: 44px;
+  background: var(--surface-raised);
+  font-size: 14px;
+}
+
+.profile-page .profile-field span {
+  font-size: 12px;
+}
+
+.profile-page .profile-button {
+  min-height: 44px;
+  padding: 0 22px;
+  font-size: 13px;
+}
+
+@media (min-width: 900px) {
+  .profile-page {
+    gap: 24px;
+    padding-top: 32px;
+  }
+
+  .profile-page__heading h1 {
+    font-size: 36px;
+    line-height: 42px;
+  }
+
+  .profile-page__layout {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 20px;
+  }
+
+  .profile-page__side {
+    flex: 0 0 min(320px, 34%);
+  }
+
+  .profile-page__forms {
+    flex: 1;
+    min-width: 0;
+    gap: 20px;
+  }
+
+  .profile-page .profile-card--form {
+    padding: 24px;
+  }
+
+  .profile-page .profile-button {
+    align-self: flex-start;
+  }
+}

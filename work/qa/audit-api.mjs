@@ -194,6 +194,40 @@ try {
   check('Request payments never change group balances', requestState.settlements.filter(item => item.requestId === requestId).every(item => item.groupId === null), 'groupId null');
   check('Request actions log newest-first activity for the people involved', requestState.activity[0].text.includes('settled outside') && requestState.activity[0].userIds.includes(riya.id) && requestState.activity.filter(item => item.requestId === requestId).length === 3, requestState.activity[0].text);
 
+  // Per-expense payments: every group expense is a payment request for the members who owe the payer.
+  const payGroup = await createGroup('QA per-expense payments', aman.id);
+  for (const user of [riya, karan]) await call(`/groups/${payGroup.id}/members`, 'POST', { name: user.name, email: user.email });
+  const cloth = (await addExpense({ groupId: payGroup.id, title: 'QA Cloth', amount: 3000, paidBy: aman.id, participants: [aman.id, riya.id, karan.id] })).data.expense;
+  const payExpense = body => call(`/payment-requests/${cloth.id}/payments`, 'POST', body);
+  const netOf = async userId => (await call(`/groups/${payGroup.id}/transfers`)).data.transfers.filter(item => item.from === userId).reduce((sum, item) => sum + item.amount, 0);
+  check('Group expense shares are due to the payer before any payment', await netOf(riya.id) === 1000 && await netOf(karan.id) === 1000, `riya=${await netOf(riya.id)}`);
+  const expensePart = await payExpense({ from: riya.id, amount: 400 });
+  check('Pay part against a group expense', expensePart.status === 201 && expensePart.data.remaining === 600 && expensePart.data.payment.expenseId === cloth.id && expensePart.data.payment.groupId === payGroup.id && expensePart.data.payment.to === aman.id, JSON.stringify(expensePart.data));
+  check('Group balance drops by the part payment', await netOf(riya.id) === 600 && await netOf(karan.id) === 1000, `riya=${await netOf(riya.id)}`);
+  const expenseOver = await payExpense({ from: riya.id, amount: 600.01 });
+  const expensePayer = await payExpense({ from: aman.id, amount: 5 });
+  const expenseOutsider = await payExpense({ from: neha.id, amount: 5 });
+  check('Reject overpaying an expense, the payer and non-participants', expenseOver.status === 409 && expensePayer.status === 400 && expenseOutsider.status === 400, `over=${expenseOver.status}; payer=${expensePayer.status}; outsider=${expenseOutsider.status}`);
+  const expenseFull = await payExpense({ from: riya.id, amount: 600 });
+  check('Pay the rest of an expense in full', expenseFull.status === 201 && expenseFull.data.remaining === 0 && await netOf(riya.id) === 0, JSON.stringify(expenseFull.data));
+  const expenseAgain = await payExpense({ from: riya.id, amount: 1 });
+  check('A paid-up expense share cannot be paid again', expenseAgain.status === 409, `status=${expenseAgain.status}`);
+  const expenseOutside = await payExpense({ from: karan.id, method: 'outside' });
+  check('Payer closes one member\'s expense share as settled outside', expenseOutside.status === 201 && expenseOutside.data.payment.method === 'outside' && expenseOutside.data.payment.amount === 1000 && await netOf(karan.id) === 0, JSON.stringify(expenseOutside.data));
+  const expenseState = (await call('/state')).data;
+  const expenseGroupTransfers = (await call(`/groups/${payGroup.id}/transfers`)).data;
+  check('After all payments the group has nothing left to settle', expenseGroupTransfers.transfers.length === 0 && expenseGroupTransfers.settled.length === 3, JSON.stringify(expenseGroupTransfers.transfers));
+  const paymentActivity = expenseState.activity.filter(item => item.expenseId === cloth.id);
+  check('Expense payments log newest-first activity in the group', paymentActivity.length === 3 && expenseState.activity[0].text.includes('settled outside') && expenseState.activity[0].groupId === payGroup.id && paymentActivity[1].text.startsWith('Riya paid ₹600 to Aman for QA Cloth') && paymentActivity[2].text.startsWith('Riya paid ₹400 to Aman for QA Cloth'), expenseState.activity.slice(0, 3).map(item => item.text).join(' / '));
+  check('Activity of an expense payment names both people', paymentActivity.every(item => item.userIds.includes(aman.id)) && paymentActivity.slice(1).every(item => item.userIds.includes(riya.id)), JSON.stringify(paymentActivity[1]?.userIds));
+  // A group-level "Mark as Settled" covers open expense shares first-in-first-out (shared/payments.js).
+  const cab = (await addExpense({ groupId: payGroup.id, title: 'QA Cab', amount: 300, paidBy: karan.id, participants: [aman.id, riya.id, karan.id] })).data.expense;
+  const mineOnly = await call(`/groups/${payGroup.id}/settle-all`, 'POST', { memberId: riya.id });
+  check('Mark as Settled can be limited to one member\'s transfers', mineOnly.status === 201 && mineOnly.data.settlements.length === 1 && mineOnly.data.settlements[0].from === riya.id && mineOnly.data.transfers.length === 1, JSON.stringify(mineOnly.data.settlements));
+  const afterMarked = await payExpense({ from: riya.id, amount: 1 }); // sanity: cloth stays closed
+  const cabPay = await call(`/payment-requests/${cab.id}/payments`, 'POST', { from: riya.id, amount: 1 });
+  check('A group settlement already covers that member\'s expense share', afterMarked.status === 409 && cabPay.status === 409, `cloth=${afterMarked.status}; cab=${cabPay.status}`);
+
   const isolated = await createGroup('QA isolated group', neha.id);
   await addExpense({ groupId: isolated.id, amount: 99, paidBy: neha.id, participants: [neha.id] });
   const afterIsolation = (await call('/state')).data;

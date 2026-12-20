@@ -1,14 +1,14 @@
 import Avatar from '../../components/Avatar.jsx';
 import { money } from '../../utils/format.js';
 
-// "+₹1,375" / "−₹3,125" like Figma. Zero shows as plain ₹0.
-function signedMoney(value) {
-  if (value > 0) return `+${money(value)}`;
-  if (value < 0) return `−${money(-value)}`;
-  return money(0);
+// Sign-free wording for what the signed-in user owes or is owed.
+function balanceText(balance) {
+  if (balance > 0) return `You are owed ${money(balance)}`;
+  if (balance < 0) return `You owe ${money(-balance)}`;
+  return 'Settled';
 }
 
-// Members with what each paid, their share and balance. A table on desktop, cards on mobile
+// Members table. Only the signed-in user's own row shows paid, share and balance. A table on desktop, cards on mobile
 // (the same markup; CSS rearranges the cells).
 export default function GroupMembers({ stats, meId }) {
   return (
@@ -24,15 +24,21 @@ export default function GroupMembers({ stats, meId }) {
         <span>Current balance</span>
       </div>
       <div className="gd-members__list">
-        {stats.map(({ user, paid, share, balance }) => (
-          <div className="gd-member" key={user.id}>
+        {stats.map(row => (
+          <div className="gd-member" key={row.user.id}>
             <div className="gd-member__who">
-              <Avatar user={user} size={31} className="gd-member__avatar" />
-              <strong>{user.id === meId ? `${user.name} (you)` : user.name}</strong>
+              <Avatar user={row.user} size={31} className="gd-member__avatar" />
+              <strong>{row.user.id === meId ? `${row.user.name} (you)` : row.user.name}</strong>
             </div>
-            <Stat label="Paid" value={money(paid)} />
-            <Stat label="Share" value={money(share)} />
-            <Stat label="Balance" value={signedMoney(balance)} positive={balance > 0} />
+            {row.private ? (
+              <span className="gd-member__private">Visible to them only</span>
+            ) : (
+              <>
+                <Stat label="Paid" value={money(row.paid)} />
+                <Stat label="Share" value={money(row.share)} />
+                <Stat label="Balance" value={balanceText(row.balance)} positive={row.balance > 0} />
+              </>
+            )}
           </div>
         ))}
       </div>

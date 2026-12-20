@@ -2,14 +2,15 @@ import { useApp } from '../../app/AppContext.jsx';
 import { describeSplit, summarizeRequest } from '../../../shared/payments.js';
 import { money } from '../../utils/format.js';
 import FlowScreen, { FlowCard, FlowDivider, FlowLine } from './FlowScreen.jsx';
+import { findRequest } from './settleModel.js';
 
-const TAGS = { paid: 'Paid', partial: 'Partly paid', unpaid: 'Unpaid' };
+const TAGS = { paid: 'Paid', partial: 'Part paid', unpaid: 'Pending' };
 
 // "Expenses I paid": the person who paid sees who has paid them back and can close a share that
 // was settled outside SplitEasy.
 export default function TrackRequestPage({ requestId }) {
   const { data, me, usersById, navigate } = useApp();
-  const request = (data.paymentRequests || []).find(item => item.id === requestId);
+  const request = findRequest(data, requestId);
   const backButton = (
     <button className="settle-flow-button" onClick={() => navigate('/settle')}>
       Back to Settle Up
@@ -22,7 +23,7 @@ export default function TrackRequestPage({ requestId }) {
     );
   }
 
-  const summary = summarizeRequest(request, data.settlements);
+  const summary = summarizeRequest(request, data);
   const nameOf = id => usersById[id]?.name || 'Member';
 
   return (

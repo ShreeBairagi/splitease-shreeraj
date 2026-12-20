@@ -5,19 +5,18 @@ import { money } from '../../utils/format.js';
 import { describeRecords } from './balanceText.js';
 
 // "Settlement Records": the transfers still to be paid (suggested) followed by the ones already
-// recorded. "Mark as Settled" records every suggested transfer; it does not move real money.
+// recorded. "Mark as Settled" records the suggested transfers that involve you; it does not move real money.
 export default function SettlementRecords({ group, summary }) {
-  const { run, busy, navigate } = useApp();
+  const { me, run, busy, navigate } = useApp();
   const pending = summary.transfers;
   const completed = summary.completed;
   const text = describeRecords({
     pendingCount: pending.length,
     completedCount: completed.length,
-    memberCount: group.members.length,
   });
   const allDone = pending.length === 0 && completed.length > 0;
 
-  const markSettled = () => run(() => settlementsApi.settleAll(group.id));
+  const markSettled = () => run(() => settlementsApi.settleAll(group.id, me.id));
 
   return (
     <section className="settle-card settle-records-card" aria-labelledby="settle-records-title">
@@ -49,7 +48,7 @@ export default function SettlementRecords({ group, summary }) {
       </div>
 
       <p className="settle-total">
-        {allDone ? 'Total settled' : 'Total to settle'}
+        {allDone ? 'Total settled' : 'Your total to settle'}
         <strong className={allDone ? 'is-done' : ''}>
           {money(allDone ? summary.settledTotal : summary.pendingTotal)}
         </strong>

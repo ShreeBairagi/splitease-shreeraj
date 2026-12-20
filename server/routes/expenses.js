@@ -116,6 +116,8 @@ router.delete('/expenses/:expenseId', (req, res) => {
   const expense = findById(db.expenses, req.params.expenseId);
   if (!expense) return res.status(404).json({ error: 'Expense not found.' });
   db.expenses = db.expenses.filter(item => item.id !== expense.id);
+  // Payments made against this expense go with it, so Settle Up has no leftovers.
+  db.settlements = db.settlements.filter(item => item.expenseId !== expense.id);
   logActivity(expense.groupId, `${expense.title} removed`);
   saveStore();
   return res.json({ deleted: true, expenseId: expense.id });

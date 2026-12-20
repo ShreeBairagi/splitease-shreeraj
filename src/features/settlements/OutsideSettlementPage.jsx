@@ -1,16 +1,17 @@
 import { useState } from 'react';
 import { useApp } from '../../app/AppContext.jsx';
-import { requestMemberRows, summarizeRequest } from '../../../shared/payments.js';
+import { summarizeRequest } from '../../../shared/payments.js';
 import { settlementsApi } from '../../services/settlements.js';
 import { money } from '../../utils/format.js';
 import FlowScreen, { FlowCard, FlowDivider, FlowLine } from './FlowScreen.jsx';
+import { findRequest, memberRow } from './settleModel.js';
 
 // Confirms that a member paid the person who paid in cash/UPI outside the app. Nothing is
 // transferred: the member's remaining balance for this one request is simply closed.
 export default function OutsideSettlementPage({ requestId, memberId }) {
   const { data, me, usersById, run, busy, navigate } = useApp();
-  const request = (data.paymentRequests || []).find(item => item.id === requestId);
-  const row = request && requestMemberRows(request, data.settlements).find(item => item.memberId === memberId);
+  const request = findRequest(data, requestId);
+  const row = request && memberRow(request, memberId, data);
   const [closedAmount, setClosedAmount] = useState(0);
   const memberName = usersById[memberId]?.name || 'Member';
   const trackPath = `/settle/track/${requestId}`;
@@ -31,7 +32,7 @@ export default function OutsideSettlementPage({ requestId, memberId }) {
   }
 
   if (closedAmount > 0) {
-    const summary = summarizeRequest(request, data.settlements);
+    const summary = summarizeRequest(request, data);
     return (
       <FlowScreen
         eyebrow="EXPENSES I PAID"

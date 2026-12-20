@@ -4,16 +4,19 @@
 //   Group settlements   POST /groups/:id/settlements   one payment between two members
 //                       POST /groups/:id/settle-all    mark every suggested transfer as paid
 //   Payment requests    POST /payment-requests         ask a few people to pay back a shared cost
-//                       POST /payment-requests/:id/payments   pay part/all, or close it "outside"
+//   Per-payment         POST /payment-requests/:id/payments   pay part/all, or close it "outside".
+//                       :id is a payment request OR a group expense id: every group expense is a
+//                       payment request for the members who owe the payer (shared/payments.js).
 //
-// Every action adds an entry to Recent activity. Payment requests belong to no group, so their
-// activity entries have groupId null and a `userIds` list of the people involved.
+// Every action adds an entry to Recent activity. Group expense payments are logged in the
+// expense's group; payment requests belong to no group, so their activity entries have groupId
+// null and a `userIds` list of the people involved.
 
 import { Router } from 'express';
 import { db, saveStore } from '../store.js';
 import { cleanName, findGroup, findUser, logActivity, newId } from '../helpers.js';
 import { getGroupBalances } from '../../shared/balances.js';
-import { dueFor } from '../../shared/payments.js';
+import { dueFor, findPayable } from '../../shared/payments.js';
 import { splitEvenly } from '../../shared/splits.js';
 
 const router = Router();
@@ -37,6 +40,18 @@ function logRequestActivity(request, text) {
     groupId: null,
     requestId: request.id,
     userIds: Object.keys(request.splits),
+    text,
+    date: 'Today',
+  });
+}
+
+// Activity for a payment against a group expense: visible to every member of that group.
+function logExpenseActivity(expense, userIds, text) {
+  db.activity.unshift({
+    id: newId('a'),
+    groupId: expense.groupId,
+    expenseId: expense.id,
+    userIds,
     text,
     date: 'Today',
   });
@@ -83,11 +98,15 @@ router.post('/groups/:groupId/settlements', (req, res) => {
   return res.status(201).json({ settlement, transfers: transfersFor(group) });
 });
 
-// "Mark as Settled": records every suggested transfer of the group as paid in one go.
+// "Mark as Settled": records the group's remaining suggested transfers as paid in one go.
+// Body { memberId } (optional) limits it to the transfers that person pays or receives.
 router.post('/groups/:groupId/settle-all', (req, res) => {
   const group = findGroup(req.params.groupId);
   if (!group) return res.status(404).json({ error: 'Group not found.' });
-  const transfers = transfersFor(group);
+  const memberId = req.body?.memberId ? String(req.body.memberId) : '';
+  const transfers = transfersFor(group).filter(
+    item => !memberId || item.from === memberId || item.to === memberId,
+  );
   if (!transfers.length) return res.status(409).json({ error: 'Nothing is left to settle.' });
 
   const settlements = transfers.map(transfer => ({
@@ -140,31 +159,32 @@ router.post('/payment-requests', (req, res) => {
 // Body: { from, amount, method }. method is 'app' (default) or 'outside'.
 // 'outside' closes the member's whole remaining balance without moving money in the app.
 router.post('/payment-requests/:requestId/payments', (req, res) => {
-  const request = findRequest(req.params.requestId);
-  if (!request) return res.status(404).json({ error: 'Payment request not found.' });
+  const found = findPayable(req.params.requestId, { expenses: db.expenses, paymentRequests: requestsList() });
+  if (!found) return res.status(404).json({ error: 'Payment request not found.' });
+  const { payable, kind } = found;
 
   const from = String(req.body.from || '');
   const method = req.body.method === 'outside' ? 'outside' : 'app';
-  const due = dueFor(request, from, db.settlements);
+  const due = dueFor(payable, from, db);
+  if (!payable.splits[from] || from === payable.paidBy) {
+    return res.status(400).json({ error: 'That person does not owe anything on this payment.' });
+  }
   const amountValue = method === 'outside' ? due : Number(req.body.amount);
   const amountPaise = Math.round(amountValue * 100);
-  if (!request.splits[from] || from === request.paidBy) {
-    return res.status(400).json({ error: 'That person does not owe anything on this request.' });
-  }
   if (!Number.isFinite(amountValue) || !Number.isSafeInteger(amountPaise) || amountPaise <= 0) {
     return res.status(400).json({ error: 'Invalid payment amount.' });
   }
   if (amountPaise > toPaise(due)) {
-    return res.status(409).json({ error: 'That is more than is still due on this request.' });
+    return res.status(409).json({ error: 'That is more than is still due on this payment.' });
   }
 
   const amount = amountPaise / 100;
   const payment = {
     id: newId('s'),
-    groupId: null,
-    requestId: request.id,
+    groupId: kind === 'expense' ? payable.groupId : null,
+    ...(kind === 'expense' ? { expenseId: payable.id } : { requestId: payable.id }),
     from,
-    to: request.paidBy,
+    to: payable.paidBy,
     amount,
     date: 'Today',
     method,
@@ -172,19 +192,13 @@ router.post('/payment-requests/:requestId/payments', (req, res) => {
   db.settlements.push(payment);
 
   const remaining = (toPaise(due) - amountPaise) / 100;
-  if (method === 'outside') {
-    logRequestActivity(
-      request,
-      `${nameOf(request.paidBy)} marked ${nameOf(from)}'s ${rupees(amount)} for ${request.title} as settled outside SplitEasy`,
-    );
-  } else if (remaining === 0) {
-    logRequestActivity(request, `${nameOf(from)} paid ${rupees(amount)} for ${request.title} in full`);
-  } else {
-    logRequestActivity(
-      request,
-      `${nameOf(from)} paid ${rupees(amount)} towards ${request.title} (${rupees(remaining)} left)`,
-    );
-  }
+  const text =
+    method === 'outside'
+      ? `${nameOf(payable.paidBy)} marked ${nameOf(from)}'s ${rupees(amount)} for ${payable.title} as settled outside SplitEasy`
+      : `${nameOf(from)} paid ${rupees(amount)} to ${nameOf(payable.paidBy)} for ${payable.title}` +
+        (remaining === 0 ? ' (paid in full)' : ` (${rupees(remaining)} left)`);
+  if (kind === 'expense') logExpenseActivity(payable, [from, payable.paidBy], text);
+  else logRequestActivity(payable, text);
   saveStore();
   return res.status(201).json({ payment, remaining });
 });

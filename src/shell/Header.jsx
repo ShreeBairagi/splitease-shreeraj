@@ -8,6 +8,12 @@ import Avatar from '../components/Avatar.jsx';
 export default function Header({ back, showTheme, extra }) {
   const { me, navigate, goBack, setProfileOpen, dark, setDark } = useApp();
 
+  // Desktop has a full Profile page; phones keep the slide-in drawer (Figma "Profile drawer").
+  const openProfile = () => {
+    if (window.matchMedia('(min-width: 900px)').matches) navigate('/profile');
+    else setProfileOpen(true);
+  };
+
   return (
     <header className="app-header">
       <div className="app-header__bar">
@@ -48,7 +54,7 @@ export default function Header({ back, showTheme, extra }) {
             <img src="assets/sun.svg" alt="" width="17" height="17" />
           </span>
         </button>
-        <button className="app-header__account" aria-label="Open profile" onClick={() => setProfileOpen(true)}>
+        <button className="app-header__account" aria-label="Open profile" onClick={openProfile}>
           <Avatar user={me} size={32} className="app-header__avatar" />
         </button>
       </div>

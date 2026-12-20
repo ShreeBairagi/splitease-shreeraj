@@ -12,6 +12,7 @@ import { useEffect, useState } from 'react';
 //   /expenses/:id/edit     expense-edit    { id }
 //   /settle                settle          { rest }  (anything after /settle/, for sub-screens)
 //   /activity              activity
+//   /profile               profile         (full page on desktop; phones use the profile drawer)
 const ROUTES = [
   ['overview', /^\/$/],
   ['groups', /^\/groups$/],
@@ -21,6 +22,7 @@ const ROUTES = [
   ['expense-edit', /^\/expenses\/([^/]+)\/edit$/, ['id']],
   ['settle', /^\/settle(?:\/(.*))?$/, ['rest']],
   ['activity', /^\/activity$/],
+  ['profile', /^\/profile$/],
 ];
 
 export function parseLocation(hash) {

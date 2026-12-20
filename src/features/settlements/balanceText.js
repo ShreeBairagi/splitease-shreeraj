@@ -8,31 +8,28 @@ export function numberWord(count, capital = false) {
   return capital ? word[0].toUpperCase() + word.slice(1) : word;
 }
 
-// Balances are never shown as negative numbers: the label says which way the money goes.
+// Balances are never shown with + or - signs: the label says which way the money goes.
 // `net` comes from shared/balances.js (positive = others owe this person).
-//   { label: 'Gets back', text: '+₹1,375', tone: 'positive' }
-//   { label: 'Owes',      text: '₹3,125',  tone: 'negative' }
-//   { label: 'Settled',   text: '₹0',      tone: 'neutral' }
+//   { label: 'You are owed', text: '₹1,375', tone: 'positive' }
+//   { label: 'You owe',      text: '₹3,125', tone: 'negative' }
+//   { label: 'All settled',  text: '₹0',     tone: 'neutral' }
 export function describeBalance(net) {
-  if (net > 0) return { label: 'Gets back', text: `+${money(net)}`, tone: 'positive' };
-  if (net < 0) return { label: 'Owes', text: money(-net), tone: 'negative' };
-  return { label: 'Settled', text: money(0), tone: 'neutral' };
+  if (net > 0) return { label: 'You are owed', text: money(net), tone: 'positive' };
+  if (net < 0) return { label: 'You owe', text: money(-net), tone: 'negative' };
+  return { label: 'All settled', text: money(0), tone: 'neutral' };
 }
 
-// Heading and sub text of the Settlement Records card.
-export function describeRecords({ pendingCount, completedCount, memberCount }) {
+// Heading and sub text of the Settlement Records card (only the signed-in person's transfers).
+export function describeRecords({ pendingCount, completedCount }) {
   if (pendingCount > 0) {
-    const verb = pendingCount === 1 ? 'transfer settles' : 'transfers settle';
+    const noun = pendingCount === 1 ? 'transfer involves' : 'transfers involve';
     return {
-      title: 'Suggested settlements',
-      text: `${numberWord(pendingCount, true)} ${verb} all ${numberWord(memberCount)} balances.`,
+      title: 'Your suggested settlements',
+      text: `${numberWord(pendingCount, true)} ${noun} you in this group.`,
     };
   }
   if (completedCount > 0) {
-    return {
-      title: 'Completed settlements',
-      text: `All ${numberWord(memberCount)} member balances are ${money(0)}.`,
-    };
+    return { title: 'Your completed settlements', text: `Your balance in this group is ${money(0)}.` };
   }
-  return { title: 'No settlements yet', text: 'Add an expense and the transfers will show up here.' };
+  return { title: 'No settlements yet', text: 'Nothing is owed to you or by you in this group.' };
 }

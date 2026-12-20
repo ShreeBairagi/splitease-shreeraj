@@ -18,8 +18,8 @@ export default function OverviewPage() {
   const groupIds = new Set(groups.map(group => group.id));
   const groupsById = Object.fromEntries(groups.map(group => [group.id, group]));
   const expenses = data.expenses.filter(item => groupIds.has(item.groupId));
-  const recentExpenses = [...expenses].sort((a, b) => String(b.date).localeCompare(String(a.date))).slice(0, 2);
-  const recentActivity = data.activity.filter(item => groupIds.has(item.groupId)).slice(0, 2);
+  const recentExpenses = [...expenses].sort((a, b) => String(b.date).localeCompare(String(a.date))).slice(0, 4);
+  const recentActivity = data.activity.filter(item => groupIds.has(item.groupId)).slice(0, 4);
   const transfers = groups.flatMap(group => groupBalances(group).transfers);
   const balances = getAccountBalances(groups, me.id, groupBalances);
 
@@ -37,44 +37,55 @@ export default function OverviewPage() {
   );
 
   return (
+    // Phones show the buttons in the header (Figma); desktop shows them beside the heading.
     <Screen showTheme headerExtra={actions} className="overview">
-      <div className="overview__intro">
-        <span className="overview__eyebrow">ACCOUNT OVERVIEW</span>
-        <h1>Hello, {me.name.split(' ')[0]}</h1>
-        <p>Here’s your shared expenses summary across all groups.</p>
+      <div className="overview__heading">
+        <div className="overview__intro">
+          <span className="overview__eyebrow">ACCOUNT OVERVIEW</span>
+          <h1>Hello, {me.name.split(' ')[0]}</h1>
+          <p>Here’s your shared expenses summary across all groups.</p>
+        </div>
+        <div className="overview__heading-actions">{actions}</div>
       </div>
 
       <StatTiles balances={balances} groupCount={groups.length} onViewGroups={() => navigate('/groups')} />
 
-      <section className="overview__groups">
-        <div className="overview__groups-head">
-          <h2>Your Groups</h2>
-          <button className="overview-link overview-link--arrow" onClick={() => navigate('/groups')}>
-            View all ({groups.length})
-            <img src="assets/arrow-right.svg" alt="" width="14" height="14" />
-          </button>
-        </div>
-        {groups.length ? (
-          <div className="groups-grid">
-            {groups.slice(0, 2).map(group => (
-              <GroupCard key={group.id} group={group} />
-            ))}
+      <div className="overview__row overview__row--main">
+        <section className="overview__groups">
+          <div className="overview__groups-head">
+            <h2>Your Groups</h2>
+            <button className="overview-link overview-link--arrow" onClick={() => navigate('/groups')}>
+              View all ({groups.length})
+              <img src="assets/arrow-right.svg" alt="" width="14" height="14" />
+            </button>
           </div>
-        ) : (
-          <p className="overview-empty">Create your first group to start splitting expenses.</p>
-        )}
-      </section>
-
-      <div className="overview__columns">
+          {groups.length ? (
+            <div className="overview__group-grid">
+              {/* phones show two cards (Figma); desktop has room for four */}
+              {groups.slice(0, 4).map((group, index) => (
+                <div key={group.id} className={`overview__group ${index >= 2 ? 'overview__group--desktop-only' : ''}`}>
+                  <GroupCard group={group} />
+                </div>
+              ))}
+            </div>
+          ) : (
+            <p className="overview-empty">Create your first group to start splitting expenses.</p>
+          )}
+        </section>
         <CategoryDonut expenses={expenses} onViewBreakdown={() => navigate('/expenses')} />
-        <RecentExpenses expenses={recentExpenses} groupsById={groupsById} onViewAll={() => navigate('/expenses')} />
-        <RecentActivity activity={recentActivity} onViewAll={() => navigate('/activity')} />
-        <BalanceOverview transfers={transfers} me={me} usersById={usersById} onSettle={() => navigate('/settle')} />
       </div>
 
-      <div className="overview-demo">
-        <strong>Demo workspace</strong>
-        <p>Explore freely. Trip changes reset on refresh.</p>
+      <div className="overview__row">
+        <RecentExpenses expenses={recentExpenses} groupsById={groupsById} onViewAll={() => navigate('/expenses')} />
+        <RecentActivity activity={recentActivity} onViewAll={() => navigate('/activity')} />
+      </div>
+
+      <div className="overview__row overview__row--balance">
+        <BalanceOverview transfers={transfers} me={me} usersById={usersById} onSettle={() => navigate('/settle')} />
+        <div className="overview-demo">
+          <strong>Demo workspace</strong>
+          <p>Explore freely. Trip changes reset on refresh.</p>
+        </div>
       </div>
 
       {creating && <GroupFormModal onClose={() => setCreating(false)} />}

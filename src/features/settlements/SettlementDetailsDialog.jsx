@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react';
 import { useApp } from '../../app/AppContext.jsx';
 import { money } from '../../utils/format.js';
 
-// The small "Settlement details" card from Figma: which transfers cover everyone's fair share.
+// The small "Settlement details" card from Figma: which transfers involve you.
 // Shows the transfers still to pay, or the completed ones once everything is settled.
 export default function SettlementDetailsDialog({ group, summary, onClose }) {
   const { usersById } = useApp();
@@ -33,8 +33,7 @@ export default function SettlementDetailsDialog({ group, summary, onClose }) {
           Settlement details
         </h2>
         <p className="settle-dialog__text">
-          These transfers cover the difference between what each person paid and their{' '}
-          {money(summary.equalShare)} fair share.
+          Your transfers in this group: they cover the difference between what you paid and your fair share.
         </p>
         <div className="settle-dialog__list">
           {transfers.map((item, index) => (

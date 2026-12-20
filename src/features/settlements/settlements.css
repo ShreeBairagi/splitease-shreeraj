@@ -1241,3 +1241,72 @@ body.light {
 .settle-share .settle-flow-button {
   flex-basis: 100%;
 }
+
+/* ---- per-person status under an expense you paid ---- */
+.settle-request-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.settle-people {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 8px 12px 10px;
+  border-radius: 12px;
+  background: var(--bg);
+  list-style: none;
+}
+
+.settle-people__row {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: center;
+  gap: 4px 10px;
+  font-size: 12px;
+  line-height: 17px;
+  color: var(--settle-soft);
+}
+
+.settle-people__name {
+  font-weight: 700;
+  color: var(--text-strong);
+}
+
+.settle-people__tag {
+  font-weight: 700;
+  color: var(--settle-peach);
+}
+
+.settle-people__tag.is-paid {
+  color: var(--green);
+}
+
+.settle-people__action {
+  grid-column: 1 / -1;
+  justify-self: start;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 100px;
+  background: var(--badge);
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+@media (min-width: 900px) {
+  .settle-people__row {
+    grid-template-columns: 1fr auto auto auto;
+  }
+
+  .settle-people__action {
+    grid-column: auto;
+  }
+}
+
+/* "Your balance" is a single row: let it use the whole card width */
+.settle-members-card .settle-member {
+  width: 100%;
+}

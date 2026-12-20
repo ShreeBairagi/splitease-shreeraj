@@ -4,12 +4,26 @@ import { summarizeGroup } from '../../../shared/balances.js';
 import Screen from '../../shell/Screen.jsx';
 import ExpensePayments from './ExpensePayments.jsx';
 import GroupHeading from './GroupHeading.jsx';
-import MemberBalances from './MemberBalances.jsx';
+import MyBalance from './MyBalance.jsx';
 import SettlementDetailsDialog from './SettlementDetailsDialog.jsx';
 import SettlementRecords from './SettlementRecords.jsx';
 import SummaryTiles from './SummaryTiles.jsx';
-import { requestsForPerson } from './settleModel.js';
+import { mySummary, requestsForPerson } from './settleModel.js';
 import './settlements.css';
+
+// What the person owes / is owed in all their groups together (zero or positive amounts).
+function totalsAcrossGroups(groups, data, meId) {
+  let owe = 0;
+  let owed = 0;
+  for (const group of groups) {
+    const net = summarizeGroup({ group, expenses: data.expenses, settlements: data.settlements }).members.find(
+      member => member.id === meId,
+    )?.net;
+    if (net < 0) owe -= net;
+    if (net > 0) owed += net;
+  }
+  return { owe, owed };
+}
 
 // The Settle Up screen: payment requests, then balances and settlement records of one group.
 export default function SettleUpHome({ detailsOpen }) {
@@ -18,16 +32,14 @@ export default function SettleUpHome({ detailsOpen }) {
   const group = groups.find(item => item.id === selectedId) || groups[0];
 
   const { owed, paid } = requestsForPerson({
-    requests: data.paymentRequests || [],
-    settlements: data.settlements,
+    data,
     meId: me.id,
   });
-  // Requests with nothing left to pay or collect are tucked away (the "completed" Figma frames).
-  const openPaid = paid.filter(item => item.summary.outstanding > 0);
-  const showRequests = owed.length > 0 || openPaid.length > 0;
+  const showRequests = owed.length > 0 || paid.length > 0;
 
-  const summary = group && summarizeGroup({ group, expenses: data.expenses, settlements: data.settlements });
-  const myNet = summary?.members.find(member => member.id === me.id)?.net || 0;
+  // Everything below is the signed-in person's own view of the selected group.
+  const summary = group && mySummary(summarizeGroup({ group, expenses: data.expenses, settlements: data.settlements }), me.id);
+  const totals = totalsAcrossGroups(groups, data, me.id);
 
   return (
     <Screen>
@@ -38,7 +50,7 @@ export default function SettleUpHome({ detailsOpen }) {
               <p className="settle-eyebrow">PAYMENTS</p>
               <h1 className="settle-title">Settle Up</h1>
             </div>
-            <ExpensePayments owed={owed} paid={openPaid} />
+            <ExpensePayments owed={owed} paid={paid} />
           </>
         )}
         {group ? (
@@ -51,9 +63,9 @@ export default function SettleUpHome({ detailsOpen }) {
               onChange={setSelectedId}
               asPageTitle={!showRequests}
             />
-            <SummaryTiles summary={summary} myNet={myNet} />
+            <SummaryTiles summary={summary} owe={totals.owe} owed={totals.owed} />
             <div className="settle-columns">
-              <MemberBalances summary={summary} />
+              <MyBalance summary={summary} />
               <SettlementRecords group={group} summary={summary} />
             </div>
           </>
