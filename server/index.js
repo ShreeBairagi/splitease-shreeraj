@@ -82,6 +82,7 @@ app.patch('/api/groups/:groupId', (req, res) => {
   if (req.body.startDate !== undefined) group.startDate = req.body.startDate;
   if (req.body.endDate !== undefined) group.endDate = req.body.endDate;
   if (req.body.dates !== undefined) group.dates = req.body.dates;
+  db.activity.unshift({ id: `a-${crypto.randomUUID()}`, groupId: group.id, text: `${group.name} group updated`, date: 'Today' });
   saveStore();
   res.json({ group });
 });
@@ -187,7 +188,9 @@ app.delete('/api/groups/:groupId/members/:userId', (req, res) => {
   if (group.members.length === 1) return res.status(409).json({ error: 'A group must have at least one member.' });
   const hasHistory = db.expenses.some(item => item.groupId === group.id && (item.paidBy === userId || Object.hasOwn(item.splits || {}, userId))) || db.settledPairs.some(item => item.groupId === group.id && (item.from === userId || item.to === userId));
   if (hasHistory) return res.status(409).json({ error: 'This member has expense or settlement history and cannot be removed.' });
+  const removedMember = byId(db.users, userId);
   group.members = group.members.filter(id => id !== userId);
+  db.activity.unshift({ id: `a-${crypto.randomUUID()}`, groupId: group.id, text: `${removedMember?.name || 'A member'} removed from ${group.name}`, date: 'Today' });
   saveStore();
   res.json({ group });
 });
@@ -218,6 +221,7 @@ app.post('/api/groups/:groupId/settlements', (req, res) => {
   if (!transfer || amount > transfer.amount) return res.status(409).json({ error: 'That settlement amount is no longer outstanding.' });
   const settlement = { id: `s-${crypto.randomUUID()}`, groupId: group.id, from, to, amount: Math.round(amount * 100) / 100, date: 'Today' };
   db.settledPairs.push(settlement);
+  db.activity.unshift({ id: `a-${crypto.randomUUID()}`, groupId: group.id, text: `${byId(db.users, from)?.name || 'A member'} settled ${byId(db.users, to)?.name || 'a member'}`, date: 'Today' });
   saveStore();
   res.status(201).json({ settlement, transfers: outstandingTransfers(group.id) });
 });
