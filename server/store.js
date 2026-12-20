@@ -3,7 +3,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
-const dataFile = path.join(here, 'data', 'mock-db.json');
+const dataFile = process.env.VERCEL ? path.join('/tmp', 'spliteasy-mock-db.json') : path.join(here, 'data', 'mock-db.json');
 const seedFile = path.join(here, 'data', 'seed.json');
 
 export function loadStore() {
