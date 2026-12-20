@@ -1,25 +1,16 @@
-# SplitEasy MERN mockup
+# React + Vite
 
-This is a React + Express version of the SplitEasy frontend. The backend currently uses a local JSON file so the product can demonstrate multiple users and shared group updates before MongoDB is connected.
+This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
-## Run locally
+Currently, two official plugins are available:
 
-1. Run `npm install` once.
-2. Run `npm run dev`.
-3. Open the `Local` URL printed by Vite in the terminal. If port `5173` is already occupied, Vite automatically selects the next available port.
+- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
+- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
 
-Vite serves the React app and proxies `/api` requests to the Express server on port `4300`. For a production-style local run, use `npm run build` and then `npm start`; Express serves the built frontend and API.
+## React Compiler
 
-## Mock user flows
+The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
 
-- Sign in as one of the seeded users or create a local preview account.
-- Use **Preview as** in the top bar to view the app as another user.
-- Add someone in **Group members**. That person then appears in later expense split forms.
-- Add an expense, choose its payer and the members sharing it, and view the resulting personal balances and settlement suggestions.
-- Profile edits, groups, members, expenses, and settlements are saved to `server/data/mock-db.json` and can be reset by stopping the server and deleting that generated file. The next server start copies fresh data from `server/data/seed.json`.
+## Expanding the ESLint configuration
 
-## Current mockup limits
-
-There is no MongoDB connection, real authentication, password verification, email invitation, or multi-server synchronization yet. Sign-in is a local preview selector. The JSON file is shared by users of this running copy of the app, but it is not safe for production.
-
-The REST boundary lives under `/api`. When MongoDB is introduced, replace the file-backed data adapter with MongoDB/Mongoose models for `User`, `Group`, `Expense`, and `Settlement`, while keeping the React screens and their API calls. The main membership relationship is `Group.members` referencing user IDs; expenses store a payer ID and a map of participant IDs to their currency shares.
+If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
