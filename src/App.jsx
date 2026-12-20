@@ -2,6 +2,7 @@ import { AppProvider, useApp } from './app/AppContext.jsx';
 import ActivityPage from './features/activity/ActivityPage.jsx';
 import LoginPage from './features/auth/LoginPage.jsx';
 import ProfilePage from './features/auth/ProfilePage.jsx';
+import RegisterPage from './features/auth/RegisterPage.jsx';
 import ProfileDrawer from './features/auth/ProfileDrawer.jsx';
 import ExpenseFormPage from './features/expenses/ExpenseFormPage.jsx';
 import ExpensesPage from './features/expenses/ExpensesPage.jsx';
@@ -17,7 +18,7 @@ function Screens() {
   if (!loaded) {
     return <p style={{ padding: 24 }}>{notice || 'Loading SplitEasy…'}</p>;
   }
-  if (!me) return <LoginPage />;
+  if (!me) return route.name === 'register' ? <RegisterPage /> : <LoginPage />;
 
   const pages = {
     overview: <OverviewPage />,
@@ -29,6 +30,9 @@ function Screens() {
     settle: <SettlementsPage />,
     activity: <ActivityPage />,
     profile: <ProfilePage />,
+    // Signed-in people who open the sign-in or sign-up address land on the Overview.
+    login: <OverviewPage />,
+    register: <OverviewPage />,
   };
 
   return (
