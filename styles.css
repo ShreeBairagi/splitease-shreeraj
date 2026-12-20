@@ -120,3 +120,6 @@ body{background:var(--bg)}
 .split-total{text-align:right}
 .neutral{color:var(--text)}
 
+
+/* Keep a clear, consistent gap between list search fields and their results. */
+.mern-app .expense-search{display:block;width:100%;max-width:none;margin:12px 0 0;padding-bottom:20px}
