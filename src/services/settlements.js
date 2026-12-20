@@ -9,6 +9,8 @@ export const settlementsApi = {
   // Pays part or all of ONE payment: `id` is a group expense id or a payment request id.
   // Body: { from, amount, method: 'app' | 'outside' }.
   pay: (requestId, body) => request(`/payment-requests/${requestId}/payments`, { method: 'POST', body }),
+  // "Ping": the person who is owed reminds one member to pay. Body: { from, to }.
+  remind: (payableId, body) => request(`/payment-requests/${payableId}/remind`, { method: 'POST', body }),
   // Asks people to pay back a shared cost: { title, amount, paidBy, participants }.
   createRequest: body => request('/payment-requests', { method: 'POST', body }),
 };

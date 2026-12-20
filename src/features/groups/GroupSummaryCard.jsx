@@ -1,5 +1,6 @@
 import Avatar from '../../components/Avatar.jsx';
 import { formatDateRange, money } from '../../utils/format.js';
+import BudgetAlert from './BudgetAlert.jsx';
 import DetailsIcon from './DetailsIcon.jsx';
 
 const MAX_AVATARS = 5;
@@ -43,6 +44,7 @@ export default function GroupSummaryCard({ group, members, spent, percent }) {
           <div className="gd-budget__fill" style={{ width: `${percent}%` }} />
         </div>
       </div>
+      <BudgetAlert group={group} spent={spent} />
     </section>
   );
 }

@@ -2,6 +2,7 @@ import { useRef, useState } from 'react';
 import { useApp } from '../../app/AppContext.jsx';
 import Screen from '../../shell/Screen.jsx';
 import { expensesApi } from '../../services/expenses.js';
+import BudgetAlert from '../groups/BudgetAlert.jsx';
 import DeleteExpenseModal from './DeleteExpenseModal.jsx';
 import { AmountField, CategoryField, DateField, TitleField } from './ExpenseFields.jsx';
 import ExpenseSummary from './ExpenseSummary.jsx';
@@ -15,7 +16,7 @@ import './expense-form.css';
 // The Add / Edit expense screen (Figma Add Expense, desktop and mobile). Mobile stacks the
 // cards; desktop puts the details and "Paid by" on the left and the split and summary on the right.
 export default function ExpenseForm({ expense, startGroupId }) {
-  const { groups, me, usersById, busy, run, goBack, navigate } = useApp();
+  const { data, groups, me, usersById, busy, run, goBack, navigate } = useApp();
   const isDesktop = useMediaQuery('(min-width: 900px)');
   const [confirmingDelete, setConfirmingDelete] = useState(false);
   const formRef = useRef(null);
@@ -91,6 +92,8 @@ export default function ExpenseForm({ expense, startGroupId }) {
           <h1>{title}</h1>
           {chip}
         </div>
+
+        <BudgetAlert group={form.group} expenses={data.expenses} amount={form.amountPaise / 100} excludeId={expense?.id} />
 
         {isDesktop ? (
           <div className="expense-form__columns">

@@ -18,6 +18,22 @@ Vite serves the React app and proxies `/api` requests to the Express server on p
 - Add an expense, choose its payer and the members sharing it, and view the resulting personal balances and settlement suggestions.
 - Profile edits, groups, members, expenses, and settlements are saved to `server/data/mock-db.json` and can be reset by stopping the server and deleting that generated file. The next server start copies fresh data from `server/data/seed.json`.
 
+## The money workflow (what each screen does)
+
+- **Add an expense** (say Aman pays ₹4,000 among 4): it appears in *All Expenses* for everyone in the group, each person's row says only what it means for them ("You are owed ₹3,000" / "You owe ₹1,000"), and the group's activity log gets an entry.
+- **Settle Up** shows two totals, *You owe* and *You are owed*, then a list of people for each. Tap a person to open their page (`#/settle/person/:id`): **Unpaid** and **Paid** tabs, one row per expense.
+  - Something you owe: **Pay** opens the pay screen with *Pay in full* or *Pay part*.
+  - Something you are owed: **Remind** (ping, once per expense per person per day) or **Close** (they paid outside the app; the payer confirms).
+  - *Expenses I paid* shows "1/3 paid" per expense; *Settlement history* lists past payments, filterable by group.
+- **Privacy:** each person sees only their own calculation. Payments and reminders are activity entries with `userIds`, so only the two people involved see them; "expense added" and "over budget" entries are for the whole group.
+- **Budget alert:** the Add / Edit expense screen warns before saving when the expense would put the group over its budget (it never blocks saving); the group page, group card and Overview show an "Over budget" message; the activity log gets "Goa Trip 2026 is ₹X over its budget". The rule is `shared/budget.js`.
+
+### What stays in the frontend and what moves to the backend
+
+Stays in the frontend (React, `src/`): every screen and its layout, wording, the Unpaid / Paid tabs, the totals and people lists (`src/features/settlements/settleModel.js`), the personal line on expense rows, the budget warning while typing, the button states (Reminded, disabled while saving) and the rule for who sees which activity entry on screen.
+
+Moves to the backend when MongoDB is added (`server/`, same URLs so the screens do not change): saving everything permanently (the live site currently keeps data in temporary storage), real sign-in with hashed passwords and a session or token (sign-in is a preview selector today), **enforcing privacy on the server** (today `/api/state` sends everything and the screens hide what is not yours), checking who is allowed to do what (only the payer may remind or close, only members of a group may add to it, all from the signed-in user instead of a `from` in the request), saving a payment and its activity entry in one step so two people paying at once stay correct, sending the actual reminder (push or email) and limiting it to one per day, writing the activity entries and the over-budget entry on every change, real timestamps instead of "Today", and paging long lists.
+
 ## Current mockup limits
 
 There is no MongoDB connection, real authentication, password verification, email invitation, or multi-server synchronization yet. Sign-in is a local preview selector. The JSON file is shared by users of this running copy of the app, but it is not safe for production.
@@ -41,7 +57,7 @@ src/
     overview/                Home: balance tiles, your groups, spending donut, recent lists
     groups/                  My Groups, group card, create/edit group form, Group Details page, Add members dialog
     expenses/                All Expenses list, Add/Edit expense page, the four split inputs, delete confirmation
-    settlements/             Settle Up, member balances, settlement records, payment requests, part payments
+    settlements/             Settle Up (owe / owed people), person page, pay, remind, close, history
     activity/                Activity Log page
     auth/                    Login page, profile drawer, "Preview as"
   services/                  EVERY call to the backend, one file per feature (change these for a new API)
@@ -75,9 +91,10 @@ work/qa/audit-api.mjs        API audit: run `node work/qa/audit-api.mjs`
 user        { id, name, email, avatarUrl, role }
 group       { id, name, startDate, endDate, budget, members: [userId] }
 expense     { id, groupId, title, category, amount, date, paidBy, splitMethod, splits: { userId: amount } }
-settlement  { id, groupId, from, to, amount, date }       a part payment or outside settlement also has requestId, method
+settlement  { id, groupId, from, to, amount, date }       a payment for one expense also has expenseId (or requestId), method 'app' | 'outside'
+reminder    { id, payableId, from, to, amount, at }       "ping" from the person owed to one member
 paymentRequest { id, title, amount, date, paidBy, splitMethod, splits }
-activity    { id, groupId, text, date }                   newest first
+activity    { id, groupId, text, date, userIds? }         newest first; with userIds only those people see it
 ```
 
 Balances are never stored. They are calculated from expenses and settlements, so editing or deleting an expense or recording a settlement always leaves them correct. Groups have no maximum size.

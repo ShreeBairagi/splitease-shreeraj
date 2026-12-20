@@ -3,6 +3,7 @@
 import { Router } from 'express';
 import { db, saveStore } from '../store.js';
 import { cleanName, findById, findGroup, findUser, logActivity, newId } from '../helpers.js';
+import { budgetCheck } from '../../shared/budget.js';
 import { EXPENSE_CATEGORIES, SPLIT_METHODS, calculateSplits, defaultRules } from '../../shared/splits.js';
 
 const router = Router();
@@ -17,6 +18,15 @@ function readIsoDate(value) {
 }
 
 const todayIso = () => new Date().toISOString().slice(0, 10);
+
+const rupees = amount =>
+  new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 2, minimumFractionDigits: 0 }).format(amount);
+
+// Adds a group-wide "over budget" line to the activity log when the group's spending is above its budget.
+function logIfOverBudget(group) {
+  const { over, overBy } = budgetCheck(group, db.expenses);
+  if (over) logActivity(group.id, `${group.name} is ${rupees(overBy)} over its budget`);
+}
 
 // Checks the request body and works out the saved fields for one expense.
 // Returns { fields } or { error }. `defaultSplitMethod` is used when the request has none.
@@ -90,7 +100,12 @@ router.post('/expenses', (req, res) => {
   };
   if (fields.rules) expense.rules = fields.rules;
   db.expenses.unshift(expense);
-  logActivity(group.id, `${fields.title} added by ${findUser(fields.paidBy)?.name || 'a member'}`);
+  const people = Object.keys(fields.splits).length;
+  logActivity(
+    group.id,
+    `${fields.title} (${rupees(fields.amount)}) added by ${findUser(fields.paidBy)?.name || 'a member'}, split among ${people}`,
+  );
+  logIfOverBudget(group);
   saveStore();
   return res.status(201).json({ expense });
 });
@@ -108,6 +123,7 @@ router.patch('/expenses/:expenseId', (req, res) => {
   delete expense.rules; // replaced below when the new method has rules
   Object.assign(expense, fields);
   logActivity(group.id, `${fields.title} updated`);
+  logIfOverBudget(group);
   saveStore();
   return res.json({ expense });
 });
@@ -118,6 +134,7 @@ router.delete('/expenses/:expenseId', (req, res) => {
   db.expenses = db.expenses.filter(item => item.id !== expense.id);
   // Payments made against this expense go with it, so Settle Up has no leftovers.
   db.settlements = db.settlements.filter(item => item.expenseId !== expense.id);
+  db.reminders = (db.reminders || []).filter(item => item.payableId !== expense.id);
   logActivity(expense.groupId, `${expense.title} removed`);
   saveStore();
   return res.json({ deleted: true, expenseId: expense.id });

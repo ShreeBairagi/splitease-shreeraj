@@ -3,25 +3,36 @@ import { useApp } from '../../app/AppContext.jsx';
 import Screen from '../../shell/Screen.jsx';
 import GroupCard from '../groups/GroupCard.jsx';
 import GroupFormModal from '../groups/GroupFormModal.jsx';
+import { canSeeActivity } from '../activity/visibility.js';
 import CategoryDonut from './CategoryDonut.jsx';
 import { BalanceOverview, RecentActivity, RecentExpenses } from './RecentLists.jsx';
 import StatTiles from './StatTiles.jsx';
-import { getAccountBalances } from './overviewStats.js';
+import BudgetAlert from '../groups/BudgetAlert.jsx';
+import { settleOverview } from '../settlements/settleModel.js';
 import './overview.css';
 
 // Overview (dashboard): account-wide balances, the person's groups, spending by category and
 // the latest expenses and activity. Everything is worked out from the data in useApp().
 export default function OverviewPage() {
-  const { data, me, groups, usersById, groupBalances, navigate } = useApp();
+  const { data, me, groups, usersById, navigate } = useApp();
   const [creating, setCreating] = useState(false);
 
   const groupIds = new Set(groups.map(group => group.id));
   const groupsById = Object.fromEntries(groups.map(group => [group.id, group]));
   const expenses = data.expenses.filter(item => groupIds.has(item.groupId));
   const recentExpenses = [...expenses].sort((a, b) => String(b.date).localeCompare(String(a.date))).slice(0, 4);
-  const recentActivity = data.activity.filter(item => groupIds.has(item.groupId)).slice(0, 4);
-  const transfers = groups.flatMap(group => groupBalances(group).transfers);
-  const balances = getAccountBalances(groups, me.id, groupBalances);
+  const recentActivity = data.activity.filter(item => canSeeActivity(item, me.id, groupIds)).slice(0, 4);
+  // Same numbers as Settle Up: worked out expense by expense for the signed-in person.
+  const settle = settleOverview(data, me.id);
+  const transfers = [
+    ...settle.owe.map(item => ({ from: me.id, to: item.personId, amount: item.total })),
+    ...settle.owed.map(item => ({ from: item.personId, to: me.id, amount: item.total })),
+  ];
+  const balances = {
+    owed: settle.owedTotal,
+    owe: settle.oweTotal,
+    net: Math.round((settle.owedTotal - settle.oweTotal) * 100) / 100,
+  };
 
   const actions = (
     <div className="overview-actions">
@@ -47,6 +58,10 @@ export default function OverviewPage() {
         </div>
         <div className="overview__heading-actions">{actions}</div>
       </div>
+
+      {groups.map(group => (
+        <BudgetAlert key={group.id} group={group} expenses={data.expenses} />
+      ))}
 
       <StatTiles balances={balances} groupCount={groups.length} onViewGroups={() => navigate('/groups')} />
 

@@ -1,8 +1,9 @@
+import { formatShortDate } from '../expenses/expenseDates.js';
 import { iconFor } from '../expenses/categories.js';
 import { money } from '../../utils/format.js';
 
-const shortDate = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });
-const formatShort = value => (value ? shortDate.format(new Date(`${String(value).slice(0, 10)}T00:00:00Z`)) : '');
+// Dates may be "2026-12-25", "25 Dec" or "Today"; formatShortDate reads all of them and never throws.
+const formatShort = value => formatShortDate(value);
 
 function SectionHead({ title, subtitle, action, onAction }) {
   return (

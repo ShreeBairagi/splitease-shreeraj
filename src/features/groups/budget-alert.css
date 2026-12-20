@@ -1,0 +1,38 @@
+/* "Over budget" message: warm red on both themes. */
+:root {
+  --alert-bg: #3a1f1f;
+  --alert-text: #ffb4ab;
+}
+
+body.light {
+  --alert-bg: #fde3df;
+  --alert-text: #9b2c1f;
+}
+
+.budget-alert {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--alert-bg);
+  color: var(--alert-text);
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.budget-alert strong {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.budget-alert--tag {
+  display: inline-flex;
+  flex-direction: row;
+  padding: 3px 9px;
+  border-radius: 100px;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 15px;
+}

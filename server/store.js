@@ -8,7 +8,8 @@
 //   groups       { id, name, startDate, endDate, budget, members: [userId] }
 //   expenses     { id, groupId, title, category, amount, date, paidBy, splitMethod, splits: { userId: amount } }
 //   settlements  { id, groupId, from, to, amount, date }
-//   activity     { id, groupId, text, date }   (newest first)
+//   activity     { id, groupId, text, date, userIds? }   (newest first; userIds = only those people see it)
+//   reminders    { id, payableId, from, to, amount, at }   ("ping": the person owed asks for payment)
 
 import fs from 'node:fs';
 import path from 'node:path';
@@ -28,6 +29,8 @@ function upgradeOldShape(data) {
   delete data.settledPairs;
   data.settlements ??= [];
   data.activity ??= [];
+  data.reminders ??= [];
+  data.paymentRequests ??= [];
   // Date text is now worked out from startDate and endDate instead of being stored.
   for (const group of data.groups) delete group.dates;
   return data;

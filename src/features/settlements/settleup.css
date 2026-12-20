@@ -1,0 +1,420 @@
+/* Settle Up overview, person page and the small buttons they share. Plain, lots of space,
+   in the app's dark Material 3 look (colours come from tokens.css). */
+
+.su-page,
+.su-person {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-top: 14px;
+}
+
+.su-eyebrow {
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 14px;
+  color: var(--eyebrow);
+}
+
+.su-title {
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 38px;
+  color: var(--text-strong);
+}
+
+.su-sub {
+  margin-top: 2px;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--muted);
+}
+
+.is-green {
+  color: var(--green);
+}
+
+/* ----- the two totals ----- */
+.su-totals {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.su-total {
+  padding: 16px;
+  border-radius: var(--radius-card);
+  background: var(--surface);
+}
+
+.su-total__label {
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 16px;
+  color: var(--muted);
+}
+
+.su-total__value {
+  margin-top: 6px;
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 32px;
+  color: var(--text-strong);
+}
+
+.su-total__text {
+  margin-top: 4px;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--muted);
+}
+
+.su-settled {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 16px;
+  border-radius: var(--radius-card);
+  background: var(--surface-green);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--green);
+}
+
+/* ----- cards and lists ----- */
+.su-columns {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.su-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px;
+  border-radius: var(--radius-card);
+  background: var(--surface);
+}
+
+.su-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.su-card__title {
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 24px;
+  color: var(--text-strong);
+}
+
+.su-list {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.su-list > li + li {
+  border-top: 1px solid var(--surface-raised);
+}
+
+.su-empty {
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--muted);
+}
+
+.su-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+.su-select select {
+  min-height: 40px;
+  max-width: 170px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--surface-raised);
+  color: var(--text);
+  font: inherit;
+  font-size: 13px;
+}
+
+/* a person (or an expense) you can tap */
+.su-person-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 64px;
+  padding: 10px 0;
+  text-align: left;
+  color: var(--text);
+}
+
+.su-person-row__text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.su-person-row__text strong {
+  font-size: 15px;
+  line-height: 21px;
+  color: var(--text-strong);
+}
+
+.su-person-row__text span {
+  font-size: 12px;
+  line-height: 17px;
+  color: var(--muted);
+}
+
+.su-person-row__text .su-person-row__ping {
+  font-weight: 700;
+  color: var(--settle-peach, var(--accent));
+}
+
+.su-person-row__amount {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-strong);
+}
+
+.su-person-row__chevron {
+  font-size: 22px;
+  color: var(--muted);
+}
+
+.su-progress {
+  padding: 3px 9px;
+  border-radius: 100px;
+  background: var(--badge);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--badge-text);
+  white-space: nowrap;
+}
+
+.su-progress.is-done {
+  background: var(--green-badge);
+  color: var(--green);
+}
+
+.su-history {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+}
+
+.su-history__text {
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 20px;
+  color: var(--text-strong);
+}
+
+.su-history__meta {
+  font-size: 12px;
+  line-height: 17px;
+  color: var(--muted);
+}
+
+.su-history__amount {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-strong);
+}
+
+/* ----- buttons ----- */
+.su-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 16px;
+  border-radius: 100px;
+  background: var(--badge);
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.su-button--primary {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.su-button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+/* ----- one person (like the payments app: avatar, headline, big amount, chips, list) ----- */
+.su-back {
+  align-self: flex-start;
+  display: none;
+  width: 40px;
+  height: 40px;
+}
+
+.su-person__hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 0 16px;
+  border-bottom: 1px solid var(--surface-raised);
+  text-align: center;
+}
+
+.su-person__line {
+  margin-top: 8px;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-strong);
+}
+
+.su-person__amount {
+  font-size: 44px;
+  font-weight: 700;
+  line-height: 52px;
+  color: var(--text-strong);
+}
+
+.su-person__note {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.su-chips {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.su-chip {
+  min-height: 44px;
+  padding: 0 22px;
+  border: 1px solid var(--muted);
+  border-radius: 100px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.su-chip.is-active {
+  border-color: transparent;
+  background: var(--badge);
+  color: var(--accent);
+}
+
+.su-deal {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 0;
+}
+
+.su-deal__main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.su-deal__title {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 22px;
+  color: var(--text-strong);
+}
+
+.su-deal__meta {
+  font-size: 12px;
+  line-height: 17px;
+  color: var(--muted);
+}
+
+.su-deal__state {
+  margin-top: 2px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 17px;
+  color: var(--settle-peach, var(--accent));
+}
+
+.su-deal__ping {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.su-deal__side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.su-deal__amount {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--text-strong);
+}
+
+.su-deal__buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+@media (min-width: 900px) {
+  .su-page,
+  .su-person {
+    gap: 20px;
+    padding-top: 24px;
+  }
+
+  .su-total__value {
+    font-size: 32px;
+    line-height: 40px;
+  }
+
+  .su-columns {
+    flex-direction: row;
+    align-items: flex-start;
+  }
+
+  .su-columns > .su-card {
+    flex: 1;
+  }
+
+  .su-person {
+    max-width: 640px;
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  .su-back {
+    display: inline-flex;
+  }
+}

@@ -1,7 +1,9 @@
 import { useApp } from '../../app/AppContext.jsx';
 import { describeSplit, summarizeRequest } from '../../../shared/payments.js';
 import { money } from '../../utils/format.js';
+import './settleup.css';
 import FlowScreen, { FlowCard, FlowDivider, FlowLine } from './FlowScreen.jsx';
+import RemindButton from './RemindButton.jsx';
 import { findRequest } from './settleModel.js';
 
 const TAGS = { paid: 'Paid', partial: 'Part paid', unpaid: 'Pending' };
@@ -61,12 +63,15 @@ export default function TrackRequestPage({ requestId }) {
                 {TAGS[row.status]}
               </span>
               {row.due > 0 && (
-                <button
-                  className="settle-flow-button"
-                  onClick={() => navigate(`/settle/track/${request.id}/outside/${row.memberId}`)}
-                >
-                  Mark {nameOf(row.memberId)} as settled outside
-                </button>
+                <div className="su-deal__buttons">
+                  <RemindButton payableId={request.id} toId={row.memberId} />
+                  <button
+                    className="su-button"
+                    onClick={() => navigate(`/settle/track/${request.id}/outside/${row.memberId}`)}
+                  >
+                    Close
+                  </button>
+                </div>
               )}
             </div>
           </div>

@@ -93,7 +93,7 @@ router.post('/groups/:groupId/settlements', (req, res) => {
 
   const settlement = { id: newId('s'), groupId: group.id, from, to, amount, date: 'Today' };
   db.settlements.push(settlement);
-  logActivity(group.id, `${nameOf(from)} paid ${nameOf(to)} ${rupees(amount)}`);
+  logActivity(group.id, `${nameOf(from)} paid ${nameOf(to)} ${rupees(amount)}`, [from, to]);
   saveStore();
   return res.status(201).json({ settlement, transfers: transfersFor(group) });
 });
@@ -201,6 +201,35 @@ router.post('/payment-requests/:requestId/payments', (req, res) => {
   else logRequestActivity(payable, text);
   saveStore();
   return res.status(201).json({ payment, remaining });
+});
+
+// "Ping": the person who is owed asks one member to pay. Body: { from, to }.
+// `from` must be the payer of the expense, `to` a member who still owes something on it.
+// One reminder per person per payment per day. (A real backend would also send a notification.)
+router.post('/payment-requests/:requestId/remind', (req, res) => {
+  const found = findPayable(req.params.requestId, { expenses: db.expenses, paymentRequests: requestsList() });
+  if (!found) return res.status(404).json({ error: 'Payment request not found.' });
+  const { payable, kind } = found;
+  const from = String(req.body.from || '');
+  const to = String(req.body.to || '');
+  if (from !== payable.paidBy) return res.status(400).json({ error: 'Only the person who paid can send a reminder.' });
+  const due = dueFor(payable, to, db);
+  if (due <= 0) return res.status(409).json({ error: 'That person has nothing left to pay on this.' });
+
+  db.reminders ??= [];
+  const dayAgo = Date.now() - 24 * 60 * 60 * 1000;
+  const recent = db.reminders.find(
+    item => item.payableId === payable.id && item.to === to && Date.parse(item.at) > dayAgo,
+  );
+  if (recent) return res.status(409).json({ error: `${nameOf(to)} was already reminded today.` });
+
+  const reminder = { id: newId('r'), payableId: payable.id, from, to, amount: due, at: new Date().toISOString() };
+  db.reminders.push(reminder);
+  const text = `${nameOf(from)} reminded ${nameOf(to)} to pay ${rupees(due)} for ${payable.title}`;
+  if (kind === 'expense') logExpenseActivity(payable, [from, to], text);
+  else db.activity.unshift({ id: newId('a'), groupId: null, requestId: payable.id, userIds: [from, to], text, date: 'Today' });
+  saveStore();
+  return res.status(201).json({ reminder });
 });
 
 export default router;

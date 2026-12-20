@@ -85,6 +85,9 @@ export default function GroupCard({ group, onAddMembers }) {
         <div className="groups-card__track">
           <span className="groups-card__fill" style={{ width: `${percent}%` }} />
         </div>
+        {group.budget > 0 && spent > group.budget && (
+          <p className="budget-alert budget-alert--tag">Over budget by {money(spent - group.budget)}</p>
+        )}
       </div>
     </article>
   );

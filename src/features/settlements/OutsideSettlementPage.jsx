@@ -14,7 +14,7 @@ export default function OutsideSettlementPage({ requestId, memberId }) {
   const row = request && memberRow(request, memberId, data);
   const [closedAmount, setClosedAmount] = useState(0);
   const memberName = usersById[memberId]?.name || 'Member';
-  const trackPath = `/settle/track/${requestId}`;
+  const trackPath = `/settle/person/${memberId}`;
 
   if (!request || request.paidBy !== me.id || !row) {
     return (

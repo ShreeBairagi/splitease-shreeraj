@@ -14,7 +14,8 @@ export const findById = (items, id) => items.find(item => item.id === id);
 export const findGroup = id => findById(db.groups, id);
 export const findUser = id => findById(db.users, id);
 
-// Adds an entry to the top of Recent activity.
-export function logActivity(groupId, text) {
-  db.activity.unshift({ id: newId('a'), groupId, text, date: 'Today' });
+// Adds an entry to the top of Recent activity. Without `userIds` the whole group sees it
+// ("Cloth added"); with `userIds` only those people do (a payment or reminder between two members).
+export function logActivity(groupId, text, userIds) {
+  db.activity.unshift({ id: newId('a'), groupId, text, date: 'Today', ...(userIds ? { userIds } : {}) });
 }

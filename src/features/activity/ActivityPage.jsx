@@ -1,6 +1,7 @@
 import { useApp } from '../../app/AppContext.jsx';
 import Screen from '../../shell/Screen.jsx';
 import ActivityRow from './ActivityRow.jsx';
+import { canSeeActivity } from './visibility.js';
 import './activity.css';
 
 // Activity Log: events from all of the user's groups, newest first.
@@ -9,10 +10,10 @@ export default function ActivityPage() {
   const { data, groups, me, navigate } = useApp();
 
   const groupNames = Object.fromEntries(groups.map(group => [group.id, group.name]));
-  // Group events, plus payment-request events (no group) that involve the signed-in user.
-  const events = data.activity.filter(
-    item => groupNames[item.groupId] || (!item.groupId && item.userIds?.includes(me.id)),
-  );
+  // Events with `userIds` (a payment or reminder between members) are only for those people.
+  // Everything else (expense added, over budget, group changes) is for the whole group.
+  const groupIds = new Set(groups.map(group => group.id));
+  const events = data.activity.filter(item => canSeeActivity(item, me.id, groupIds));
 
   return (
     <Screen>

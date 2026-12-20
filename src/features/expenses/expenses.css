@@ -273,3 +273,16 @@
     font-size: 14px;
   }
 }
+
+/* what the expense means for the signed-in person: "You owe ₹1,000" */
+.expenses-row__mine {
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 15px;
+  color: var(--settle-peach, var(--accent));
+}
+
+.expenses-row__mine.is-owed,
+.expenses-row__mine.is-done {
+  color: var(--green);
+}
