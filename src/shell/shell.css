@@ -259,3 +259,24 @@
     height: 36px !important;
   }
 }
+
+/* ---------- desktop: top bar only ----------
+   The Figma desktop frames have no sidebar and no bottom navigation, so the floating nav is a
+   mobile-only control. */
+@media (min-width: 900px) {
+  .bottom-nav {
+    display: none;
+  }
+
+  .screen__content.has-nav {
+    padding-bottom: 48px;
+  }
+
+  .screen__content.has-nav.has-footer {
+    padding-bottom: 100px;
+  }
+
+  .screen-footer--above-nav {
+    bottom: 0;
+  }
+}
