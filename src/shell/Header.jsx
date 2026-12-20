@@ -33,23 +33,21 @@ export default function Header({ back, showTheme, extra }) {
           </span>
           <span className="app-header__name">SplitEasy.</span>
         </a>
-        {!back && (
-          <span className="demo-badge">
-            {showTheme && <i className="demo-badge__dot" />}
-            Demo Mode
+        {/* With a back button the badge is left out on phones (Figma), but desktop always shows it. */}
+        <span className={`demo-badge ${back ? 'demo-badge--desktop-only' : ''}`}>
+          {showTheme && <i className="demo-badge__dot" />}
+          Demo Mode
+        </span>
+        {/* Phones show the sun button on the dashboard only (Figma); desktop shows it on every page. */}
+        <button
+          className={`app-header__theme ${showTheme ? '' : 'app-header__theme--desktop-only'}`}
+          aria-label={dark ? 'Switch to light theme' : 'Switch to dark theme'}
+          onClick={() => setDark(value => !value)}
+        >
+          <span className="app-header__theme-disc">
+            <img src="assets/sun.svg" alt="" width="17" height="17" />
           </span>
-        )}
-        {showTheme && (
-          <button
-            className="app-header__theme"
-            aria-label={dark ? 'Switch to light theme' : 'Switch to dark theme'}
-            onClick={() => setDark(value => !value)}
-          >
-            <span className="app-header__theme-disc">
-              <img src="assets/sun.svg" alt="" width="17" height="17" />
-            </span>
-          </button>
-        )}
+        </button>
         <button className="app-header__account" aria-label="Open profile" onClick={() => setProfileOpen(true)}>
           <Avatar user={me} size={32} className="app-header__avatar" />
         </button>

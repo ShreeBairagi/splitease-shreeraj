@@ -280,3 +280,151 @@
     bottom: 0;
   }
 }
+
+/* ---------- sidebar (desktop only) ---------- */
+:root {
+  --sidebar-width: 224px;
+}
+
+.sidebar,
+.app-header__theme--desktop-only,
+.demo-badge--desktop-only {
+  display: none;
+}
+
+@media (min-width: 900px) {
+  .sidebar {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 25;
+    display: flex;
+    flex-direction: column;
+    width: var(--sidebar-width);
+    padding: 16px 12px;
+    background: var(--surface);
+    border-right: 1px solid var(--surface-raised);
+  }
+
+  .screen {
+    padding-left: var(--sidebar-width);
+  }
+
+  .app-header__theme--desktop-only,
+  .demo-badge--desktop-only {
+    display: inline-flex;
+  }
+
+  /* The logo lives in the sidebar on desktop; the empty brand link keeps the badge on the right. */
+  .app-header__brand {
+    visibility: hidden;
+  }
+
+  .screen-footer {
+    left: var(--sidebar-width);
+  }
+
+  .sidebar__brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 8px 20px;
+  }
+
+  .sidebar__nav {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .sidebar__label {
+    margin: 0 8px 8px;
+    color: var(--eyebrow);
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+  }
+
+  .sidebar__item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    height: 44px;
+    padding: 0 12px;
+    border-radius: 12px;
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 600;
+    text-align: left;
+  }
+
+  .sidebar__item:hover {
+    background: var(--surface-raised);
+  }
+
+  .sidebar__item.is-active {
+    background: var(--badge);
+    color: var(--badge-text);
+  }
+
+  .sidebar__bottom {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: auto;
+  }
+
+  .sidebar__demo {
+    padding: 12px;
+    border-radius: 14px;
+    background: var(--surface-raised);
+  }
+
+  .sidebar__demo strong {
+    display: block;
+    color: var(--text-strong);
+    font-size: 13px;
+  }
+
+  .sidebar__demo p {
+    margin: 4px 0 0;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 17px;
+  }
+
+  .sidebar__user {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px;
+    border-radius: 12px;
+    color: var(--text);
+    text-align: left;
+  }
+
+  .sidebar__user:hover {
+    background: var(--surface-raised);
+  }
+
+  .sidebar__user span {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .sidebar__user strong,
+  .sidebar__user small {
+    display: block;
+  }
+
+  .sidebar__user strong {
+    font-size: 14px;
+  }
+
+  .sidebar__user small {
+    color: var(--muted);
+    font-size: 12px;
+  }
+}

@@ -1,6 +1,7 @@
 import { useApp } from '../app/AppContext.jsx';
 import BottomNav from './BottomNav.jsx';
 import Header from './Header.jsx';
+import Sidebar from './Sidebar.jsx';
 import './shell.css';
 
 // The frame every screen is drawn in: header, optional notice banner, centered content and
@@ -26,6 +27,7 @@ export default function Screen({ children, back, showTheme, headerExtra, nav = t
 
   return (
     <div className="screen">
+      <Sidebar />
       <Header back={back} showTheme={showTheme} extra={headerExtra} />
       <main className={contentClasses}>
         <div className="screen__inner">
