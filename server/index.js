@@ -237,4 +237,8 @@ app.patch('/api/users/:userId', (req, res) => {
 
 app.use(express.static(path.resolve(here, '../dist')));
 app.get(/^(?!\/api).*/, (_req, res) => res.sendFile(path.resolve(here, '../dist/index.html')));
-app.listen(port, '0.0.0.0', () => console.log(`SplitEasy API listening at http://localhost:${port}`));
+export default app;
+
+if (!process.env.VERCEL) {
+  app.listen(port, '0.0.0.0', () => console.log(`SplitEasy API listening at http://localhost:${port}`));
+}
