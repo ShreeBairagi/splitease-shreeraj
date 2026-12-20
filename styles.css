@@ -129,7 +129,7 @@ body{background:var(--bg)}
   .mern-header{padding:8px 12px;min-height:60px;gap:8px}
   .mern-brand{min-width:0;gap:6px;font-size:17px}
   .mern-header-actions{min-width:0;gap:5px}
-  .mern-header .demo{display:none}
+  .mern-header .demo{font-size:8px;padding:4px 6px;gap:4px}
   .mern-header .user-preview select{width:clamp(82px,28vw,108px);max-width:108px;padding:7px 8px}
   .mern-main{padding-left:12px;padding-right:12px;padding-bottom:calc(160px + env(safe-area-inset-bottom))}
   .page-heading{min-width:0;flex-wrap:wrap;align-items:flex-start}
@@ -152,6 +152,7 @@ body{background:var(--bg)}
 @media(max-width:380px){
   .mern-app .bottom-settle.active{width:104px;min-width:104px}
   .mern-app .bottom-item{min-width:38px;padding:0 5px}
+  .mern-header .demo{display:none}
   .mern-brand .brand-mark{width:30px;height:30px}
   .mern-header .icon-btn{width:30px;height:30px}
 }
