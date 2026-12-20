@@ -1,0 +1,59 @@
+/*
+  Design tokens taken from the Figma file (dark theme is the Figma design).
+  Always use these variables instead of hard-coded colours. A feature that needs a colour
+  that is not here should declare its own variable in its own CSS file, with BOTH a dark
+  value (from Figma) and a `body.light` value.
+*/
+:root {
+  /* surfaces */
+  --bg: #0e0f10;
+  --surface: #191b1f;
+  --surface-raised: #242830;
+  --surface-blue: #15243a;
+  --surface-blue-inner: #101b2c;
+  --surface-green: #182a25;
+
+  /* accents */
+  --accent: #aec6ff;
+  --on-accent: #10284c;
+  --badge: #25416b;
+  --badge-text: #d8e5fa;
+  --green: #9ce6bd;
+  --green-badge: #25463a;
+  --eyebrow: #afc6ff;
+
+  /* text */
+  --text: #e8eaf1;
+  --text-strong: #f0f2f7;
+  --text-title: #fafcff;
+  --muted: #bac6d6;
+
+  /* shape and layout */
+  --radius-card: 20px;
+  --container: 1056px;
+  --nav-height: 76px;
+  --font: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+/* Light theme: not in Figma, so these values are a plain derived palette. */
+body.light {
+  --bg: #f3f5fa;
+  --surface: #ffffff;
+  --surface-raised: #e6eaf3;
+  --surface-blue: #dfe9ff;
+  --surface-blue-inner: #cddcfb;
+  --surface-green: #e0f3e9;
+
+  --accent: #2f5fd0;
+  --on-accent: #ffffff;
+  --badge: #d3e0fb;
+  --badge-text: #1e3a73;
+  --green: #17794a;
+  --green-badge: #c5ead6;
+  --eyebrow: #2f5fd0;
+
+  --text: #16191f;
+  --text-strong: #0e1116;
+  --text-title: #0e1116;
+  --muted: #566073;
+}

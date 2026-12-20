@@ -13,8 +13,8 @@ Vite serves the React app and proxies `/api` requests to the Express server on p
 ## Mock user flows
 
 - Sign in as one of the seeded users or create a local preview account.
-- Use **Preview as** in the top bar to view the app as another user.
-- Add someone in **Group members**. That person then appears in later expense split forms.
+- Open the profile (avatar, top right) and use **Preview as** to view the app as another user.
+- Press **Add members** on a group card (My Groups) or in the group page. Enter a name and email; the person is added to the mock data and appears in later expense split forms. No invitation email is sent.
 - Add an expense, choose its payer and the members sharing it, and view the resulting personal balances and settlement suggestions.
 - Profile edits, groups, members, expenses, and settlements are saved to `server/data/mock-db.json` and can be reset by stopping the server and deleting that generated file. The next server start copies fresh data from `server/data/seed.json`.
 
@@ -23,3 +23,61 @@ Vite serves the React app and proxies `/api` requests to the Express server on p
 There is no MongoDB connection, real authentication, password verification, email invitation, or multi-server synchronization yet. Sign-in is a local preview selector. The JSON file is shared by users of this running copy of the app, but it is not safe for production.
 
 The REST boundary lives under `/api`. When MongoDB is introduced, replace the file-backed data adapter with MongoDB/Mongoose models for `User`, `Group`, `Expense`, and `Settlement`, while keeping the React screens and their API calls. The main membership relationship is `Group.members` referencing user IDs; expenses store a payer ID and a map of participant IDs to their currency shares.
+
+## Where things live
+
+The UI follows the Figma file (https://www.figma.com/design/BgSabCFfbCnWjIcnoo9tab/SplitEasy). Each feature folder owns its screens, its small components and its own CSS file.
+
+```
+src/
+  main.jsx, App.jsx          Entry point; App picks the page from the current route
+  app/
+    AppContext.jsx           useApp(): loaded data, signed-in user, run(action) which calls the API and reloads
+    routes.js                Hash routes (#/groups/g-goa) and navigate()/goBack()
+  shell/                     Header, floating bottom navigation, <Screen> wrapper used by every page
+  styles/                    Design tokens (colours, sizes), reset, buttons
+  components/                Avatar, Modal, FormActions
+  features/
+    overview/                Home: balance tiles, your groups, spending donut, recent lists
+    groups/                  My Groups, group card, create/edit group form, Group Details page, Add members dialog
+    expenses/                All Expenses list, Add/Edit expense page, the four split inputs, delete confirmation
+    settlements/             Settle Up, member balances, settlement records, payment requests, part payments
+    activity/                Activity Log page
+    auth/                    Login page, profile drawer, "Preview as"
+  services/                  EVERY call to the backend, one file per feature (change these for a new API)
+  hooks/, utils/             Theme, money/date formatting, localStorage
+
+shared/                      Business rules used by BOTH server and React (no React or Express code)
+  splits.js                  Evenly / Exact / Shares / Percent maths in whole paise, always adds up to the total
+  balances.js                Net balance per person and the "who pays whom" list
+  payments.js                Payment requests, part payments and outside settlements (shapes explained at the top)
+
+server/                      Express mock API
+  index.js                   Wires the routers together and serves the built app
+  routes/                    auth.js, users.js, groups.js (+ members), expenses.js, settlements.js
+  store.js                   JSON-file "database" (replace with MongoDB models later)
+  helpers.js                 Id creation, name/email checks, logActivity()
+  data/seed.json             Starting data; mock-db.json is the live copy (created on first run, git-ignored)
+
+work/qa/audit-api.mjs        API audit: run `node work/qa/audit-api.mjs`
+```
+
+### Which file do I change for...
+
+- A screen's look: that feature's `.css` file. Colours come from `src/styles/tokens.css`.
+- A split rule or balance rule: `shared/splits.js` or `shared/balances.js` (server and screens both use them).
+- A new API call: add a route in `server/routes/<feature>.js` and a function in `src/services/<feature>.js`.
+- Switching to MongoDB: replace `server/store.js` and the route bodies; the services and screens stay the same.
+
+## Data shapes
+
+```
+user        { id, name, email, avatarUrl, role }
+group       { id, name, startDate, endDate, budget, members: [userId] }
+expense     { id, groupId, title, category, amount, date, paidBy, splitMethod, splits: { userId: amount } }
+settlement  { id, groupId, from, to, amount, date }       a part payment or outside settlement also has requestId, method
+paymentRequest { id, title, amount, date, paidBy, splitMethod, splits }
+activity    { id, groupId, text, date }                   newest first
+```
+
+Balances are never stored. They are calculated from expenses and settlements, so editing or deleting an expense or recording a settlement always leaves them correct. Groups have no maximum size.

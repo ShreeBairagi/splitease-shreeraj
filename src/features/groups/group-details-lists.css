@@ -1,0 +1,500 @@
+/* Group Details: members, spending breakdown, expense rows and the mobile Activity tab. */
+
+.gd-card {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 14px;
+  border-radius: 19px;
+  background: var(--surface);
+}
+
+.gd-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.gd-card h2 {
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 24px;
+  letter-spacing: -0.52px;
+}
+
+.gd-card__titles {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.gd-card__sub {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 17px;
+}
+
+.gd-empty {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.gd-count {
+  padding: 4px 8px;
+  border-radius: 20px;
+  background: var(--badge);
+  color: var(--badge-text);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 16px;
+}
+
+/* ---------- members ---------- */
+.gd-members__heading {
+  display: none;
+}
+
+.gd-members__list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.gd-member {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  padding: 8px 9px;
+  border-radius: 12px;
+  background: var(--bg);
+}
+
+.gd-member__who {
+  display: flex;
+  grid-column: 1 / -1;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.gd-member__avatar {
+  width: 27px !important;
+  height: 27px !important;
+}
+
+.gd-member__who strong {
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.gd-member__stat {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+  white-space: nowrap;
+}
+
+.gd-member__stat small {
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 13px;
+}
+
+.gd-member__stat span {
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 17px;
+}
+
+/* ---------- spending ---------- */
+.gd-spending {
+  gap: 12px;
+}
+
+.gd-spending__body {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.gd-donut {
+  position: relative;
+  flex: none;
+  width: 122px;
+  height: 122px;
+}
+
+.gd-donut svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.gd-donut circle {
+  fill: none;
+  stroke-width: 15;
+}
+
+.gd-donut__base {
+  stroke: var(--surface-raised);
+}
+
+.gd-donut__center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  white-space: nowrap;
+}
+
+.gd-donut__center strong {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 20px;
+  letter-spacing: -0.35px;
+}
+
+.gd-donut__center span {
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 15px;
+}
+
+.gd-legend {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gd-legend li {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.gd-legend i {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.gd-legend span {
+  flex: 1;
+  min-width: 0;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+/* ---------- recent expenses ---------- */
+.gd-link {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 44px;
+  color: var(--badge-text);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 17px;
+}
+
+.gd-expenses {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.gd-expense {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  min-height: 51px;
+  padding: 0 9px;
+  border-radius: 11px;
+  background: var(--bg);
+  text-align: left;
+}
+
+.gd-expense--flat {
+  background: var(--surface);
+}
+
+.gd-expense__icon {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  background: var(--surface-raised);
+}
+
+.gd-expense__text,
+.gd-expense__amount {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.gd-expense__text {
+  flex: 1;
+}
+
+.gd-expense__amount {
+  align-items: flex-end;
+  white-space: nowrap;
+}
+
+.gd-expense strong {
+  overflow: hidden;
+  font-size: 12.5px;
+  line-height: 17px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.gd-expense__amount strong {
+  font-size: 13px;
+}
+
+.gd-expense small {
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 15px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ---------- mobile Activity tab ---------- */
+.gd-activity__title {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 26px;
+}
+
+.gd-activity__recent {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.gd-activity__recent .gd-activity__title {
+  font-size: 19px;
+  line-height: 24px;
+}
+
+.gd-request {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 13px 14px;
+  border-radius: 21px;
+  background: var(--surface-raised);
+}
+
+.gd-request__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.gd-request__head h3 {
+  font-size: 16px;
+  line-height: 22px;
+}
+
+.gd-request__badge {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  border-radius: 14px;
+  background: var(--surface-blue);
+  color: var(--accent);
+  font-size: 10.5px;
+  font-weight: 700;
+  line-height: 14px;
+}
+
+.gd-request__amount {
+  font-size: 34px;
+  line-height: 39px;
+  letter-spacing: -1px;
+}
+
+.gd-request__people {
+  display: flex;
+}
+
+.gd-request__avatar {
+  margin-right: -5px;
+}
+
+.gd-request__avatar:last-child {
+  margin-right: 0;
+}
+
+.gd-request__progress {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+}
+
+.gd-request__track {
+  flex: 1;
+  height: 7px;
+  border-radius: 4px;
+  background: var(--badge);
+  overflow: hidden;
+}
+
+.gd-request__track div {
+  height: 100%;
+  background: var(--accent);
+}
+
+.gd-request__progress span {
+  color: var(--badge-text);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 16px;
+  white-space: nowrap;
+}
+
+.gd-request__note {
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 16px;
+}
+
+.gd-request__button {
+  width: 100%;
+  height: 44px;
+  border-radius: 22px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 18px;
+}
+
+/* ---------- desktop ---------- */
+@media (min-width: 900px) {
+  .gd-card {
+    gap: 11px;
+    padding: 18px;
+    border-radius: 22px;
+  }
+
+  .gd-card h2 {
+    font-size: 22px;
+    line-height: 28px;
+  }
+
+  .gd-spending {
+    gap: 14px;
+  }
+
+  .gd-spending h2 {
+    font-size: 19px;
+    line-height: 24px;
+    letter-spacing: -0.47px;
+  }
+
+  .gd-members__heading {
+    display: grid;
+    grid-template-columns: 1fr 95px 100px 108px;
+    gap: 10px;
+    padding: 1px 12px;
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 16px;
+    text-align: right;
+  }
+
+  .gd-members__heading span:first-child {
+    text-align: left;
+  }
+
+  .gd-member {
+    grid-template-columns: 1fr 95px 100px 108px;
+    gap: 10px;
+    padding: 7px 12px;
+  }
+
+  .gd-member__who {
+    grid-column: auto;
+  }
+
+  .gd-member__avatar {
+    width: 31px !important;
+    height: 31px !important;
+  }
+
+  .gd-member__stat {
+    align-items: flex-end;
+    justify-content: center;
+  }
+
+  .gd-member__stat small {
+    display: none;
+  }
+
+  .gd-member__stat span {
+    font-weight: 600;
+    line-height: 20px;
+  }
+
+  .gd-spending__body {
+    gap: 20px;
+  }
+
+  .gd-donut {
+    width: 147.62px;
+    height: 147.62px;
+  }
+
+  .gd-donut__center strong {
+    font-size: 19.36px;
+    line-height: 24.2px;
+  }
+
+  .gd-donut__center span {
+    font-size: 13.31px;
+    line-height: 18px;
+  }
+
+  .gd-link {
+    font-size: 12px;
+  }
+
+  .gd-expense {
+    min-height: 53px;
+  }
+}

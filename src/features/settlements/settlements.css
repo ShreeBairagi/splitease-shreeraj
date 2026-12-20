@@ -1,0 +1,1243 @@
+/* Settle Up and payment screens. Measurements come from the Figma frames. */
+:root {
+  --settle-soft: #b7bfce;
+  --settle-divider: #343943;
+  --settle-orange: #e99b7c;
+  --settle-peach: #ffc4a6;
+  --settle-on-accent: #16253b;
+  --settle-paid-bg: #182d27;
+  --settle-paid-text: #a5e3c7;
+}
+
+body.light {
+  --settle-soft: #566073;
+  --settle-divider: #d5dbe8;
+  --settle-orange: #b8532a;
+  --settle-peach: #b8532a;
+  --settle-on-accent: #ffffff;
+  --settle-paid-bg: #c5ead6;
+  --settle-paid-text: #17794a;
+}
+
+.settle-page {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-top: 14px;
+}
+
+.settle-eyebrow {
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 14px;
+  color: var(--eyebrow);
+}
+
+.settle-title {
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 41px;
+  color: var(--text-strong);
+}
+
+/* ---------- Expense payments ---------- */
+.settle-requests {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+  border-radius: 20px;
+  background: var(--surface);
+}
+
+.settle-requests__head {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.settle-requests__title {
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 26px;
+  color: var(--text-strong);
+}
+
+.settle-requests__text {
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--settle-soft);
+}
+
+.settle-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.settle-tab {
+  min-height: 26px;
+  padding: 4px 9px;
+  border-radius: 100px;
+  background: var(--surface-raised);
+  color: var(--text-strong);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 15px;
+}
+
+.settle-tab.is-active {
+  background: var(--badge);
+  color: var(--accent);
+}
+
+.settle-request {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 12px;
+  border-radius: 14px;
+  background: var(--bg);
+}
+
+.settle-request + .settle-request {
+  margin-top: -2px;
+}
+
+.settle-request__title {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 22px;
+  color: var(--text-strong);
+}
+
+.settle-request__text {
+  margin-top: 3px;
+  font-size: 12px;
+  line-height: 17px;
+  color: var(--settle-soft);
+}
+
+.settle-request__action {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.settle-request__due {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 22px;
+  color: var(--text-strong);
+}
+
+.settle-request__status {
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 15px;
+  color: var(--settle-peach);
+}
+
+.settle-request__status.is-done {
+  color: var(--green);
+}
+
+.settle-pill-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  padding: 0 16px;
+  border-radius: 100px;
+  background: var(--accent);
+  color: var(--settle-on-accent);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 18px;
+  white-space: nowrap;
+}
+
+/* ---------- headings ---------- */
+.settle-heading {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  margin-top: 4px;
+}
+
+.settle-heading .settle-eyebrow {
+  font-size: 9px;
+  line-height: 13px;
+  letter-spacing: 1.2px;
+}
+
+.settle-heading .settle-title {
+  font-size: 26px;
+  line-height: 35px;
+  letter-spacing: -1.1px;
+  color: var(--text);
+}
+
+.settle-heading .settle-title--page {
+  font-size: 30px;
+}
+
+.settle-select {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 44px;
+  padding: 0 11px;
+  border-radius: 22px;
+  background: var(--surface-raised);
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 17px;
+}
+
+.settle-select {
+  flex: 0 1 auto;
+  min-width: 0;
+}
+
+.settle-select span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.settle-select select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+/* ---------- summary tiles ---------- */
+.settle-tiles {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px;
+}
+
+.settle-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  padding: 9px 10px;
+  border-radius: 16px;
+  background: var(--surface);
+}
+
+.settle-tile--settle {
+  grid-column: 1 / -1;
+  order: 5;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    'label value'
+    'text value';
+  align-items: center;
+  gap: 2px 8px;
+  background: var(--surface-blue);
+}
+
+.settle-tile--owed {
+  background: var(--surface-green);
+}
+
+.settle-tile__label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 16px;
+  color: var(--badge-text);
+}
+
+.settle-tile--settle .settle-tile__label {
+  grid-area: label;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 17px;
+}
+
+.settle-tile__badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 21px;
+  height: 21px;
+  border-radius: 6px;
+  background: var(--surface-raised);
+}
+
+.settle-tile__badge img {
+  width: 13px;
+  height: 13px;
+}
+
+.settle-tile--settle .settle-tile__badge {
+  width: 16px;
+  height: 16px;
+  background: none;
+}
+
+.settle-tile--settle .settle-tile__badge img {
+  width: 16px;
+  height: 16px;
+}
+
+.settle-tile__value {
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 25px;
+  letter-spacing: -0.65px;
+  color: var(--text);
+}
+
+.settle-tile--settle .settle-tile__value {
+  grid-area: value;
+  font-size: 24px;
+  line-height: 29px;
+  color: var(--accent);
+}
+
+.settle-tile__value.is-green,
+.settle-tile--settle .settle-tile__value.is-green {
+  color: var(--green);
+}
+
+.settle-tile--settle .settle-tile__text {
+  grid-area: text;
+}
+
+.settle-tile__text {
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 15px;
+  color: var(--muted);
+}
+
+/* ---------- cards below the tiles ---------- */
+.settle-columns {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.settle-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  border-radius: 19px;
+  background: var(--surface);
+}
+
+.settle-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.settle-card__title {
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 24px;
+  letter-spacing: -0.48px;
+  color: var(--text);
+}
+
+.settle-count {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 24px;
+  padding: 0 9px;
+  border-radius: 12px;
+  background: var(--badge);
+  color: var(--badge-text);
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 14px;
+  white-space: nowrap;
+}
+
+.settle-count img {
+  width: 12px;
+  height: 12px;
+}
+
+.settle-count--muted {
+  background: var(--surface-raised);
+  color: var(--muted);
+  font-size: 10.5px;
+}
+
+.settle-count--done {
+  background: var(--surface-green);
+  color: var(--green);
+  font-size: 10.5px;
+}
+
+/* member balances */
+.settle-members {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.settle-member {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 7px 8px;
+  border-radius: 13px;
+  background: var(--bg);
+}
+
+.settle-member__top {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.settle-member__who {
+  flex: 1;
+  min-width: 0;
+}
+
+.settle-member__name {
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 17px;
+  color: var(--text);
+}
+
+.settle-member__state {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 14px;
+}
+
+.settle-member__state img {
+  width: 11px;
+  height: 11px;
+}
+
+.settle-member__amount {
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 20px;
+}
+
+.is-positive {
+  color: var(--green);
+}
+
+.is-negative {
+  color: var(--settle-orange);
+}
+
+.is-neutral {
+  color: var(--green);
+}
+
+.settle-member__stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 12px;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 15px;
+  color: var(--text);
+}
+
+.settle-member__stats span span {
+  margin-right: 4px;
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+/* settlement records */
+.settle-records__sub {
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 17px;
+  letter-spacing: -0.5px;
+  color: var(--badge-text);
+}
+
+.settle-records__text {
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 17px;
+  color: var(--muted);
+}
+
+.settle-chips {
+  display: flex;
+  gap: 6px;
+}
+
+.settle-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.settle-row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 63px;
+  padding: 0 9px;
+  border-radius: 12px;
+  background: var(--bg);
+}
+
+.settle-row__pair {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+}
+
+.settle-row__person {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+
+.settle-row__name {
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 17px;
+  color: var(--text);
+}
+
+.settle-row__role {
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 13px;
+  color: var(--muted);
+}
+
+.settle-row__arrow {
+  flex: none;
+  width: 14px;
+  height: 14px;
+}
+
+.settle-row__money {
+  text-align: right;
+}
+
+.settle-row__amount {
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 19px;
+  color: var(--text);
+}
+
+.settle-row__status {
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 14px;
+  color: var(--muted);
+}
+
+.settle-row__status.is-done {
+  color: var(--green);
+}
+
+.settle-total {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 1px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 17px;
+  color: var(--muted);
+}
+
+.settle-total strong {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 24px;
+  letter-spacing: -0.45px;
+  color: var(--accent);
+}
+
+.settle-total strong.is-done {
+  color: var(--green);
+}
+
+.settle-records__hint {
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 16px;
+  color: var(--muted);
+}
+
+.settle-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.settle-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 46px;
+  padding: 0 9px;
+  border-radius: 23px;
+  background: var(--surface-raised);
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 18px;
+}
+
+.settle-button--primary {
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 13px;
+}
+
+.settle-button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.settle-button img {
+  width: 15px;
+  height: 15px;
+}
+
+/* ---------- settlement details dialog ---------- */
+.settle-dialog-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(5, 6, 8, 0.66);
+}
+
+.settle-dialog {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  width: 100%;
+  max-width: 354px;
+  max-height: calc(100vh - 32px);
+  overflow-y: auto;
+  padding: 16px;
+  border-radius: 24px;
+  background: var(--surface);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
+}
+
+.settle-dialog__eyebrow {
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 15px;
+  letter-spacing: 1.1px;
+  text-transform: uppercase;
+  color: var(--eyebrow);
+}
+
+.settle-dialog__title {
+  font-size: 23px;
+  font-weight: 700;
+  line-height: 29px;
+  letter-spacing: -0.55px;
+  color: var(--text);
+}
+
+.settle-dialog__text {
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 18px;
+  color: var(--muted);
+}
+
+.settle-dialog__list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.settle-dialog__row {
+  display: flex;
+  gap: 6px;
+  padding: 9px 10px;
+  border-radius: 11px;
+  background: var(--bg);
+  font-size: 13px;
+  line-height: 19px;
+  color: var(--text);
+}
+
+.settle-dialog__row span {
+  flex: 1;
+  font-weight: 600;
+}
+
+.settle-dialog__row strong {
+  color: var(--badge-text);
+}
+
+.settle-dialog .settle-total {
+  padding: 5px 0;
+}
+
+.settle-dialog .settle-total strong {
+  font-size: 18px;
+  line-height: 23px;
+  letter-spacing: 0;
+}
+
+.settle-dialog .settle-button--primary {
+  min-height: 44px;
+  border-radius: 22px;
+}
+
+/* ---------- desktop ---------- */
+@media (min-width: 900px) {
+  .settle-page {
+    gap: 17px;
+    padding-top: 22px;
+    padding-bottom: 22px;
+  }
+
+  .settle-eyebrow {
+    line-height: 14px;
+  }
+
+  .settle-title {
+    font-size: 41px;
+    line-height: 56px;
+  }
+
+  .settle-heading {
+    margin-top: 0;
+  }
+
+  .settle-heading .settle-eyebrow {
+    font-size: 10px;
+    line-height: 13px;
+  }
+
+  .settle-heading .settle-title {
+    font-size: 41px;
+    line-height: 48px;
+    letter-spacing: -1.45px;
+  }
+
+  .settle-requests {
+    padding: 20px;
+    gap: 10px;
+  }
+
+  .settle-requests__title {
+    font-size: 22px;
+    line-height: 30px;
+  }
+
+  .settle-requests__head {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .settle-request {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .settle-request__info {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .settle-request__action {
+    gap: 12px;
+  }
+
+  .settle-tiles {
+    grid-template-columns: repeat(5, 1fr);
+    gap: 12px;
+  }
+
+  .settle-tile {
+    gap: 5px;
+    padding: 15px 16px;
+    border-radius: 20px;
+  }
+
+  .settle-tile--plain {
+    gap: 3px;
+    min-height: 120px;
+  }
+
+  .settle-tile--settle {
+    grid-column: auto;
+    order: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 5px;
+  }
+
+  .settle-tile__label {
+    font-size: 13px;
+    line-height: 19px;
+  }
+
+  .settle-tile--settle .settle-tile__label {
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 19px;
+  }
+
+  .settle-tile__badge,
+  .settle-tile--settle .settle-tile__badge {
+    width: 30px;
+    height: 30px;
+    border-radius: 9px;
+    background: var(--surface-raised);
+  }
+
+  .settle-tile--settle .settle-tile__badge {
+    background: var(--badge);
+  }
+
+  .settle-tile__badge img,
+  .settle-tile--settle .settle-tile__badge img {
+    width: 17px;
+    height: 17px;
+  }
+
+  .settle-tile__value,
+  .settle-tile--settle .settle-tile__value {
+    font-size: 29px;
+    line-height: 35px;
+  }
+
+  .settle-columns {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .settle-card {
+    gap: 10px;
+    padding: 17px;
+    border-radius: 22px;
+  }
+
+  .settle-members-card {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .settle-records-card {
+    flex: none;
+    width: 492px;
+  }
+
+  .settle-card__title {
+    font-size: 22px;
+    line-height: 28px;
+  }
+
+  .settle-members {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .settle-member {
+    gap: 7px;
+    padding: 10px;
+  }
+
+  .settle-member__name {
+    font-size: 14px;
+    line-height: 20px;
+  }
+
+  .settle-member__amount {
+    font-size: 16px;
+  }
+
+  .settle-records__sub {
+    font-size: 13px;
+  }
+
+  .settle-row {
+    min-height: 65px;
+    padding: 0 11px;
+  }
+
+  .settle-row__pair {
+    gap: 8px;
+  }
+
+  .settle-row__person {
+    gap: 6px;
+  }
+
+  .settle-row__name {
+    font-size: 13px;
+  }
+
+  .settle-row__arrow {
+    width: 18px;
+    height: 18px;
+  }
+
+  .settle-row__amount {
+    font-size: 16px;
+  }
+
+  .settle-actions {
+    flex-direction: row;
+  }
+
+  .settle-actions .settle-button {
+    flex: 1;
+  }
+}
+
+/* Avatars come with an inline size; these rules give them the mobile / desktop Figma sizes. */
+.settle-row .avatar {
+  width: 22px !important;
+  height: 22px !important;
+}
+
+@media (min-width: 900px) {
+  .settle-row .avatar {
+    width: 29px !important;
+    height: 29px !important;
+  }
+
+  .settle-member .avatar {
+    width: 32px !important;
+    height: 32px !important;
+  }
+}
+
+/* ---------- payment screens (pay, track, confirm outside) ---------- */
+.settle-flow {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.settle-flow__bar {
+  background: var(--surface);
+}
+
+.settle-flow__bar-inner,
+.settle-flow__body,
+.settle-flow__actions {
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+.settle-flow__bar-inner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 62px;
+  padding: 0 16px;
+}
+
+.settle-flow__back {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  color: var(--text-strong);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 21px;
+}
+
+.settle-flow__back span {
+  color: var(--accent);
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 33px;
+}
+
+.settle-flow__user {
+  padding: 5px 10px;
+  border-radius: 100px;
+  background: var(--badge);
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 15px;
+}
+
+.settle-flow__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 16px;
+  padding: 20px 16px 24px;
+}
+
+.settle-flow__title {
+  margin-top: 4px;
+  font-size: 31px;
+  font-weight: 700;
+  line-height: 42px;
+  color: var(--text-strong);
+}
+
+.settle-flow__text {
+  margin-top: 4px;
+  font-size: 14px;
+  line-height: 19px;
+  color: var(--settle-soft);
+}
+
+.settle-flow__card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  border-radius: 20px;
+  background: var(--surface);
+}
+
+.settle-flow__card-title {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 25px;
+  color: var(--text-strong);
+}
+
+.settle-flow__card p {
+  font-size: 14px;
+  line-height: 19px;
+  color: var(--settle-soft);
+}
+
+.settle-flow__line {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+  line-height: 19px;
+  color: var(--settle-soft);
+}
+
+.settle-flow__line span {
+  flex: 1;
+  min-width: 0;
+}
+
+.settle-flow__line strong {
+  font-weight: 700;
+  color: var(--text-strong);
+  white-space: nowrap;
+}
+
+.settle-flow__line strong.is-done {
+  color: var(--settle-paid-text);
+}
+
+.settle-flow__divider {
+  height: 1px;
+  background: var(--settle-divider);
+}
+
+.settle-flow__hint {
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--settle-soft);
+}
+
+.settle-flow__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 16px 16px;
+  background: var(--bg);
+}
+
+.settle-flow__note {
+  font-size: 12px;
+  line-height: 17px;
+  text-align: center;
+  color: var(--settle-soft);
+}
+
+.settle-flow-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  width: 100%;
+  border-radius: 100px;
+  background: var(--surface-raised);
+  color: var(--text-strong);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 19px;
+}
+
+.settle-flow-button--primary {
+  background: var(--accent);
+  color: var(--settle-on-accent);
+}
+
+.settle-flow-button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+/* Pay in full / Pay part switch */
+.settle-mode {
+  display: flex;
+  gap: 6px;
+  padding: 4px;
+  border-radius: 25px;
+  background: var(--bg);
+}
+
+.settle-mode button {
+  flex: 1;
+  min-height: 48px;
+  border-radius: 100px;
+  background: var(--surface-raised);
+  color: var(--text-strong);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 19px;
+}
+
+.settle-mode button.is-active {
+  background: var(--accent);
+  color: var(--settle-on-accent);
+}
+
+.settle-flow__field-label {
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 18px;
+  color: var(--settle-soft);
+}
+
+.settle-amount-field {
+  display: flex;
+  align-items: center;
+  padding: 12px;
+  border: 1px solid var(--accent);
+  border-radius: 12px;
+  background: var(--surface-raised);
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 27px;
+  color: var(--text-strong);
+}
+
+.settle-amount-field input {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: 20px;
+  line-height: 27px;
+}
+
+.settle-amount-field input:focus-visible {
+  outline: none;
+}
+
+.settle-flow__hint.is-error {
+  color: var(--settle-peach);
+}
+
+/* member share rows (track screen) */
+.settle-share {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.settle-share__who {
+  flex: 1;
+  min-width: 0;
+}
+
+.settle-flow__card .settle-share__name {
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 21px;
+  color: var(--text-strong);
+}
+
+.settle-flow__card .settle-share__text {
+  margin-top: 3px;
+  font-size: 12px;
+  line-height: 17px;
+}
+
+.settle-share__tag {
+  padding: 5px 10px;
+  border-radius: 100px;
+  background: var(--surface-raised);
+  color: var(--settle-soft);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 15px;
+}
+
+.settle-share__tag.is-unpaid {
+  color: var(--settle-peach);
+}
+
+.settle-share__tag.is-paid {
+  background: var(--settle-paid-bg);
+  color: var(--settle-paid-text);
+}
+
+.settle-share .settle-flow-button {
+  flex-basis: 100%;
+}

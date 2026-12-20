@@ -1,0 +1,275 @@
+/* All Expenses screen (Figma 7:193). Mobile first; desktop styles start at 900px. */
+
+.expenses-page {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px 0;
+}
+
+.expenses-page__heading {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  column-gap: 7px;
+  row-gap: 4px;
+}
+
+.expenses-page__title {
+  color: var(--text);
+  font-size: 29px;
+  font-weight: 700;
+  line-height: 36px;
+  letter-spacing: -1px;
+}
+
+.expenses-page__add {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  height: 44px;
+  padding: 0 14px;
+  border-radius: 24px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.expenses-page__add-icon {
+  --icon: url(/assets/plus.svg);
+  width: 17px;
+  height: 17px;
+}
+
+.expenses-page__subtitle {
+  grid-column: 1 / -1;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 19px;
+}
+
+/* ---------- search and category filter ---------- */
+.expenses-filters {
+  display: flex;
+  gap: 7px;
+  padding: 8px;
+  border-radius: 17px;
+  background: var(--surface);
+}
+
+.expenses-filters__search {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  height: 44px;
+  padding: 0 11px;
+  border-radius: 22px;
+  background: var(--bg);
+  color: var(--muted);
+}
+
+.expenses-filters__search-icon {
+  --icon: url(/assets/search.svg);
+  width: 15px;
+  height: 15px;
+}
+
+.expenses-filters__search input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: 0;
+  background: none;
+  color: var(--text);
+  font-size: 11.5px;
+  font-weight: 500;
+}
+
+.expenses-filters__search input::placeholder {
+  color: var(--muted);
+}
+
+.expenses-filters__category {
+  position: relative;
+  display: flex;
+  flex: none;
+  align-items: center;
+  height: 44px;
+  border-radius: 22px;
+  background: var(--surface-raised);
+  color: var(--badge-text);
+}
+
+.expenses-filters__category {
+  gap: 5px;
+  padding: 0 11px;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* The visible label sizes the pill; the real (invisible) select on top handles the click. */
+.expenses-filters__category select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.expenses-filters__category option {
+  background: var(--surface);
+  color: var(--text);
+}
+
+.expenses-filters__chevron {
+  --icon: url(/assets/chevron-down.svg);
+  width: 13px;
+  height: 13px;
+  pointer-events: none;
+}
+
+/* ---------- results card ---------- */
+.expenses-results {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 12px 14px;
+  border-radius: 19px;
+  background: var(--surface);
+}
+
+.expenses-results__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.expenses-results__head h2 {
+  color: var(--text);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 24px;
+}
+
+.expenses-results__head span {
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 18px;
+}
+
+.expenses-results__list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.expenses-row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 51px;
+  padding: 0 9px;
+  border-radius: 11px;
+  background: var(--bg);
+  color: var(--text);
+  text-decoration: none;
+}
+
+.expenses-row:focus-visible {
+  outline: 2px solid var(--accent);
+}
+
+.expenses-row__icon {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  background: var(--surface-raised);
+}
+
+.expenses-row__text,
+.expenses-row__amount {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.expenses-row__text {
+  flex: 1;
+  min-width: 0;
+}
+
+.expenses-row__amount {
+  flex: none;
+  align-items: flex-end;
+  white-space: nowrap;
+}
+
+.expenses-row strong {
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 17px;
+}
+
+.expenses-row__amount strong {
+  font-size: 13px;
+}
+
+.expenses-row span span,
+.expenses-row__amount span {
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 15px;
+}
+
+.expenses-row__text strong,
+.expenses-row__text > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.expenses-results__empty {
+  padding: 18px 4px;
+  color: var(--muted);
+  font-size: 13px;
+  text-align: center;
+}
+
+/* ---------- desktop ---------- */
+@media (min-width: 900px) {
+  .expenses-page {
+    gap: 18px;
+    padding: 24px 0 12px;
+  }
+
+  .expenses-page__title {
+    font-size: 40px;
+    line-height: 48px;
+    letter-spacing: -1.6px;
+  }
+
+  .expenses-page__subtitle {
+    font-size: 14px;
+  }
+
+  .expenses-filters__search input,
+  .expenses-filters__category {
+    font-size: 14px;
+  }
+}

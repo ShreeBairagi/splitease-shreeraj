@@ -1,0 +1,570 @@
+/* Login screen and profile drawer. Colours come from tokens.css; the few extra ones are declared here. */
+:root {
+  --auth-demo-card: #253c5e;
+  --auth-divider: #39424f;
+  --auth-placeholder: #a2afc2;
+  --auth-backdrop: rgba(0, 0, 0, 0.55);
+  --auth-shadow: rgba(0, 0, 0, 0.34);
+}
+
+body.light {
+  --auth-demo-card: #c3d5f8;
+  --auth-divider: #cdd3df;
+  --auth-placeholder: #6b768a;
+  --auth-backdrop: rgba(14, 17, 22, 0.4);
+  --auth-shadow: rgba(14, 17, 22, 0.18);
+}
+
+/* ---------- Login ---------- */
+.login {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 26px;
+  padding: 28px 16px;
+}
+
+.login__welcome {
+  width: 100%;
+  max-width: 358px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.login__brand {
+  height: 34px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.login__logo {
+  width: 34px;
+  height: 34px;
+  border-radius: 11px;
+  background: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.login__brand-name {
+  font-size: 20px;
+  line-height: 25px;
+  font-weight: 700;
+  letter-spacing: -0.9px;
+  color: var(--text);
+}
+
+.login__intro {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  text-align: center;
+  width: 100%;
+}
+
+.login__intro h1 {
+  font-size: 33px;
+  line-height: 40px;
+  font-weight: 700;
+  letter-spacing: -1.5px;
+  color: var(--text);
+}
+
+.login__intro p {
+  font-size: 14px;
+  line-height: 21px;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.login__panel {
+  width: 100%;
+  max-width: 358px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 16px;
+  border-radius: 24px;
+  background: var(--surface);
+}
+
+.login__notice {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--surface-raised);
+  color: var(--text);
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.login-demo {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 12px;
+  border-radius: 18px;
+  background: var(--surface-blue);
+}
+
+.login-demo__intro {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.login-demo__intro h2 {
+  font-size: 15px;
+  line-height: 21px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.login-demo__intro p {
+  font-size: 12px;
+  line-height: 17px;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.login-demo__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.login-demo__card {
+  min-width: 0;
+  min-height: 44px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  align-items: flex-start;
+  padding: 10px 9px;
+  border-radius: 12px;
+  background: var(--auth-demo-card);
+  text-align: left;
+}
+
+.login-demo__card strong {
+  font-size: 12px;
+  line-height: 17px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.login-demo__card span {
+  font-size: 11px;
+  line-height: 16px;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.login__divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 12px;
+  line-height: 17px;
+  font-weight: 600;
+  color: var(--auth-placeholder);
+  white-space: nowrap;
+}
+
+.login__divider::before,
+.login__divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--auth-divider);
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.login-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.login-field__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.login-field__label {
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.login-field__link {
+  position: relative;
+  font-size: 12px;
+  line-height: 18px;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.login-field__input {
+  width: 100%;
+  height: 48px;
+  padding: 0 13px;
+  border: 0;
+  border-radius: 13px;
+  background: var(--surface-raised);
+  color: var(--text);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.login-field__input::placeholder,
+.profile-field input::placeholder {
+  color: var(--auth-placeholder);
+}
+
+.login-field__hint {
+  font-size: 11px;
+  line-height: 15px;
+  color: var(--muted);
+}
+
+.login-form__submit {
+  height: 48px;
+  border-radius: 24px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 15px;
+  line-height: 20px;
+  font-weight: 700;
+}
+
+.login-form__submit:disabled {
+  opacity: 0.6;
+}
+
+.login__switch {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  font-size: 13px;
+  line-height: 19px;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.login__switch button {
+  position: relative;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+/* Keep the Figma text height but give the small links a 44px tap area. */
+.login-field__link::after,
+.login__switch button::after {
+  content: '';
+  position: absolute;
+  inset: -13px -6px;
+}
+
+.login input:focus-visible,
+.login button:focus-visible,
+.profile button:focus-visible,
+.profile input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (min-width: 900px) {
+  .login {
+    gap: 30px;
+  }
+
+  .login__welcome,
+  .login__panel {
+    max-width: 512px;
+  }
+
+  .login__intro h1 {
+    font-size: 40px;
+    line-height: 47px;
+  }
+
+  .login__panel {
+    gap: 23px;
+    padding: 26px 28px;
+    border-radius: 28px;
+  }
+
+  .login-demo {
+    padding: 16px;
+  }
+
+  .login-demo__card {
+    padding: 10px 13px;
+  }
+
+  .login-demo__card strong {
+    font-size: 14px;
+    line-height: 19px;
+  }
+
+  .login-demo__card span {
+    font-size: 12px;
+  }
+}
+
+/* ---------- Profile drawer ---------- */
+.profile {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+}
+
+.profile__backdrop {
+  flex: 1;
+  min-width: 0;
+  background: var(--auth-backdrop);
+  cursor: default;
+}
+
+.profile__panel {
+  flex: none;
+  width: min(340px, calc(100vw - 50px));
+  height: 100%;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  padding: 16px;
+  border-radius: 28px 0 0 28px;
+  background: var(--surface);
+  box-shadow: -4px 0 15px var(--auth-shadow);
+}
+
+.profile__heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.profile__heading h2 {
+  font-size: 20px;
+  line-height: 26px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.profile__close {
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.profile-card {
+  flex: none;
+  display: flex;
+  background: var(--bg);
+}
+
+.profile-card--account {
+  align-items: center;
+  gap: 14px;
+  padding: 18px 16px;
+  border-radius: 27px;
+}
+
+.profile-account {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  min-width: 0;
+}
+
+.profile-account strong {
+  font-size: 23px;
+  line-height: 28px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.profile-account > span:nth-child(2) {
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.profile-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 8px;
+  border-radius: 20px;
+  background: var(--badge);
+  color: var(--badge-text);
+  font-size: 10px;
+  line-height: 14px;
+  font-weight: 700;
+}
+
+.profile-card--workspace {
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: 25px;
+}
+
+.profile-workspace__text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.profile-workspace__text strong {
+  font-size: 14px;
+  line-height: 19px;
+  font-weight: 700;
+  color: var(--badge-text);
+}
+
+.profile-workspace__text span {
+  font-size: 12px;
+  line-height: 18px;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+/* "Preview as" switcher: added, not in Figma. */
+.profile-preview {
+  flex-basis: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.profile-preview__label {
+  width: 100%;
+  font-size: 11px;
+  line-height: 15px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.profile-preview__chip {
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 22px;
+  background: var(--surface-raised);
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.profile-preview__chip[aria-pressed='true'] {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.profile-card--form {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 12px 13px;
+  border-radius: 21px;
+}
+
+.profile-card--form h3 {
+  font-size: 16px;
+  line-height: 21px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.profile-field {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.profile-field span {
+  font-size: 11px;
+  line-height: 15px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.profile-field input {
+  width: 100%;
+  height: 38px;
+  padding: 0 9px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--surface-raised);
+  color: var(--text);
+  font-size: 12px;
+  line-height: 17px;
+  font-weight: 500;
+}
+
+.profile-field input[readonly] {
+  color: var(--muted);
+}
+
+.profile-field small,
+.profile-note {
+  font-size: 10px;
+  line-height: 14px;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.profile-button {
+  min-height: 40px;
+  padding: 0 12px;
+  border-radius: 20px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 12px;
+  line-height: 17px;
+  font-weight: 700;
+}
+
+.profile-button:disabled {
+  background: var(--surface-raised);
+  color: var(--muted);
+  cursor: not-allowed;
+}
+
+.profile__signout {
+  flex: none;
+  min-height: 44px;
+  border-radius: 22px;
+  border: 1px solid var(--auth-divider);
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 700;
+}

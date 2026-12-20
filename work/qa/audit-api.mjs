@@ -3,8 +3,9 @@ import path from 'node:path';
 import { spawn } from 'node:child_process';
 
 const root = process.cwd();
-const dbPath = path.join(root, 'server', 'data', 'mock-db.json');
-const originalDb = await fs.readFile(dbPath, 'utf8');
+// The audit works on its own copy of the seed data, so it never touches server/data/mock-db.json.
+const dbPath = path.join(root, 'work', 'qa', 'audit-db.json');
+await fs.copyFile(path.join(root, 'server', 'data', 'seed.json'), dbPath);
 const port = 4021;
 const api = `http://127.0.0.1:${port}/api`;
 const results = [];
@@ -21,10 +22,17 @@ const call = async (route, method = 'GET', body) => {
 };
 const createGroup = async (name, ownerId) => (await call('/groups', 'POST', { name, ownerId, budget: 50000 })).data.group;
 const addExpense = async ({ groupId, title = 'Audit expense', amount, paidBy, participants, splitMethod = 'Evenly', rules = {} }) => call('/expenses', 'POST', { groupId, title, amount, paidBy, participants, splitMethod, rules });
+// The server imports ../../shared from routes/, so a copy of server/ needs shared/ beside it.
+const qaDir = path.join(root, 'work', 'qa');
+const copyServer = async destination => {
+  await fs.rm(destination, { recursive: true, force: true });
+  await fs.cp(path.join(root, 'server'), destination, { recursive: true });
+  await fs.cp(path.join(root, 'shared'), path.join(qaDir, 'shared'), { recursive: true });
+};
 const idSet = list => list.map(item => `${item.from}->${item.to}:${item.amount.toFixed(2)}`).sort().join('|');
 
 try {
-  serverProcess = spawn(process.execPath, ['server/index.js'], { cwd: root, env: { ...process.env, PORT: String(port) }, stdio: ['ignore','pipe','pipe'] });
+  serverProcess = spawn(process.execPath, ['server/index.js'], { cwd: root, env: { ...process.env, PORT: String(port), SPLITEASY_DATA_FILE: dbPath }, stdio: ['ignore','pipe','pipe'] });
   let serverOutput = '';
   serverProcess.stdout.on('data', chunk => { serverOutput += chunk.toString(); });
   serverProcess.stderr.on('data', chunk => { serverOutput += chunk.toString(); });
@@ -38,8 +46,9 @@ try {
   check('API health endpoint', health.status === 200 && health.data.ok === true, JSON.stringify(health.data));
   const initial = (await call('/state')).data;
   const [riya, aman, karan, neha] = ['riya@example.com','aman@example.com','karan@example.com','neha@example.com'].map(email => initial.users.find(user => user.email === email));
-  const seedTotal = initial.expenses.reduce((sum, item) => sum + Number(item.amount || 0), 0);
-  const seedShares = initial.expenses.reduce((sum, item) => sum + Object.values(item.splits || {}).reduce((part, value) => part + Number(value || 0), 0), 0);
+  const goaExpenses = initial.expenses.filter(item => item.groupId === 'g-goa');
+  const seedTotal = goaExpenses.reduce((sum, item) => sum + Number(item.amount || 0), 0);
+  const seedShares = goaExpenses.reduce((sum, item) => sum + Object.values(item.splits || {}).reduce((part, value) => part + Number(value || 0), 0), 0);
   check('Seed expense total and split shares', seedTotal === 24500 && seedShares === 24500, `payments=${seedTotal}; shares=${seedShares}`);
 
   const missingGroup = await call('/groups', 'POST', { name: '', ownerId: riya.id });
@@ -56,10 +65,10 @@ try {
   const newMember = await call(`/groups/${group.id}/members`, 'POST', { name: 'Audit Fifth', email: 'audit-fifth@example.com' });
   check('Add a new group member', newMember.status === 201 && newMember.data.group.members.length === 5, `status=${newMember.status}; members=${newMember.data.group?.members?.length}`);
   const persistedFile = JSON.parse(await fs.readFile(dbPath, 'utf8'));
-  check('API writes new membership to local JSON data', persistedFile.groups.some(item => item.id === group.id && item.members.length === 5) && persistedFile.users.some(item => item.email === 'audit-fifth@example.com'), 'group and user found in mock-db.json');
+  check('API writes new membership to the JSON data file', persistedFile.groups.some(item => item.id === group.id && item.members.length === 5) && persistedFile.users.some(item => item.email === 'audit-fifth@example.com'), 'group and user found in the data file');
   const restartCopy = path.join(root, 'work', 'qa', 'restart-copy');
-  await fs.rm(restartCopy, { recursive: true, force: true });
-  await fs.cp(path.join(root, 'server'), restartCopy, { recursive: true });
+  await copyServer(restartCopy);
+  await fs.copyFile(dbPath, path.join(restartCopy, 'data', 'mock-db.json'));
   persistenceProcess = spawn(process.execPath, ['index.js'], { cwd: restartCopy, env: { ...process.env, PORT: '4022' }, stdio: 'ignore' });
   let restartState;
   for (let attempt = 0; attempt < 30; attempt++) {
@@ -151,6 +160,40 @@ try {
   const afterSettlement = await call(`/groups/${finance.id}/transfers`);
   check('Settlement history is returned by API', afterSettlement.data.settled.length === 2, `history=${afterSettlement.data.settled.length}`);
 
+  // Group settlement: "Mark as Settled" records every remaining transfer, activity is logged.
+  const activityBefore = (await call('/state')).data.activity.length;
+  const settleAll = await call(`/groups/${finance.id}/settle-all`, 'POST', {});
+  const afterAll = await call(`/groups/${finance.id}/transfers`);
+  const stateAfterAll = (await call('/state')).data;
+  check('Settle-all clears every transfer and records them in history', settleAll.status === 201 && afterAll.data.transfers.length === 0 && afterAll.data.settled.length === 2 + settleAll.data.settlements.length, `status=${settleAll.status}; left=${afterAll.data.transfers.length}`);
+  check('Settle-all adds an activity entry at the top', stateAfterAll.activity.length === activityBefore + 1 && stateAfterAll.activity[0].groupId === finance.id, stateAfterAll.activity[0]?.text);
+  const settleAllAgain = await call(`/groups/${finance.id}/settle-all`, 'POST', {});
+  check('Settle-all with nothing left is rejected', settleAllAgain.status === 409, `status=${settleAllAgain.status}`);
+
+  // Payment requests: pay part, pay the rest, settle outside, validation.
+  const kunal = initial.users.find(user => user.email === 'kunal@example.com');
+  const seedRequest = initial.paymentRequests.find(item => item.id === 'pr-cloth');
+  check('Seed has Kunal and the Cloth payment request', Boolean(kunal) && seedRequest?.amount === 3000 && seedRequest.paidBy === kunal.id, JSON.stringify(seedRequest));
+  const created = await call('/payment-requests', 'POST', { title: 'Audit cab', amount: 900, paidBy: kunal.id, participants: [riya.id, neha.id] });
+  const requestId = created.data.request?.id;
+  check('Create an even payment request including the payer', created.status === 201 && created.data.request.splits[riya.id] === 300 && created.data.request.splits[kunal.id] === 300, JSON.stringify(created.data.request?.splits));
+  const badRequest = await call('/payment-requests', 'POST', { title: '', amount: -5, paidBy: kunal.id, participants: [riya.id] });
+  check('Reject an invalid payment request', badRequest.status === 400, `status=${badRequest.status}`);
+  const pay = amount => call(`/payment-requests/${requestId}/payments`, 'POST', { from: riya.id, amount });
+  const partPay = await pay(100);
+  check('Pay part of a request leaves the remainder due', partPay.status === 201 && partPay.data.remaining === 200, JSON.stringify(partPay.data));
+  const tooMuchPay = await pay(250);
+  const badPay = await pay('abc');
+  const payerPays = await call(`/payment-requests/${requestId}/payments`, 'POST', { from: kunal.id, amount: 10 });
+  check('Reject overpaying, bad amounts and the payer paying themselves', tooMuchPay.status === 409 && badPay.status === 400 && payerPays.status === 400, `over=${tooMuchPay.status}; bad=${badPay.status}; payer=${payerPays.status}`);
+  const outside = await call(`/payment-requests/${requestId}/payments`, 'POST', { from: riya.id, method: 'outside' });
+  check('Settle outside closes the whole remaining balance', outside.status === 201 && outside.data.payment.amount === 200 && outside.data.payment.method === 'outside' && outside.data.remaining === 0, JSON.stringify(outside.data));
+  const afterClose = await pay(1);
+  check('A closed share cannot be paid again', afterClose.status === 409, `status=${afterClose.status}`);
+  const requestState = (await call('/state')).data;
+  check('Request payments never change group balances', requestState.settlements.filter(item => item.requestId === requestId).every(item => item.groupId === null), 'groupId null');
+  check('Request actions log newest-first activity for the people involved', requestState.activity[0].text.includes('settled outside') && requestState.activity[0].userIds.includes(riya.id) && requestState.activity.filter(item => item.requestId === requestId).length === 3, requestState.activity[0].text);
+
   const isolated = await createGroup('QA isolated group', neha.id);
   await addExpense({ groupId: isolated.id, amount: 99, paidBy: neha.id, participants: [neha.id] });
   const afterIsolation = (await call('/state')).data;
@@ -169,13 +212,12 @@ try {
   check('Delete expense from records and calculations', deletedExpense.status === 200 && !(await call('/state')).data.expenses.some(item => item.id === crudExpense.data.expense.id), `status=${deletedExpense.status}`);
   const deletedGroup = await call(`/groups/${crud.id}`, 'DELETE');
   const afterGroupDelete = (await call('/state')).data;
-  check('Delete group and cascade its expenses/settlements/activity', deletedGroup.status === 200 && !afterGroupDelete.groups.some(item => item.id === crud.id) && !afterGroupDelete.expenses.some(item => item.groupId === crud.id) && !afterGroupDelete.settledPairs.some(item => item.groupId === crud.id), `status=${deletedGroup.status}`);
+  check('Delete group and cascade its expenses/settlements/activity', deletedGroup.status === 200 && !afterGroupDelete.groups.some(item => item.id === crud.id) && !afterGroupDelete.expenses.some(item => item.groupId === crud.id) && !afterGroupDelete.settlements.some(item => item.groupId === crud.id), `status=${deletedGroup.status}`);
   const updatedGroup = await call(`/groups/${group.id}`, 'PATCH', { name: 'Updated QA group', budget: 1234 });
   check('Group API updates details', updatedGroup.status === 200 && updatedGroup.data.group.name === 'Updated QA group' && updatedGroup.data.group.budget === 1234, JSON.stringify(updatedGroup.data.group));
 
   const copy = path.join(root, 'work', 'qa', 'server-copy');
-  await fs.rm(copy, { recursive: true, force: true });
-  await fs.cp(path.join(root, 'server'), copy, { recursive: true });
+  await copyServer(copy);
   await fs.writeFile(path.join(copy, 'data', 'mock-db.json'), '{ malformed', 'utf8');
   malformedProcess = spawn(process.execPath, ['index.js'], { cwd: copy, env: { ...process.env, PORT: '4019' }, stdio: 'ignore' });
   let recovered;
@@ -192,7 +234,11 @@ try {
   serverProcess?.kill('SIGTERM');
   persistenceProcess?.kill('SIGTERM');
   malformedProcess?.kill('SIGTERM');
-  await fs.writeFile(dbPath, originalDb, 'utf8');
+  await fs.rm(dbPath, { force: true });
+  // Remove the temporary copies this audit made.
+  for (const name of ['restart-copy', 'server-copy', 'shared']) {
+    await fs.rm(path.join(qaDir, name), { recursive: true, force: true });
+  }
 }
 
 console.log(JSON.stringify({ results, counts: Object.fromEntries(['PASS','FAIL','BLOCKED'].map(status => [status, results.filter(item => item.status === status).length])) }, null, 2));

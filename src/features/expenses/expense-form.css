@@ -1,0 +1,886 @@
+/* Add / Edit expense (Figma 5:15 mobile, 5:2 desktop, 8:323 split methods). Mobile first. */
+:root {
+  --expense-error: #ffb4ab;
+}
+
+body.light {
+  --expense-error: #b3261e;
+}
+
+.expense-form__missing {
+  padding: 24px 0;
+  color: var(--muted);
+}
+
+.expense-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px 0 16px;
+}
+
+.expense-form h1 {
+  color: var(--text);
+  font-size: 29px;
+  font-weight: 700;
+  line-height: 36px;
+  letter-spacing: -1.16px;
+  white-space: nowrap;
+}
+
+.expense-form h2 {
+  color: var(--text);
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 24px;
+  letter-spacing: -0.47px;
+}
+
+.expense-form__heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.expense-form__back {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin-right: 0;
+  border-radius: 22px;
+  background: var(--surface-raised);
+  color: var(--text);
+}
+
+.expense-form__stack,
+.expense-form__column {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.expense-form__error {
+  margin-top: 4px;
+  color: var(--expense-error);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16px;
+}
+
+/* ---------- group pill ---------- */
+.expense-form__group {
+  position: relative;
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 9px;
+  border-radius: 16px;
+  background: var(--badge);
+  color: var(--badge-text);
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* A drop-down group pill gets a full 44px touch height. */
+.expense-form__group.is-selectable {
+  height: 44px;
+  padding-right: 30px;
+}
+
+.expense-form__group select {
+  height: 100%;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  appearance: none;
+  cursor: pointer;
+}
+
+.expense-form__group select option {
+  background: var(--surface);
+  color: var(--text);
+}
+
+.expense-form__group-chevron {
+  --icon: url(/assets/chevron-down.svg);
+  position: absolute;
+  right: 10px;
+  width: 14px;
+  height: 14px;
+  pointer-events: none;
+}
+
+.expense-form__group img {
+  width: 14px;
+  height: 14px;
+}
+
+/* ---------- cards ---------- */
+.expense-form__card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+  border-radius: 19px;
+  background: var(--surface);
+}
+
+.expense-form__card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.expense-form__card-head span {
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 500;
+}
+
+/* ---------- fields ---------- */
+.expense-form__field {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.expense-form__label {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 17px;
+}
+
+.expense-form input {
+  min-width: 0;
+  border: 0;
+  background: none;
+  color: var(--text);
+  font-weight: 500;
+}
+
+.expense-form input::placeholder {
+  color: var(--muted);
+}
+
+.expense-form input[aria-invalid='true'] {
+  outline: 2px solid var(--expense-error);
+}
+
+/* the amount outlines its whole box instead of the bare number */
+.expense-form__amount-box input[aria-invalid='true'] {
+  outline: 0;
+}
+
+.expense-form__amount-box:has(input[aria-invalid='true']) {
+  border-radius: 15px;
+  outline: 2px solid var(--expense-error);
+}
+
+/* mobile: amount centred on the page, pill-shaped title under it */
+.expense-form__hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 5px 0;
+}
+
+.expense-form__amount--mobile {
+  align-items: center;
+  gap: 1px;
+  width: 100%;
+}
+
+.expense-form__amount--mobile .expense-form__label {
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 20px;
+}
+
+.expense-form__amount-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+  font-weight: 700;
+}
+
+.expense-form__amount--mobile .expense-form__amount-box {
+  gap: 7px;
+  height: 64px;
+  padding: 0 13px;
+}
+
+.expense-form__currency {
+  color: var(--accent);
+  font-size: 28px;
+  line-height: 40px;
+}
+
+.expense-form__amount input {
+  color: var(--text);
+  font-weight: 700;
+}
+
+.expense-form__amount--mobile input {
+  field-sizing: content;
+  min-width: 3ch;
+  max-width: 100%;
+  font-size: 48px;
+  line-height: 57px;
+  letter-spacing: -1.6px;
+  text-align: left;
+}
+
+.expense-form__amount--mobile .is-long input {
+  font-size: 34px;
+}
+
+.expense-form__title--mobile {
+  align-items: center;
+  gap: 4px;
+  width: 100%;
+}
+
+.expense-form__title--mobile .expense-form__label {
+  font-size: 10.5px;
+  font-weight: 500;
+  line-height: 15px;
+}
+
+.expense-form__title--mobile input {
+  field-sizing: content;
+  min-width: 168px;
+  max-width: 100%;
+  height: 44px;
+  padding: 0 14px;
+  border-radius: 22px;
+  background: var(--surface-raised);
+  font-size: 14px;
+  text-align: center;
+}
+
+.expense-form__title--desktop input {
+  width: 100%;
+  height: 46px;
+  padding: 0 12px;
+  border-radius: 13px;
+  background: var(--bg);
+  font-size: 14px;
+}
+
+.expense-form__date-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 46px;
+  padding: 0 12px;
+  border-radius: 13px;
+  background: var(--bg);
+  color: var(--muted);
+}
+
+.expense-form__date-box input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.expense-form__date-icon {
+  --icon: url(/assets/calendar.svg);
+  width: 17px;
+  height: 17px;
+  color: var(--accent);
+}
+
+.expense-form__date-chevron {
+  --icon: url(/assets/chevron-down.svg);
+  width: 15px;
+  height: 15px;
+}
+
+.expense-form__date-text {
+  flex: 1;
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+}
+
+/* ---------- category chips ---------- */
+.expense-form__chips,
+.expense-form__chip-row {
+  display: flex;
+  gap: 6px;
+}
+
+.expense-form__chips {
+  flex-direction: column;
+}
+
+.expense-form__chip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 44px;
+  padding: 0 10px;
+  border-radius: 22px;
+  background: var(--surface-raised);
+  color: var(--muted);
+  font-size: 11.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.expense-form__chip.is-selected {
+  background: var(--badge);
+  color: var(--badge-text);
+  font-weight: 700;
+}
+
+.expense-form__chip-check {
+  --icon: url(/assets/check-chip.svg);
+  width: 14px;
+  height: 14px;
+  color: var(--accent);
+}
+
+/* ---------- paid by ---------- */
+.expense-form__paid-by {
+  gap: 9px;
+}
+
+.expense-form__payers {
+  display: flex;
+  gap: 6px;
+}
+
+.expense-form__payer {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-width: 0;
+  height: 72px;
+  border-radius: 13px;
+  background: var(--bg);
+  color: var(--muted);
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.expense-form__payer.is-selected {
+  background: var(--badge);
+  color: var(--badge-text);
+  font-weight: 700;
+}
+
+.expense-form input[type='radio'],
+.expense-form input[type='checkbox'] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.expense-form__payer:has(input:focus-visible),
+.expense-split__who:has(input:focus-visible) {
+  outline: 2px solid var(--accent);
+}
+
+.expense-form__payer-name {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  line-height: 17px;
+}
+
+.expense-form__radio {
+  box-sizing: border-box;
+  width: 14px;
+  height: 14px;
+  border: 1.3px solid var(--muted);
+  border-radius: 7px;
+}
+
+.is-selected .expense-form__radio {
+  border: 0;
+  background: var(--accent);
+  -webkit-mask: url(/assets/radio-selected.svg) center / contain no-repeat;
+  mask: url(/assets/radio-selected.svg) center / contain no-repeat;
+}
+
+/* ---------- split card ---------- */
+.expense-split {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 12px;
+  border-radius: 20px;
+  background: var(--surface);
+}
+
+.expense-split__tabs {
+  display: flex;
+  gap: 3px;
+  padding: 3px;
+  border-radius: 14px;
+  background: var(--bg);
+}
+
+.expense-split__tab {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  min-width: 0;
+  height: 46px;
+  border-radius: 11px;
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 14px;
+}
+
+.expense-split__tab b {
+  font-size: 13px;
+  line-height: 15px;
+}
+
+.expense-split__tab.is-active {
+  background: var(--surface-blue);
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.expense-split__tab-icon {
+  width: 17px;
+  height: 17px;
+}
+
+.expense-split__heading {
+  min-height: 58px;
+}
+
+.expense-split__heading h2 {
+  font-size: 19px;
+  letter-spacing: 0;
+}
+
+.expense-split__heading p {
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 16px;
+}
+
+.expense-split__rows {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.expense-split__row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 0 9px;
+  border-radius: 11px;
+  background: var(--bg);
+}
+
+.expense-split__row.is-off {
+  opacity: 0.55;
+}
+
+.expense-split__who {
+  position: relative;
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  min-height: 46px;
+  border-radius: 11px;
+}
+
+.expense-split__check {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 18px;
+  height: 18px;
+  border: 1.5px solid var(--muted);
+  border-radius: 9px;
+}
+
+.expense-split__check:has(.icon) {
+  border: 0;
+  background: var(--accent);
+}
+
+.expense-split__check-icon {
+  --icon: url(/assets/check-on-accent.svg);
+  width: 12px;
+  height: 12px;
+  color: var(--on-accent);
+}
+
+.expense-split__name {
+  overflow: hidden;
+  color: var(--text);
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 17px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.expense-split__amount {
+  color: var(--badge-text);
+  font-size: 12.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* the box for typing a person's part: 44px tall so it is easy to tap */
+.expense-split__input {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  width: 84px;
+  height: 44px;
+  padding: 0 8px;
+  border-radius: 8px;
+  background: var(--surface-raised);
+  color: var(--badge-text);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.expense-split__input:focus-within {
+  outline: 2px solid var(--accent);
+}
+
+.expense-split__input input {
+  flex: 1;
+  width: 100%;
+  height: 100%;
+  color: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: right;
+}
+
+.expense-split__input > span {
+  flex: none;
+  color: var(--muted);
+  font-size: 10.5px;
+}
+
+.expense-split__total {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 8px;
+  border-radius: 10px;
+  background: var(--surface-blue);
+  font-size: 11px;
+  line-height: 16px;
+}
+
+.expense-split__total span {
+  color: var(--badge-text);
+  font-weight: 600;
+}
+
+.expense-split__total strong {
+  color: var(--accent);
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+.expense-split__total.is-off span,
+.expense-split__total.is-off strong {
+  color: var(--expense-error);
+}
+
+/* ---------- summary ---------- */
+.expense-form__summary {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px;
+  border-radius: 19px;
+  background: var(--surface-blue);
+}
+
+.expense-form__summary h2 {
+  letter-spacing: -0.46px;
+}
+
+.expense-form__summary-row,
+.expense-form__per-person {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.expense-form__summary-row span {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 18px;
+}
+
+.expense-form__summary-row strong {
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 20px;
+}
+
+.expense-form__per-person {
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--surface-blue-inner);
+}
+
+.expense-form__per-person span {
+  color: var(--badge-text);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 18px;
+}
+
+.expense-form__per-person strong {
+  color: var(--accent);
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 26px;
+  letter-spacing: -0.42px;
+}
+
+/* ---------- footer actions and delete ---------- */
+.expense-form__actions {
+  display: flex;
+  flex: 1;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.expense-form__cancel,
+.expense-form__save {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 48px;
+  border-radius: 24px;
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.expense-form__cancel {
+  padding: 0 21px;
+  background: var(--surface-raised);
+  color: var(--text);
+}
+
+.expense-form__save {
+  flex: 1;
+  padding: 0 24px;
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.expense-form__save:disabled {
+  opacity: 0.7;
+}
+
+.expense-form__save-icon {
+  --icon: url(/assets/check-save.svg);
+  width: 17px;
+  height: 17px;
+}
+
+.expense-form__delete {
+  height: 48px;
+  border: 1.5px solid var(--expense-error);
+  border-radius: 24px;
+  color: var(--expense-error);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.btn.expense-form__confirm-delete {
+  background: var(--expense-error);
+  color: #1a0505;
+}
+
+/* ---------- desktop ---------- */
+@media (min-width: 900px) {
+  .expense-form {
+    gap: 18px;
+    padding: 24px 0 12px;
+  }
+
+  .expense-form h1 {
+    font-size: 40px;
+    line-height: 48px;
+    letter-spacing: -1.6px;
+  }
+
+  .expense-form h2 {
+    font-size: 21px;
+    line-height: 28px;
+    letter-spacing: -0.47px;
+  }
+
+  .expense-form__heading {
+    justify-content: space-between;
+  }
+
+  .expense-form__heading h1 {
+    flex: 1;
+  }
+
+  .expense-form__group {
+    height: 38px;
+    padding: 0 12px;
+    font-size: 13px;
+  }
+
+  .expense-form__group img {
+    width: 16px;
+    height: 16px;
+  }
+
+  .expense-form__columns {
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+  }
+
+  .expense-form__column {
+    flex: 1;
+    gap: 16px;
+    min-width: 0;
+  }
+
+  .expense-form__column--side {
+    flex: none;
+    width: 370px;
+  }
+
+  .expense-form__card {
+    gap: 14px;
+    padding: 20px;
+    border-radius: 22px;
+  }
+
+  .expense-form__paid-by {
+    gap: 10px;
+    padding: 18px;
+  }
+
+  .expense-form__payers {
+    gap: 9px;
+  }
+
+  .expense-form__payer {
+    height: 80px;
+    font-size: 13px;
+  }
+
+  .expense-form__amount-date {
+    display: flex;
+    gap: 12px;
+  }
+
+  .expense-form__amount-date > * {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .expense-form__amount--desktop .expense-form__amount-box {
+    justify-content: flex-start;
+    gap: 8px;
+    height: 64px;
+    padding: 0 13px;
+    border-radius: 15px;
+    background: var(--surface-blue);
+  }
+
+  .expense-form__amount--desktop .expense-form__currency {
+    font-size: 31px;
+    line-height: 39px;
+  }
+
+  .expense-form__amount--desktop input {
+    flex: 1;
+    font-size: 36px;
+    line-height: 44px;
+    letter-spacing: -0.8px;
+  }
+
+  .expense-form__date-box {
+    height: 64px;
+  }
+
+  .expense-form__chip {
+    padding: 0 13px;
+    font-size: 13px;
+  }
+
+  .expense-form__summary {
+    gap: 9px;
+    padding: 18px;
+    border-radius: 22px;
+  }
+
+  .expense-form__delete {
+    align-self: flex-start;
+    padding: 0 24px;
+  }
+
+  .expense-form__save {
+    flex: none;
+  }
+}

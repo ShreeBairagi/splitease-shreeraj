@@ -1,0 +1,60 @@
+import { useApp } from '../app/AppContext.jsx';
+import Avatar from '../components/Avatar.jsx';
+
+// The top bar from Figma: logo on the left; Demo Mode badge and the profile avatar on the right.
+//   back       true (browser back) or a function -> shows the round back button before the logo
+//   showTheme  shows the sun button (Figma shows it on the dashboard header only)
+//   extra      a second row inside the header (the dashboard puts New Group / Add Expense there)
+export default function Header({ back, showTheme, extra }) {
+  const { me, navigate, goBack, setProfileOpen, dark, setDark } = useApp();
+
+  return (
+    <header className="app-header">
+      <div className="app-header__bar">
+        {back && (
+          <button
+            className="app-header__back"
+            aria-label="Go back"
+            onClick={() => (typeof back === 'function' ? back() : goBack('/'))}
+          >
+            <span className="icon icon--back" />
+          </button>
+        )}
+        <a
+          className="app-header__brand"
+          href="#/"
+          onClick={event => {
+            event.preventDefault();
+            navigate('/');
+          }}
+        >
+          <span className="app-header__logo">
+            <img src="assets/logo.svg" alt="" width="18" height="18" />
+          </span>
+          <span className="app-header__name">SplitEasy.</span>
+        </a>
+        {!back && (
+          <span className="demo-badge">
+            {showTheme && <i className="demo-badge__dot" />}
+            Demo Mode
+          </span>
+        )}
+        {showTheme && (
+          <button
+            className="app-header__theme"
+            aria-label={dark ? 'Switch to light theme' : 'Switch to dark theme'}
+            onClick={() => setDark(value => !value)}
+          >
+            <span className="app-header__theme-disc">
+              <img src="assets/sun.svg" alt="" width="17" height="17" />
+            </span>
+          </button>
+        )}
+        <button className="app-header__account" aria-label="Open profile" onClick={() => setProfileOpen(true)}>
+          <Avatar user={me} size={32} className="app-header__avatar" />
+        </button>
+      </div>
+      {extra && <div className="app-header__extra">{extra}</div>}
+    </header>
+  );
+}

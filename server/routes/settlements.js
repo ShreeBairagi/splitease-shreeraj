@@ -1,0 +1,192 @@
+// Settlements and payment requests. Balances and amounts due are never stored; they are always
+// worked out from expenses and settlements (shared/balances.js, shared/payments.js).
+//
+//   Group settlements   POST /groups/:id/settlements   one payment between two members
+//                       POST /groups/:id/settle-all    mark every suggested transfer as paid
+//   Payment requests    POST /payment-requests         ask a few people to pay back a shared cost
+//                       POST /payment-requests/:id/payments   pay part/all, or close it "outside"
+//
+// Every action adds an entry to Recent activity. Payment requests belong to no group, so their
+// activity entries have groupId null and a `userIds` list of the people involved.
+
+import { Router } from 'express';
+import { db, saveStore } from '../store.js';
+import { cleanName, findGroup, findUser, logActivity, newId } from '../helpers.js';
+import { getGroupBalances } from '../../shared/balances.js';
+import { dueFor } from '../../shared/payments.js';
+import { splitEvenly } from '../../shared/splits.js';
+
+const router = Router();
+
+const rupees = amount =>
+  new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 2, minimumFractionDigits: 0 }).format(amount);
+const nameOf = id => findUser(id)?.name || 'A member';
+const toPaise = amount => Math.round(Number(amount) * 100);
+
+const transfersFor = group =>
+  getGroupBalances({ group, expenses: db.expenses, settlements: db.settlements }).transfers;
+
+// Payment requests were added later, so older data files may not have the list yet.
+const requestsList = () => (db.paymentRequests ??= []);
+const findRequest = id => requestsList().find(item => item.id === id);
+
+// Activity for something that is not part of a group.
+function logRequestActivity(request, text) {
+  db.activity.unshift({
+    id: newId('a'),
+    groupId: null,
+    requestId: request.id,
+    userIds: Object.keys(request.splits),
+    text,
+    date: 'Today',
+  });
+}
+
+// ---------- group settlements ----------
+
+router.get('/groups/:groupId/transfers', (req, res) => {
+  const group = findGroup(req.params.groupId);
+  const transfers = group ? transfersFor(group) : [];
+  const settled = db.settlements.filter(item => item.groupId === req.params.groupId);
+  return res.json({ transfers, settled });
+});
+
+router.post('/groups/:groupId/settlements', (req, res) => {
+  const group = findGroup(req.params.groupId);
+  const from = String(req.body.from || '');
+  const to = String(req.body.to || '');
+  const amountValue = Number(req.body.amount);
+  const amountPaise = Math.round(amountValue * 100);
+  const amount = amountPaise / 100;
+  if (
+    !group ||
+    !group.members.includes(from) ||
+    !group.members.includes(to) ||
+    from === to ||
+    !Number.isFinite(amountValue) ||
+    !Number.isSafeInteger(amountPaise) ||
+    amountPaise <= 0
+  ) {
+    return res.status(400).json({ error: 'Invalid settlement.' });
+  }
+
+  // Only an amount that is still owed can be settled (this also rejects double clicks).
+  const transfer = transfersFor(group).find(item => item.from === from && item.to === to);
+  if (!transfer || amount > transfer.amount) {
+    return res.status(409).json({ error: 'That settlement amount is no longer outstanding.' });
+  }
+
+  const settlement = { id: newId('s'), groupId: group.id, from, to, amount, date: 'Today' };
+  db.settlements.push(settlement);
+  logActivity(group.id, `${nameOf(from)} paid ${nameOf(to)} ${rupees(amount)}`);
+  saveStore();
+  return res.status(201).json({ settlement, transfers: transfersFor(group) });
+});
+
+// "Mark as Settled": records every suggested transfer of the group as paid in one go.
+router.post('/groups/:groupId/settle-all', (req, res) => {
+  const group = findGroup(req.params.groupId);
+  if (!group) return res.status(404).json({ error: 'Group not found.' });
+  const transfers = transfersFor(group);
+  if (!transfers.length) return res.status(409).json({ error: 'Nothing is left to settle.' });
+
+  const settlements = transfers.map(transfer => ({
+    id: newId('s'),
+    groupId: group.id,
+    ...transfer,
+    date: 'Today',
+  }));
+  db.settlements.push(...settlements);
+  const total = settlements.reduce((sum, item) => sum + toPaise(item.amount), 0) / 100;
+  logActivity(group.id, `${group.name} settled: ${settlements.length} transfers, ${rupees(total)} in total`);
+  saveStore();
+  return res.status(201).json({ settlements, transfers: transfersFor(group) });
+});
+
+// ---------- payment requests ----------
+
+// Body: { title, amount, paidBy, participants: [userId] }. Always split evenly.
+router.post('/payment-requests', (req, res) => {
+  const title = cleanName(req.body.title);
+  const amount = toPaise(req.body.amount) / 100;
+  const paidBy = String(req.body.paidBy || '');
+  const participants = [...new Set((req.body.participants || []).map(String))];
+  if (!participants.includes(paidBy)) participants.push(paidBy);
+
+  const valid =
+    title &&
+    Number.isFinite(amount) &&
+    amount > 0 &&
+    amount <= 10000000 &&
+    participants.length >= 2 &&
+    participants.every(id => findUser(id));
+  if (!valid) return res.status(400).json({ error: 'Invalid payment request.' });
+
+  const request = {
+    id: newId('pr'),
+    title,
+    amount,
+    date: 'Today',
+    paidBy,
+    splitMethod: 'Evenly',
+    splits: splitEvenly(amount, participants),
+  };
+  requestsList().push(request);
+  logRequestActivity(request, `${nameOf(paidBy)} requested payment for ${title}`);
+  saveStore();
+  return res.status(201).json({ request });
+});
+
+// Body: { from, amount, method }. method is 'app' (default) or 'outside'.
+// 'outside' closes the member's whole remaining balance without moving money in the app.
+router.post('/payment-requests/:requestId/payments', (req, res) => {
+  const request = findRequest(req.params.requestId);
+  if (!request) return res.status(404).json({ error: 'Payment request not found.' });
+
+  const from = String(req.body.from || '');
+  const method = req.body.method === 'outside' ? 'outside' : 'app';
+  const due = dueFor(request, from, db.settlements);
+  const amountValue = method === 'outside' ? due : Number(req.body.amount);
+  const amountPaise = Math.round(amountValue * 100);
+  if (!request.splits[from] || from === request.paidBy) {
+    return res.status(400).json({ error: 'That person does not owe anything on this request.' });
+  }
+  if (!Number.isFinite(amountValue) || !Number.isSafeInteger(amountPaise) || amountPaise <= 0) {
+    return res.status(400).json({ error: 'Invalid payment amount.' });
+  }
+  if (amountPaise > toPaise(due)) {
+    return res.status(409).json({ error: 'That is more than is still due on this request.' });
+  }
+
+  const amount = amountPaise / 100;
+  const payment = {
+    id: newId('s'),
+    groupId: null,
+    requestId: request.id,
+    from,
+    to: request.paidBy,
+    amount,
+    date: 'Today',
+    method,
+  };
+  db.settlements.push(payment);
+
+  const remaining = (toPaise(due) - amountPaise) / 100;
+  if (method === 'outside') {
+    logRequestActivity(
+      request,
+      `${nameOf(request.paidBy)} marked ${nameOf(from)}'s ${rupees(amount)} for ${request.title} as settled outside SplitEasy`,
+    );
+  } else if (remaining === 0) {
+    logRequestActivity(request, `${nameOf(from)} paid ${rupees(amount)} for ${request.title} in full`);
+  } else {
+    logRequestActivity(
+      request,
+      `${nameOf(from)} paid ${rupees(amount)} towards ${request.title} (${rupees(remaining)} left)`,
+    );
+  }
+  saveStore();
+  return res.status(201).json({ payment, remaining });
+});
+
+export default router;

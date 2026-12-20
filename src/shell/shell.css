@@ -1,0 +1,261 @@
+/* Header, content frame and bottom navigation (measurements from the Figma frames). */
+
+/* Icons drawn from an SVG file with a mask, so they take the text colour of their parent. */
+.icon {
+  display: inline-block;
+  flex: none;
+  width: 22px;
+  height: 22px;
+  background: currentColor;
+  -webkit-mask: var(--icon) center / contain no-repeat;
+  mask: var(--icon) center / contain no-repeat;
+}
+
+.icon--back {
+  --icon: url(/assets/arrow.svg);
+  width: 20px;
+  height: 20px;
+  transform: rotate(180deg);
+}
+
+/* ---------- header ---------- */
+.app-header {
+  background: var(--surface);
+}
+
+.app-header__bar,
+.screen__inner,
+.screen-footer__inner {
+  width: 100%;
+  max-width: calc(var(--container) + 32px);
+  margin: 0 auto;
+  padding-left: 16px;
+  padding-right: 16px;
+}
+
+.screen__content--narrow .screen__inner,
+.screen__content--narrow ~ .screen-footer .screen-footer__inner {
+  max-width: calc(976px + 32px);
+}
+
+.app-header__bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 62px;
+}
+
+.app-header__brand {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.app-header__logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 11px;
+  background: var(--accent);
+}
+
+.app-header__name {
+  color: var(--text);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 25px;
+  letter-spacing: -0.9px;
+  white-space: nowrap;
+}
+
+.demo-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 26px;
+  padding: 0 9px;
+  border-radius: 13px;
+  background: var(--badge);
+  color: var(--badge-text);
+  font-size: 10.5px;
+  font-weight: 700;
+  line-height: 15px;
+  white-space: nowrap;
+}
+
+.demo-badge__dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.app-header__back {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 22px;
+  background: var(--surface-raised);
+  color: var(--text);
+}
+
+.app-header__theme {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+}
+
+.app-header__theme-disc {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--bg);
+}
+
+.app-header__account {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin-right: -6px;
+}
+
+.app-header__extra {
+  max-width: calc(var(--container) + 32px);
+  margin: 0 auto;
+  padding: 0 16px 10px;
+}
+
+/* ---------- content frame ---------- */
+.screen {
+  min-height: 100vh;
+}
+
+.screen__content.has-nav {
+  padding-bottom: calc(var(--nav-height) + 24px + env(safe-area-inset-bottom));
+}
+
+.screen__content.has-footer {
+  padding-bottom: calc(88px + env(safe-area-inset-bottom));
+}
+
+.screen__content.has-nav.has-footer {
+  padding-bottom: calc(var(--nav-height) + 100px + env(safe-area-inset-bottom));
+}
+
+/* ---------- fixed footer action bar (Add Expense) ---------- */
+.screen-footer {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 20;
+  background: var(--surface);
+}
+
+.screen-footer--above-nav {
+  bottom: calc(var(--nav-height) + env(safe-area-inset-bottom));
+}
+
+.screen-footer__inner {
+  display: flex;
+  gap: 12px;
+  padding-top: 14px;
+  padding-bottom: calc(14px + env(safe-area-inset-bottom));
+}
+
+/* ---------- bottom navigation ---------- */
+.bottom-nav {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 30;
+  display: flex;
+  justify-content: center;
+  height: var(--nav-height);
+  padding-bottom: env(safe-area-inset-bottom);
+  pointer-events: none;
+}
+
+.bottom-nav__inner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  pointer-events: auto;
+}
+
+.bottom-nav__pill {
+  display: flex;
+  align-items: center;
+  height: 62px;
+  padding: 7px;
+  border-radius: 31px;
+  background: var(--surface-raised);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+.bottom-nav__item,
+.bottom-nav__settle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border-radius: 31px;
+  color: var(--muted);
+}
+
+.bottom-nav__item {
+  min-width: 48px;
+  height: 46px;
+}
+
+.bottom-nav__settle {
+  min-width: 62px;
+  height: 62px;
+  background: var(--surface-raised);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+.bottom-nav__item.is-active,
+.bottom-nav__settle.is-active {
+  padding: 0 15px;
+  background: var(--badge);
+  color: var(--badge-text);
+}
+
+.bottom-nav__label {
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 18px;
+  white-space: nowrap;
+}
+
+/* ---------- desktop ---------- */
+@media (min-width: 900px) {
+  .app-header__bar {
+    height: 66px;
+  }
+
+  .app-header__account {
+    margin-right: 0;
+  }
+
+  .app-header__avatar {
+    width: 36px !important;
+    height: 36px !important;
+  }
+}

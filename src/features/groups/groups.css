@@ -1,0 +1,358 @@
+/* My Groups page, the group card (also used on Overview) and the group form. */
+
+/* ---------- page ---------- */
+.groups-page {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-top: 16px;
+}
+
+.groups-page__heading {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.groups-page__title-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  justify-content: space-between;
+}
+
+.groups-page__title-row h1 {
+  font-size: 29px;
+  font-weight: 700;
+  line-height: 36px;
+  letter-spacing: -1px;
+}
+
+.groups-page__heading p {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 19px;
+}
+
+.groups-page__filters {
+  display: flex;
+  gap: 7px;
+  padding: 8px;
+  border-radius: 17px;
+  background: var(--surface);
+}
+
+.groups-page__search,
+.groups-page__filter {
+  display: flex;
+  align-items: center;
+  height: 44px;
+  border-radius: 22px;
+}
+
+.groups-page__search {
+  flex: 1;
+  min-width: 0;
+  gap: 6px;
+  padding: 0 11px;
+  background: var(--bg);
+}
+
+.groups-page__search input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: 0;
+  outline: 0;
+  background: none;
+  font-size: 11.5px;
+  font-weight: 500;
+}
+
+.groups-page__search input::placeholder {
+  color: var(--muted);
+}
+
+.groups-page__filter {
+  position: relative;
+  flex: none;
+  gap: 5px;
+  padding: 0 11px;
+  background: var(--surface-raised);
+  color: var(--badge-text);
+}
+
+.groups-page__filter select {
+  appearance: none;
+  height: 100%;
+  padding: 0 18px 0 0;
+  border: 0;
+  outline: 0;
+  background: none;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.groups-page__filter select option {
+  background: var(--surface);
+  color: var(--text);
+}
+
+.groups-page__filter img {
+  position: absolute;
+  right: 11px;
+  pointer-events: none;
+}
+
+.groups-page__list-head {
+  margin-bottom: -4px; /* Figma: 8px between the heading and the first card */
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.groups-page__list-head h2 {
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 24px;
+}
+
+.groups-page__count {
+  display: inline-flex;
+  align-items: center;
+  height: 26px;
+  padding: 0 11px;
+  border-radius: 13px;
+  background: var(--badge);
+  color: var(--badge-text);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.groups-page__empty {
+  padding: 24px 8px;
+  color: var(--muted);
+  font-size: 13px;
+  text-align: center;
+}
+
+.groups-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+}
+
+/* ---------- group card ---------- */
+.groups-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  padding: 13px 14px;
+  overflow: hidden;
+  border-radius: var(--radius-card);
+  background: var(--surface-blue);
+  color: var(--badge-text);
+  cursor: pointer;
+}
+
+.groups-card__art {
+  position: absolute;
+  top: 8px;
+  right: 1px;
+  pointer-events: none;
+}
+
+.groups-card__details {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+.groups-card__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 8px;
+  border-radius: 20px;
+  background: var(--badge);
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 14px;
+  letter-spacing: 0.65px;
+}
+
+.groups-card__name {
+  color: var(--text-title);
+  font-size: 27px;
+  font-weight: 700;
+  line-height: 32px;
+  letter-spacing: -1.04px;
+}
+
+.groups-card__dates {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 18px;
+}
+
+.groups-card__members {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 44px;
+}
+
+.groups-card__members-link {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.groups-card__avatars {
+  display: flex;
+  width: 94px;
+}
+
+.groups-card__avatar {
+  margin-left: -8.67px;
+  box-shadow: 0 0 0 2px var(--surface-blue);
+}
+
+.groups-card__avatar:first-child {
+  margin-left: 0;
+}
+
+.groups-card__add {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  margin-right: -4px;
+  padding: 0 4px;
+}
+
+.groups-card__add-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 30px;
+  padding: 0 11px;
+  border-radius: 15px;
+  background: var(--badge);
+  color: var(--badge-text);
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.groups-card__spending {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 9px 10px;
+  border-radius: 12px;
+  background: var(--surface-blue-inner);
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.groups-card__spending-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  line-height: 16px;
+  white-space: nowrap;
+}
+
+.groups-card__spending-row strong {
+  font-weight: 700;
+}
+
+.groups-card__track {
+  height: 6px;
+  overflow: hidden;
+  border-radius: 6px;
+  background: var(--badge);
+}
+
+.groups-card__fill {
+  display: block;
+  height: 6px;
+  border-radius: 6px;
+  background: var(--accent);
+}
+
+/* ---------- group form ---------- */
+.groups-form__two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.groups-form__members {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.groups-form__members legend {
+  padding: 0;
+}
+
+.groups-form__hint {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.groups-form__member-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 6px;
+}
+
+.groups-form__more {
+  align-self: flex-start;
+}
+
+.groups-form__danger {
+  padding: 4px 20px 0;
+}
+
+/* ---------- desktop ---------- */
+@media (min-width: 900px) {
+  .groups-page {
+    gap: 16px;
+    padding-top: 28px;
+  }
+
+  .groups-page__filters {
+    max-width: 520px;
+  }
+
+  .groups-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .groups-form__member-row {
+    grid-template-columns: 1fr 1fr;
+  }
+}

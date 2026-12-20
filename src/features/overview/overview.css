@@ -1,0 +1,471 @@
+/* Overview (dashboard). Measurements come from the Figma "Mobile dashboard" frame. */
+:root,
+body.light {
+  /* category colours from the Figma donut; they read well on both themes */
+  --overview-cat-accommodation: #638ce4;
+  --overview-cat-food: #e99b7c;
+  --overview-cat-transport: #74b9cd;
+  --overview-cat-activities: #5bac99;
+  --overview-cat-miscellaneous: #a5aabf;
+  /* Shopping is not in Figma's donut: a distinct extra colour in the same muted range */
+  --overview-cat-shopping: #b58ae0;
+}
+
+.overview-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.overview-actions .btn {
+  padding: 0 12px;
+}
+
+.overview-actions .btn--primary {
+  padding: 0 14px;
+  gap: 7px;
+}
+
+.overview {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-top: 20px;
+}
+
+.overview__intro {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.overview__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--badge-text);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 15px;
+  letter-spacing: 1.35px;
+}
+
+.overview__eyebrow::before {
+  content: '';
+  width: 18px;
+  height: 1px;
+  background: var(--accent);
+}
+
+.overview__intro h1 {
+  font-size: 31px;
+  font-weight: 700;
+  line-height: 34px;
+  letter-spacing: -1.35px;
+}
+
+.overview__intro p {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 19px;
+  letter-spacing: -0.08px;
+}
+
+/* ---------- stat tiles ---------- */
+.overview-tiles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.overview-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  min-width: 0;
+  padding: 10px;
+  border-radius: 17px;
+  background: var(--surface);
+  text-align: left;
+}
+
+.overview-tile--green {
+  background: var(--surface-green);
+}
+
+.overview-tile__label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  color: var(--muted);
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 16px;
+}
+
+.overview-tile__badge {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 23px;
+  height: 23px;
+  border-radius: 7px;
+  background: var(--badge);
+}
+
+.overview-tile--green .overview-tile__badge {
+  background: var(--green-badge);
+}
+
+.overview-tile__value {
+  font-size: 23px;
+  font-weight: 700;
+  line-height: 27px;
+  white-space: nowrap;
+}
+
+.overview-tile__value--green,
+.overview-green {
+  color: var(--green);
+}
+
+.overview-tile__note {
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 15px;
+}
+
+.overview-tile__note--link {
+  color: var(--accent);
+}
+
+/* ---------- groups ---------- */
+.overview__groups {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.overview__groups-head,
+.overview-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.overview__groups-head h2 {
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 24px;
+}
+
+.overview-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 44px;
+  color: var(--badge-text);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.overview-link--arrow {
+  gap: 5px;
+}
+
+/* ---------- cards ---------- */
+.overview__columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+}
+
+.overview-card {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 12px 14px;
+  border-radius: 19px;
+  background: var(--surface);
+}
+
+.overview-card__heading {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.overview-card__heading h2 {
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 24px;
+  letter-spacing: -0.47px;
+}
+
+.overview-card__heading p {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 17px;
+}
+
+.overview-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.overview-empty {
+  color: var(--muted);
+  font-size: 12px;
+  padding: 4px 0 8px;
+}
+
+.overview-row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 51px;
+  padding: 0 9px;
+  border-radius: 11px;
+  background: var(--bg);
+}
+
+.overview-row__icon {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  background: var(--surface-raised);
+}
+
+.overview-row__text,
+.overview-row__end {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.overview-row__text {
+  flex: 1;
+}
+
+.overview-row__end {
+  align-items: flex-end;
+  white-space: nowrap;
+}
+
+.overview-row strong {
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 17px;
+}
+
+.overview-row__end strong {
+  font-size: 13px;
+}
+
+.overview-row small {
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 15px;
+}
+
+.overview-row__text strong,
+.overview-row__text small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.overview-row--activity {
+  gap: 8px;
+  min-height: 0;
+  padding: 9px 10px;
+}
+
+.overview-row--activity strong {
+  flex: 1;
+  min-width: 0;
+  font-weight: 600;
+  line-height: 18px;
+}
+
+.overview-row--activity small {
+  line-height: 16px;
+  white-space: nowrap;
+}
+
+/* ---------- donut ---------- */
+.overview-donut {
+  gap: 13px;
+  padding: 14px;
+  border-radius: 19px;
+}
+
+.overview-donut__body {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.overview-donut__chart {
+  position: relative;
+  flex: none;
+  width: 122px;
+  height: 122px;
+  border-radius: 50%;
+}
+
+/* the hole: an inner disc in the card colour */
+.overview-donut__chart::before {
+  content: '';
+  position: absolute;
+  inset: 22px;
+  border-radius: 50%;
+  background: var(--surface);
+}
+
+.overview-donut__total {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+}
+
+.overview-donut__total strong {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 20px;
+  letter-spacing: -0.35px;
+}
+
+.overview-donut__total span {
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 15px;
+}
+
+.overview-donut__legend {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.overview-donut__legend li {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.overview-donut__legend i {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.overview-donut__legend span {
+  flex: 1;
+  min-width: 0;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.overview-donut__legend strong {
+  font-weight: 700;
+}
+
+.overview-donut__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.overview-demo {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 13px 14px;
+  border-radius: 17px;
+  background: var(--bg);
+  border: 1px solid var(--surface);
+}
+
+.overview-demo strong {
+  color: var(--badge-text);
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.overview-demo p {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 17px;
+}
+
+/* ---------- desktop (not in Figma: a wider adaptation in the same style) ---------- */
+@media (min-width: 900px) {
+  .overview {
+    gap: 24px;
+    padding-top: 32px;
+  }
+
+  .overview-actions {
+    justify-content: flex-end;
+  }
+
+  .overview__intro h1 {
+    font-size: 40px;
+    line-height: 44px;
+  }
+
+  .overview-tiles {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .overview-tile {
+    padding: 16px;
+  }
+
+  .overview-tile__value {
+    font-size: 28px;
+    line-height: 34px;
+  }
+
+  .overview__columns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    align-items: start;
+  }
+}

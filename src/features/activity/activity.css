@@ -1,0 +1,124 @@
+/* Activity Log page (Figma: mobile frame; desktop reuses it inside the 1056px column). */
+.activity-page {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-top: 16px;
+}
+
+.activity-page__heading {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  column-gap: 7px;
+  row-gap: 4px;
+  align-items: center;
+}
+
+.activity-page__heading h1 {
+  font-size: 29px;
+  font-weight: 700;
+  line-height: 36px;
+  letter-spacing: -1px;
+}
+
+.activity-page__heading p {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 19px;
+}
+
+.activity-page__back {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 22px;
+  background: var(--surface-raised);
+  color: var(--text);
+}
+
+.activity-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 13px 14px;
+  border-radius: 19px;
+  background: var(--surface);
+}
+
+.activity-card h2 {
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 24px;
+}
+
+.activity-card__empty {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.activity-row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 10px;
+  border-radius: 12px;
+  background: var(--bg);
+}
+
+.activity-row__marker {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 29px;
+  height: 29px;
+  border-radius: 50%;
+  background: var(--badge);
+  color: var(--badge-text);
+}
+
+.activity-row__text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.activity-row__text strong {
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.activity-row__text small {
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 15px;
+}
+
+.activity-row time {
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 16px;
+  white-space: nowrap;
+}
+
+@media (min-width: 900px) {
+  .activity-page {
+    padding-top: 22px;
+  }
+
+  .activity-page__heading h1 {
+    font-size: 38px;
+    line-height: 44px;
+    letter-spacing: -1.45px;
+  }
+}
