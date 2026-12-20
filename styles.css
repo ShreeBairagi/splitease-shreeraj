@@ -156,3 +156,7 @@ body{background:var(--bg)}
   .mern-brand .brand-mark{width:30px;height:30px}
   .mern-header .icon-btn{width:30px;height:30px}
 }
+
+/* Add breathing room between the settlement plan and history, and between activity entries. */
+.mern-app .settlement-plan-card+.card{margin-top:20px}
+.mern-app .activity-row+.activity-row{margin-top:8px}
