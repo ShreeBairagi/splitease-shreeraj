@@ -160,3 +160,21 @@ body{background:var(--bg)}
 /* Add breathing room between the settlement plan and history, and between activity entries. */
 .mern-app .settlement-plan-card+.card{margin-top:20px}
 .mern-app .activity-row+.activity-row{margin-top:8px}
+
+/* Keep expense split controls inside the modal and separate form fields clearly. */
+.modal .field{margin-bottom:18px}
+.modal .two-col{gap:14px}
+.modal .split-methods{margin:12px 0 14px}
+.modal .split-methods .method{min-width:0;padding:6px 4px;line-height:1.25}
+.modal .participant-row{gap:12px;padding:10px;margin-bottom:8px;min-width:0}
+.modal .participant-row input{flex:none;width:18px;height:18px}
+.modal .participant-row strong{min-width:0;line-height:1.35}
+.modal .participant-row .share-value,.modal .participant-row input[type=number]{flex:none;max-width:92px;box-sizing:border-box}
+@media(max-width:520px){
+ .mern-header-actions{gap:10px}
+ .mern-header .demo{margin-right:2px}
+ .modal .two-col{gap:12px}
+ .modal input.form-control,.modal select.form-control{min-width:0;max-width:100%}
+ .modal .split-rule{width:76px;max-width:24%}
+ .modal .participant-row{gap:9px;padding:10px 8px}
+}
