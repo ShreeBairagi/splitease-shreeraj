@@ -123,3 +123,35 @@ body{background:var(--bg)}
 
 /* Keep a clear, consistent gap between list search fields and their results. */
 .mern-app .expense-search{display:block;width:100%;max-width:none;margin:12px 0 0;padding-bottom:20px}
+
+/* Mobile layout fixes: keep controls inside the viewport and leave room for the fixed nav. */
+@media(max-width:520px){
+  .mern-header{padding:8px 12px;min-height:60px;gap:8px}
+  .mern-brand{min-width:0;gap:6px;font-size:17px}
+  .mern-header-actions{min-width:0;gap:5px}
+  .mern-header .demo{display:none}
+  .mern-header .user-preview select{width:clamp(82px,28vw,108px);max-width:108px;padding:7px 8px}
+  .mern-main{padding-left:12px;padding-right:12px;padding-bottom:calc(160px + env(safe-area-inset-bottom))}
+  .page-heading{min-width:0;flex-wrap:wrap;align-items:flex-start}
+  .page-heading>div:first-child{min-width:0}
+  .mern-page-actions{min-width:0;flex-wrap:wrap}
+  .mern-app .card,.mern-app .settlement-card{min-width:0}
+  .mern-app .expense-search{width:100%;max-width:100%;padding-bottom:20px}
+  .mern-expense:has(>.btn){display:grid;grid-template-columns:32px minmax(0,1fr) auto;gap:8px;min-width:0}
+  .mern-expense:has(>.btn)>.expense-icon{grid-column:1;grid-row:1 / span 2}
+  .mern-expense:has(>.btn)>.expense-copy{grid-column:2;grid-row:1;min-width:0}
+  .mern-expense:has(>.btn)>.expense-amount{grid-column:3;grid-row:1;min-width:0;white-space:normal}
+  .mern-expense:has(>.btn)>.expense-copy strong{white-space:normal;overflow-wrap:anywhere}
+  .mern-expense:has(>.btn)>.expense-copy span,.mern-expense:has(>.btn)>.expense-amount span{white-space:normal;overflow-wrap:anywhere}
+  .mern-expense:has(>.btn)>.btn{min-height:34px;padding:0 9px;font-size:11px}
+  .mern-expense:has(>.btn)>.btn:nth-last-child(2){grid-column:2;grid-row:2;justify-self:start}
+  .mern-expense:has(>.btn)>.btn:last-child{grid-column:3;grid-row:2;justify-self:end}
+  .mern-app .bottom-nav{width:calc(100vw - 24px);max-width:360px;gap:8px;bottom:calc(12px + env(safe-area-inset-bottom))}
+  .mern-app .nav-pill{min-width:0}
+}
+@media(max-width:380px){
+  .mern-app .bottom-settle.active{width:104px;min-width:104px}
+  .mern-app .bottom-item{min-width:38px;padding:0 5px}
+  .mern-brand .brand-mark{width:30px;height:30px}
+  .mern-header .icon-btn{width:30px;height:30px}
+}
