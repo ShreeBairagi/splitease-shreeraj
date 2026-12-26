@@ -9,6 +9,7 @@ import ExpensesPage from './features/expenses/ExpensesPage.jsx';
 import GroupDetailsPage from './features/groups/GroupDetailsPage.jsx';
 import GroupsPage from './features/groups/GroupsPage.jsx';
 import OverviewPage from './features/overview/OverviewPage.jsx';
+import SavedPage from './features/saved/SavedPage.jsx';
 import SettlementsPage from './features/settlements/SettlementsPage.jsx';
 
 // Picks the screen for the current route (see app/routes.js for the list of routes).
@@ -29,6 +30,7 @@ function Screens() {
     'expense-edit': <ExpenseFormPage />,
     settle: <SettlementsPage />,
     activity: <ActivityPage />,
+    saved: <SavedPage />,
     profile: <ProfilePage />,
     // Signed-in people who open the sign-in or sign-up address land on the Overview.
     login: <OverviewPage />,

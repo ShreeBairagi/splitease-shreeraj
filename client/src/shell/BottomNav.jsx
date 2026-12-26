@@ -16,8 +16,9 @@ const NAV_KEY_BY_ROUTE = {
   'expense-new': 'expenses',
   'expense-edit': 'expenses',
   settle: 'settle',
-  // Activity and Profile are reached from the header on phones, so no bottom item is highlighted.
+  // Activity, Saved Data and Profile are not in this bar, so no bottom item is highlighted.
   activity: null,
+  saved: null,
   profile: null,
 };
 

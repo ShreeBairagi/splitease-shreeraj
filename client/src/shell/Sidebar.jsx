@@ -8,6 +8,7 @@ const ITEMS = [
   ['expenses', '/expenses', 'nav-expenses', 'All Expenses'],
   ['settle', '/settle', 'nav-settle', 'Settle Up'],
   ['activity', '/activity', 'activity', 'Activity'],
+  ['saved', '/saved', 'check-save', 'Saved Data'],
 ];
 
 // Same mapping as the mobile bottom navigation (see BottomNav.jsx).
@@ -20,6 +21,7 @@ const NAV_KEY_BY_ROUTE = {
   'expense-edit': 'expenses',
   settle: 'settle',
   activity: 'activity',
+  saved: 'saved',
   profile: 'profile',
 };
 

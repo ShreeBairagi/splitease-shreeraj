@@ -10,15 +10,36 @@ This is a React + Express version of the SplitEasy frontend. The backend current
 
 Vite serves the React app and proxies `/api` requests to the Express server on port `4300`. For a production-style local run, use `npm run build` and then `npm start`; Express serves the built frontend and API.
 
-## Run the Week 2 backend (in progress)
+## Week 2 backend (Express + MongoDB Atlas)
 
-The real backend (Express + MongoDB Atlas) is in `server/` and has its own packages.
+The real backend is in `server/` and has its own packages. The app's **Saved Data** page uses it; the other screens still use the mock API in `mock-server/`.
+
+You need Node.js 20.19 or newer and a free MongoDB Atlas cluster.
+
+**Terminal 1, the server:**
 
 1. `cd server`, then `npm install`.
-2. Copy `.env.example` to `.env` and put your own Atlas connection string in it.
-3. Run `npm run dev`. It prints "Connected to MongoDB" and listens on http://localhost:5001.
+2. Copy `.env.example` to `.env` and put your own Atlas connection string in `MONGO_URI`.
+3. `npm run dev`. It prints "Connected to MongoDB" and listens on http://localhost:5001.
 
-Routes so far: `GET /api/people`, `POST /api/people` and `DELETE /api/people/:id`. The React app does not use this server yet.
+**Terminal 2, the React app (client):**
+
+1. In the main folder, `npm install`.
+2. `npm run dev`, then open the `Local` URL, sign in with a demo account and choose **Saved Data** (sidebar on desktop, profile menu on phones).
+
+If the API runs somewhere else, set `VITE_API_URL` (for example `https://example.com/api`) when starting or building the client.
+
+| Method and path | What it does | Success |
+|---|---|---|
+| `GET /api/people` | List all people | 200 |
+| `POST /api/people` | Add a person: `{ name }`. Duplicates are rejected | 201 |
+| `DELETE /api/people/:id` | Remove a person and their expenses | 200 |
+| `GET /api/expenses` | List all expenses, newest first | 200 |
+| `POST /api/expenses` | Add an expense: `{ description, amount, paidBy }` | 201 |
+| `PUT /api/expenses/:id` | Edit an expense (same body) | 200 |
+| `DELETE /api/expenses/:id` | Delete an expense | 200 |
+
+Bad input returns 400 and an unknown id returns 404, both as `{ "error": "..." }`. `paidBy` is the name of a saved person.
 
 ## Mock user flows
 

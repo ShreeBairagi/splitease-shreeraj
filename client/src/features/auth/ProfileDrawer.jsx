@@ -9,7 +9,7 @@ import { useDrawerFocus } from './useDrawerFocus.js';
 
 // Right-hand profile drawer (Figma "Profile drawer"). The dark strip on the left is the backdrop.
 export default function ProfileDrawer() {
-  const { me, setProfileOpen, signOut } = useApp();
+  const { me, navigate, setProfileOpen, signOut } = useApp();
   const panelRef = useRef(null);
   const close = useCallback(() => setProfileOpen(false), [setProfileOpen]);
   useDrawerFocus(panelRef, close);
@@ -41,6 +41,17 @@ export default function ProfileDrawer() {
         {/* key resets the form when the signed-in user changes */}
         <ProfileDetailsCard key={me.id} user={me} />
         <ChangePasswordCard />
+
+        {/* Phones have no sidebar, so the Saved Data page is reached from here. */}
+        <button
+          className="btn"
+          onClick={() => {
+            close();
+            navigate('/saved');
+          }}
+        >
+          Saved Data
+        </button>
 
         <button className="profile__signout" onClick={signOut}>
           Sign out

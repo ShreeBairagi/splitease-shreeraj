@@ -12,6 +12,7 @@ import { useEffect, useState } from 'react';
 //   /expenses/:id/edit     expense-edit    { id }
 //   /settle                settle          { rest }  (anything after /settle/, for sub-screens)
 //   /activity              activity
+//   /saved                 saved         (people and expenses saved in MongoDB)
 //   /login, /register      login, register (signed-out screens)
 //   /profile               profile         (full page on desktop; phones use the profile drawer)
 const ROUTES = [
@@ -23,6 +24,7 @@ const ROUTES = [
   ['expense-edit', /^\/expenses\/([^/]+)\/edit$/, ['id']],
   ['settle', /^\/settle(?:\/(.*))?$/, ['rest']],
   ['activity', /^\/activity$/],
+  ['saved', /^\/saved$/],
   ['profile', /^\/profile$/],
   ['login', /^\/login$/],
   ['register', /^\/register$/],

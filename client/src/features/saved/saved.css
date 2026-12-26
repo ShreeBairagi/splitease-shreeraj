@@ -1,0 +1,127 @@
+/* Saved Data page. Not in Figma, so it reuses the app's colours, cards and buttons. */
+.saved-page {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-top: 16px;
+}
+
+.saved-page h1 {
+  font-size: 29px;
+  line-height: 36px;
+  letter-spacing: -1px;
+}
+
+.saved-page__intro,
+.saved-empty,
+.saved-list small {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 19px;
+}
+
+.saved-page__columns {
+  display: grid;
+  gap: 12px;
+  align-items: start;
+}
+
+.saved-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+  padding: 16px;
+  border-radius: var(--radius-card);
+  background: var(--surface);
+}
+
+.saved-card h2 {
+  font-size: 19px;
+  line-height: 24px;
+}
+
+.saved-form {
+  display: grid;
+  gap: 10px;
+  width: 100%;
+}
+
+.saved-form label {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.saved-form input,
+.saved-form select {
+  width: 100%;
+  height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--surface-raised);
+  border-radius: 12px;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 16px;
+}
+
+.saved-form__actions,
+.saved-list__actions {
+  display: flex;
+  gap: 8px;
+}
+
+.saved-list {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.saved-list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--bg);
+  overflow-wrap: anywhere;
+}
+
+.saved-list__text {
+  display: grid;
+  flex: 1 1 160px;
+}
+
+.saved-error {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--badge);
+  color: var(--badge-text);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+@media (min-width: 900px) {
+  .saved-page__columns {
+    grid-template-columns: 1fr 2fr;
+  }
+
+  .saved-card .saved-form:not(.saved-form--person) {
+    grid-template-columns: 2fr 1fr 1fr;
+  }
+
+  .saved-form__actions {
+    grid-column: 1 / -1;
+  }
+}

@@ -1,4 +1,5 @@
 import { Router } from 'express';
+import Expense from '../models/Expense.js';
 import Person from '../models/Person.js';
 
 const router = Router();
@@ -23,7 +24,9 @@ router.delete('/:id', async (req, res) => {
   const person = await Person.findByIdAndDelete(req.params.id);
   if (!person) return res.status(404).json({ error: 'Person not found.' });
 
-  res.json({ message: 'Person deleted.' });
+  // Their expenses go too, so no expense is left with an unknown payer.
+  await Expense.deleteMany({ paidBy: person.name });
+  res.json({ message: 'Person and their expenses deleted.' });
 });
 
 export default router;
