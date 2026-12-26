@@ -18,7 +18,7 @@ The real backend (Express + MongoDB Atlas) is in `server/` and has its own packa
 2. Copy `.env.example` to `.env` and put your own Atlas connection string in it.
 3. Run `npm run dev`. It prints "Connected to MongoDB" and listens on http://localhost:5001.
 
-Routes so far: `GET /api/people` and `POST /api/people`. The React app does not use this server yet.
+Routes so far: `GET /api/people`, `POST /api/people` and `DELETE /api/people/:id`. The React app does not use this server yet.
 
 ## Mock user flows
 

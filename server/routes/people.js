@@ -19,4 +19,11 @@ router.post('/', async (req, res) => {
   res.status(201).json(person);
 });
 
+router.delete('/:id', async (req, res) => {
+  const person = await Person.findByIdAndDelete(req.params.id);
+  if (!person) return res.status(404).json({ error: 'Person not found.' });
+
+  res.json({ message: 'Person deleted.' });
+});
+
 export default router;
