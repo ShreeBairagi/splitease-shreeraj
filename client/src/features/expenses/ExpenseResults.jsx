@@ -1,7 +1,7 @@
 import { useApp } from '../../app/AppContext.jsx';
-import { dueFor, summarizeRequest } from '../../../shared/payments.js';
+import { dueFor, summarizeRequest } from '../../../../shared/payments.js';
 import { money } from '../../utils/format.js';
-import { toPaise, fromPaise } from '../../../shared/splits.js';
+import { toPaise, fromPaise } from '../../../../shared/splits.js';
 import { formatShortDate } from './expenseDates.js';
 import { iconFor } from './categories.js';
 

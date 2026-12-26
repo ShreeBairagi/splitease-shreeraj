@@ -3,9 +3,9 @@ import path from 'node:path';
 import { spawn } from 'node:child_process';
 
 const root = process.cwd();
-// The audit works on its own copy of the seed data, so it never touches server/data/mock-db.json.
+// The audit works on its own copy of the seed data, so it never touches mock-server/data/mock-db.json.
 const dbPath = path.join(root, 'work', 'qa', 'audit-db.json');
-await fs.copyFile(path.join(root, 'server', 'data', 'seed.json'), dbPath);
+await fs.copyFile(path.join(root, 'mock-server', 'data', 'seed.json'), dbPath);
 const port = 4021;
 const api = `http://127.0.0.1:${port}/api`;
 const results = [];
@@ -22,17 +22,17 @@ const call = async (route, method = 'GET', body) => {
 };
 const createGroup = async (name, ownerId) => (await call('/groups', 'POST', { name, ownerId, budget: 50000 })).data.group;
 const addExpense = async ({ groupId, title = 'Audit expense', amount, paidBy, participants, splitMethod = 'Evenly', rules = {} }) => call('/expenses', 'POST', { groupId, title, amount, paidBy, participants, splitMethod, rules });
-// The server imports ../../shared from routes/, so a copy of server/ needs shared/ beside it.
+// The server imports ../../shared from routes/, so a copy of mock-server/ needs shared/ beside it.
 const qaDir = path.join(root, 'work', 'qa');
 const copyServer = async destination => {
   await fs.rm(destination, { recursive: true, force: true });
-  await fs.cp(path.join(root, 'server'), destination, { recursive: true });
+  await fs.cp(path.join(root, 'mock-server'), destination, { recursive: true });
   await fs.cp(path.join(root, 'shared'), path.join(qaDir, 'shared'), { recursive: true });
 };
 const idSet = list => list.map(item => `${item.from}->${item.to}:${item.amount.toFixed(2)}`).sort().join('|');
 
 try {
-  serverProcess = spawn(process.execPath, ['server/index.js'], { cwd: root, env: { ...process.env, PORT: String(port), SPLITEASY_DATA_FILE: dbPath }, stdio: ['ignore','pipe','pipe'] });
+  serverProcess = spawn(process.execPath, ['mock-server/index.js'], { cwd: root, env: { ...process.env, PORT: String(port), SPLITEASY_DATA_FILE: dbPath }, stdio: ['ignore','pipe','pipe'] });
   let serverOutput = '';
   serverProcess.stdout.on('data', chunk => { serverOutput += chunk.toString(); });
   serverProcess.stderr.on('data', chunk => { serverOutput += chunk.toString(); });

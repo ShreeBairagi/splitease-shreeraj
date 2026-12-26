@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useApp } from '../../app/AppContext.jsx';
 import Avatar from '../../components/Avatar.jsx';
 import { formatShortDate } from '../expenses/expenseDates.js';
-import { summarizeRequest } from '../../../shared/payments.js';
+import { summarizeRequest } from '../../../../shared/payments.js';
 import Screen from '../../shell/Screen.jsx';
 import { money } from '../../utils/format.js';
 import { latestReminder, paymentHistory, payableOfSettlement, remindedToday, settleOverview, unpaidCount } from './settleModel.js';

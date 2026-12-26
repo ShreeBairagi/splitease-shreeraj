@@ -16,7 +16,7 @@ Vite serves the React app and proxies `/api` requests to the Express server on p
 - Open the profile (avatar, top right) and use **Preview as** to view the app as another user.
 - Press **Add members** on a group card (My Groups) or in the group page. Enter a name and email; the person is added to the mock data and appears in later expense split forms. No invitation email is sent.
 - Add an expense, choose its payer and the members sharing it, and view the resulting personal balances and settlement suggestions.
-- Profile edits, groups, members, expenses, and settlements are saved to `server/data/mock-db.json` and can be reset by stopping the server and deleting that generated file. The next server start copies fresh data from `server/data/seed.json`.
+- Profile edits, groups, members, expenses, and settlements are saved to `mock-server/data/mock-db.json` and can be reset by stopping the server and deleting that generated file. The next server start copies fresh data from `mock-server/data/seed.json`.
 
 ## The money workflow (what each screen does)
 
@@ -30,7 +30,7 @@ Vite serves the React app and proxies `/api` requests to the Express server on p
 
 ### What stays in the frontend and what moves to the backend
 
-Stays in the frontend (React, `src/`): every screen and its layout, wording, the Unpaid / Paid tabs, the totals and people lists (`src/features/settlements/settleModel.js`), the personal line on expense rows, the budget warning while typing, the button states (Reminded, disabled while saving) and the rule for who sees which activity entry on screen.
+Stays in the frontend (React, `client/src/`): every screen and its layout, wording, the Unpaid / Paid tabs, the totals and people lists (`client/src/features/settlements/settleModel.js`), the personal line on expense rows, the budget warning while typing, the button states (Reminded, disabled while saving) and the rule for who sees which activity entry on screen.
 
 Moves to the backend when MongoDB is added (`server/`, same URLs so the screens do not change): saving everything permanently (the live site currently keeps data in temporary storage), real sign-in with hashed passwords and a session or token (sign-in is a preview selector today), **enforcing privacy on the server** (today `/api/state` sends everything and the screens hide what is not yours), checking who is allowed to do what (only the payer may remind or close, only members of a group may add to it, all from the signed-in user instead of a `from` in the request), saving a payment and its activity entry in one step so two people paying at once stay correct, sending the actual reminder (push or email) and limiting it to one per day, writing the activity entries and the over-budget entry on every change, real timestamps instead of "Today", and paging long lists.
 
@@ -45,7 +45,7 @@ The REST boundary lives under `/api`. When MongoDB is introduced, replace the fi
 The UI follows the Figma file (https://www.figma.com/design/BgSabCFfbCnWjIcnoo9tab/SplitEasy). Each feature folder owns its screens, its small components and its own CSS file.
 
 ```
-src/
+client/src/
   main.jsx, App.jsx          Entry point; App picks the page from the current route
   app/
     AppContext.jsx           useApp(): loaded data, signed-in user, run(action) which calls the API and reloads
@@ -68,7 +68,7 @@ shared/                      Business rules used by BOTH server and React (no Re
   balances.js                Net balance per person and the "who pays whom" list
   payments.js                Payment requests, part payments and outside settlements (shapes explained at the top)
 
-server/                      Express mock API
+mock-server/                 Express mock API (the real backend will go in server/)
   index.js                   Wires the routers together and serves the built app
   routes/                    auth.js, users.js, groups.js (+ members), expenses.js, settlements.js
   store.js                   JSON-file "database" (replace with MongoDB models later)
@@ -80,10 +80,10 @@ work/qa/audit-api.mjs        API audit: run `node work/qa/audit-api.mjs`
 
 ### Which file do I change for...
 
-- A screen's look: that feature's `.css` file. Colours come from `src/styles/tokens.css`.
+- A screen's look: that feature's `.css` file. Colours come from `client/src/styles/tokens.css`.
 - A split rule or balance rule: `shared/splits.js` or `shared/balances.js` (server and screens both use them).
-- A new API call: add a route in `server/routes/<feature>.js` and a function in `src/services/<feature>.js`.
-- Switching to MongoDB: replace `server/store.js` and the route bodies; the services and screens stay the same.
+- A new API call: add a route in `mock-server/routes/<feature>.js` and a function in `client/src/services/<feature>.js`.
+- Switching to MongoDB: replace `mock-server/store.js` and the route bodies; the services and screens stay the same.
 
 ## Data shapes
 

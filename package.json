@@ -5,10 +5,10 @@
   "type": "module",
   "scripts": {
     "dev": "concurrently -k \"npm:dev:server\" \"npm:dev:client\"",
-    "dev:client": "vite",
-    "dev:server": "node --watch server/index.js",
-    "build": "vite build",
-    "start": "node server/index.js"
+    "dev:client": "vite client",
+    "dev:server": "node --watch mock-server/index.js",
+    "build": "vite build client --outDir ../dist --emptyOutDir",
+    "start": "node mock-server/index.js"
   },
   "dependencies": {
     "cors": "^2.8.5",

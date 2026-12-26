@@ -1,6 +1,6 @@
 import { request } from './http.js';
 
-// Group settlements and payment requests (see server/routes/settlements.js).
+// Group settlements and payment requests (see mock-server/routes/settlements.js).
 export const settlementsApi = {
   // One payment between two members of a group.
   create: (groupId, body) => request(`/groups/${groupId}/settlements`, { method: 'POST', body }),

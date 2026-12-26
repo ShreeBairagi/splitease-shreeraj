@@ -1,4 +1,4 @@
-import { budgetCheck } from '../../../shared/budget.js';
+import { budgetCheck } from '../../../../shared/budget.js';
 import { money } from '../../utils/format.js';
 
 // The red "over budget" message. It appears only when the group's spending is above its budget.

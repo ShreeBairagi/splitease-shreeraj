@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { calculateSplits, defaultRules, fromPaise, toPaise } from '../../../shared/splits.js';
+import { calculateSplits, defaultRules, fromPaise, toPaise } from '../../../../shared/splits.js';
 import { toIsoDate, todayIso } from './expenseDates.js';
 
 // Numbers typed into the Exact / Shares / Percent boxes are kept as text, per method, so a

@@ -1,4 +1,4 @@
-import { dueFor, findPayable, requestMemberRows, summarizeRequest } from '../../../shared/payments.js';
+import { dueFor, findPayable, requestMemberRows, summarizeRequest } from '../../../../shared/payments.js';
 
 // Group expenses and payment requests are tracked the same way (see shared/payments.js).
 // `data` is the app state: { expenses, settlements, paymentRequests, ... }.

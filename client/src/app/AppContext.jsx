@@ -1,5 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
-import { getGroupBalances } from '../../shared/balances.js';
+import { getGroupBalances } from '../../../shared/balances.js';
 import { stateApi } from '../services/state.js';
 import { useTheme } from '../hooks/useTheme.js';
 import { readSession, readStored, removeSession, writeSession, writeStored } from '../utils/storage.js';

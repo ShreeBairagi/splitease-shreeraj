@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useApp } from '../../app/AppContext.jsx';
-import { summarizeRequest } from '../../../shared/payments.js';
+import { summarizeRequest } from '../../../../shared/payments.js';
 import { settlementsApi } from '../../services/settlements.js';
 import { money } from '../../utils/format.js';
 import FlowScreen, { FlowCard, FlowDivider, FlowLine } from './FlowScreen.jsx';

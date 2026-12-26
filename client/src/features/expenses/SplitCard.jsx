@@ -1,5 +1,5 @@
 import { rupees as money } from './formatRupees.js';
-import { SPLIT_METHODS, fromPaise, toPaise } from '../../../shared/splits.js';
+import { SPLIT_METHODS, fromPaise, toPaise } from '../../../../shared/splits.js';
 import SplitRow from './SplitRow.jsx';
 
 const TAB_ICONS = { Evenly: 'split-even', Shares: 'split-shares', Percent: 'split-percent' };

@@ -1,5 +1,5 @@
 import { useApp } from '../../app/AppContext.jsx';
-import { describeSplit, summarizeRequest } from '../../../shared/payments.js';
+import { describeSplit, summarizeRequest } from '../../../../shared/payments.js';
 import { money } from '../../utils/format.js';
 import './settleup.css';
 import FlowScreen, { FlowCard, FlowDivider, FlowLine } from './FlowScreen.jsx';

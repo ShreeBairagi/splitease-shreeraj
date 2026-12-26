@@ -1,5 +1,5 @@
 import { rupees as money } from './formatRupees.js';
-import { fromPaise } from '../../../shared/splits.js';
+import { fromPaise } from '../../../../shared/splits.js';
 
 // The blue "Expense summary" card; it follows the form while the person types.
 export default function ExpenseSummary({ totalPaise, people }) {

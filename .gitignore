@@ -1,3 +1,5 @@
 node_modules/
 dist/
 server/data/mock-db.json
+mock-server/data/mock-db.json
+.env

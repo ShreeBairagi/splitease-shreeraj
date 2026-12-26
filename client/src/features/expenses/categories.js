@@ -1,4 +1,4 @@
-import { EXPENSE_CATEGORIES } from '../../../shared/splits.js';
+import { EXPENSE_CATEGORIES } from '../../../../shared/splits.js';
 
 // Expense categories (the list lives in shared/splits.js so the server accepts the same ones)
 // and the icon shown for each (files in public/assets). Figma uses the bag icon for both
