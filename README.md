@@ -39,6 +39,8 @@ If the API runs somewhere else, set `VITE_API_URL` (for example `https://example
 | `PUT /api/expenses/:id` | Edit an expense (same body) | 200 |
 | `DELETE /api/expenses/:id` | Delete an expense | 200 |
 
+To test every route, keep the server running and run `npm run test:routes` inside `server/` in another terminal.
+
 Bad input returns 400 and an unknown id returns 404, both as `{ "error": "..." }`. `paidBy` is the name of a saved person.
 
 ## Mock user flows
