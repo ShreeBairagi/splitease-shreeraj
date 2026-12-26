@@ -10,6 +10,16 @@ This is a React + Express version of the SplitEasy frontend. The backend current
 
 Vite serves the React app and proxies `/api` requests to the Express server on port `4300`. For a production-style local run, use `npm run build` and then `npm start`; Express serves the built frontend and API.
 
+## Run the Week 2 backend (in progress)
+
+The real backend (Express + MongoDB Atlas) is in `server/` and has its own packages.
+
+1. `cd server`, then `npm install`.
+2. Copy `.env.example` to `.env` and put your own Atlas connection string in it.
+3. Run `npm run dev`. It prints "Connected to MongoDB" and listens on http://localhost:5001.
+
+Routes so far: `GET /api/people` and `POST /api/people`. The React app does not use this server yet.
+
 ## Mock user flows
 
 - Sign in as one of the seeded users or create a local preview account.
